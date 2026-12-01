@@ -70,6 +70,8 @@ const LIVE = {
   ]
 };
 
+/* 充电订单「结算主体」＝所属运营商的「运营商认证」主体名称（314.5 口径）；同时作为列表「结算主体」筛选项取值 */
+const CG_OPERATOR_SUBJ={'特来电':'特来电新能源股份有限公司','星星充电':'万帮星星充电科技有限公司','小桔充电':'北京小桔新能源汽车科技有限公司'};
 const LIVE_FILTERS = {
   orders:[['订单编号','no','text','总单号/子单号'],['订单来源','source','select',['正常下单','运营补单']],['客户公司','customer','text','消费公司/付款公司'],['司机信息','driver','text','姓名/手机号'],['油站名称','station','text','油站公司/网点'],['支付方式','payment','select',['一键支付无核销','易宝支付']],['订单状态','status','select',['支付成功','退款成功','支付失败']],['开票渠道','invCh','select',['乐企','线下']],['乐企开票状态','invoiceLq','select',['未开票','开票中','开票失败','开票成功','红冲中','红冲失败','已红冲']],['开票状态','invoice','select',['未开票','开票中','已开票','已撤销']],['时间范围','time','range','']],
   fee:[['服务费流水号','no','text','输入服务费流水号'],['关联订单号','order','text','输入能源订单号'],['出账周期','time','month',''],['支付状态','payment','select',['已收','待收']],['服务费开票状态','invoice','select',['未开票','开票中','已开票','已撤销']],['支付方','payerName','text','输入支付方名称'],['油站','station','text','输入油站名称'],['能源发票申请单号','energyApply','text','KP 开头'],['能源订单开票状态','energyInvoice','select',['未开票','开票中','已开票','已撤销']]],
@@ -78,8 +80,8 @@ const LIVE_FILTERS = {
   feeInvApply:[['申请单号','no','text','FZK 开头，字母数字'],['申请时间','time','range',''],['申请状态','status','select',['开票中','已开票','已撤销']],['支付方','payer','select',['油站承担','企业承担']],['申请金额','amount','amountRange',''],['支付方名称','payerName','text','油站公司或客户企业']],
   serviceFee:[['交易类型','type','select',['客户费入账','油站费入账','客户费退款','油站费退款','提现']],['来源公司','company','text','输入公司名称关键词'],['易宝流水号','no','text','输入易宝流水号'],['订单号','order','text','输入订单号'],['发生时间','time','range','']],
   withdrawRecord:[['提现单号','no','text','输入提现单号'],['网点公司','company','select',['示例能源有限公司']],['账户名称','accountName','text','输入账户名称'],['账号','account','text','输入账号'],['能源类型','energy','select',['柴油','天然气','尿素']],['提现状态','status','select',['提现成功','提现失败','处理中']],['提现时间','time','range','']],
-  /* 4PL 端 · 充电订单管理 */
-  chargeOrders:[['订单状态','status','select',['启动中','充电中','停止中','已结束','待支付','已完成','未知']],['司机姓名','driver','text','输入司机姓名'],['手机号','phone','text','输入手机号'],['车牌号','plate','text','输入车牌号'],['关联运单号','waybill','text','输入运单号'],['能源订单号','no','text','输入能源订单号'],['云快充订单号','ckcNo','text','输入云快充订单号'],['是否追回','recover','select',['未追回','已追回','恢复正常支付']],['创建时间','createTime','range','']],
+  /* 4PL 端 · 充电订单管理（筛选项顺序＝列表表头顺序：能源订单号 → 总订单号 → 云快充订单号 → 关联运单号 → 司机姓名 → 手机号 → 车牌号 → 订单状态 → 创建时间 → 网货主体 → 结算主体 → 运单异常 → 是否追回） */
+  chargeOrders:[['能源订单号','no','text','输入子订单号'],['总订单号','mainNo','text','输入总订单号'],['云快充订单号','ckcNo','text','输入云快充订单号'],['关联运单号','waybill','text','输入运单号'],['司机姓名','driver','text','输入司机姓名'],['手机号','phone','text','输入手机号'],['车牌号','plate','text','输入车牌号'],['订单状态','status','select',['启动中','充电中','停止中','已结束','待支付','已完成','未知']],['创建时间','createTime','range',''],['网货主体','whSubj','select',['万联易达物流科技有限公司','鲁通冷链物流有限公司']],['结算主体','settleSubj','select',Object.values(CG_OPERATOR_SUBJ)],['运单异常','waybillAbn','select',['无异常','取消运单','终止结算']],['是否追回','recover','select',['未追回','已追回','恢复正常支付']]],
   /* 4PL 端 · 司机能源管理 / 能源账户管理 / 变更日志 */
   driverOil:[['司机姓名','name','text','输入司机姓名'],['司机手机号','phone','text','输入手机号']],
   oilAccount:[['网货主体名称','subj','text','输入主体名称'],['能源类型','etype','select',['油气','电']]],
@@ -93,23 +95,23 @@ const LIVE_FILTERS = {
 const liveQuery = {};
 /* 4PL 端 · 充电订单演示数据（17 条：订单状态 6 值全覆盖、是否追回 3 值全覆盖；金额自洽 实付=万联价×充电量、补贴=订单金额−实付） */
 LIVE.chargeOrders = [
- {no:'CD20261028000001', ckcNo:'CKC202610280915001', waybill:'W20261028000011', driver:'王建国', phone:'138****4021', plate:'辽A·D81K2', status:'充电中', operator:'特来电', station:'特来电·万联物流园充电站', pile:'A03-01枪', startSoc:32, endSoc:'', startTime:'2026-10-28 09:15:00', endTime:'', kwh:36.4, orderAmt:60.98, wlj:1.20, payAmt:43.68, subsidy:17.30, frozen:520.00, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '未通过', recover:'未追回', fake:'否', createTime:'2026-10-28 09:10:22', syncTime:'2026-10-28 09:15:03', stationAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区', carLoc:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 3 号桩区', photoAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 充电站入口东侧', photoTime:'2026-10-28 09:14:21', stopReason:'', shipper:'沈阳长鑫冷链物流有限公司', goods:'冷链产品', weight:'28.50', fromAddr:'沈阳市于洪区沈大路 88 号', toAddr:'长春市绿园区青冈路 45 号', loadTime:'2026-10-28 07:32:10', unloadTime:'', freightAmt:'4,180.00'},
- {no:'CD20261028000002', ckcNo:'CKC202610281032002', waybill:'W20261028000012', driver:'刘志强', phone:'139****8834', plate:'辽A·F52R9', status:'充电中', operator:'星星充电', station:'星星充电·沈北新区枢纽站', pile:'B12-02枪', startSoc:41, endSoc:'', startTime:'2026-10-28 10:32:00', endTime:'', kwh:12.8, orderAmt:21.40, wlj:1.15, payAmt:14.72, subsidy:6.68, frozen:356.00, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '未通过', recover:'未追回', fake:'否', createTime:'2026-10-28 10:28:07', syncTime:'2026-10-28 10:32:04', stationAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧', carLoc:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 1 号桩区', photoAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 3 号桩区', photoTime:'2026-10-28 10:31:37', stopReason:'', shipper:'沈阳鲜达供应链有限公司', goods:'生鲜冻品', weight:'16.20', fromAddr:'沈阳市大东区东望街 20 号', toAddr:'哈尔滨市香坊区电碳路 18 号', loadTime:'2026-10-28 08:15:44', unloadTime:'', freightAmt:'3,260.00'},
- {no:'CD20261027000003', ckcNo:'CKC202610271846003', waybill:'W20261027000008', driver:'赵德海', phone:'137****2260', plate:'辽A·G19P6', status:'充电结束', operator:'特来电', station:'特来电·万联物流园充电站', pile:'A01-01枪', startSoc:28, endSoc:86, startTime:'2026-10-27 18:46:00', endTime:'2026-10-27 20:12:00', kwh:52.3, orderAmt:87.61, wlj:1.20, payAmt:62.76, subsidy:24.85, frozen:0, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-27 18:40:11', syncTime:'2026-10-27 20:13:26', stationAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区', carLoc:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 3 号桩区', photoAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 充电站入口东侧', photoTime:'2026-10-27 18:45:22', stopReason:'达到停止阈值', shipper:'沈阳长鑫冷链物流有限公司', goods:'冷链产品', weight:'28.50', fromAddr:'长春市绿园区青冈路 45 号', toAddr:'沈阳市于洪区沈大路 88 号', loadTime:'2026-10-27 09:20:33', unloadTime:'2026-10-27 21:48:02', freightAmt:'4,180.00'},
- {no:'CD20261027000004', ckcNo:'CKC202610271509004', waybill:'W20261027000007', driver:'孙国庆', phone:'136****7712', plate:'辽A·H73T4', status:'充电结束', operator:'小桔充电', station:'小桔充电·铁西工业路站', pile:'C05-01枪', startSoc:55, endSoc:92, startTime:'2026-10-27 15:09:00', endTime:'2026-10-27 16:02:00', kwh:30.6, orderAmt:51.30, wlj:1.18, payAmt:36.11, subsidy:15.19, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-27 15:02:44', syncTime:'2026-10-27 16:03:19', stationAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场', carLoc:'', photoAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场 5 号桩区', photoTime:'2026-10-27 15:08:40', stopReason:'', shipper:'铁岭恒通货运有限公司', goods:'普通货物', weight:'22.00', fromAddr:'铁岭市银州区广裕街 135 号', toAddr:'沈阳市铁西区开发大路 66 号', loadTime:'2026-10-27 08:05:17', unloadTime:'2026-10-27 18:22:40', freightAmt:'3,050.00'},
- {no:'CD20261027000005', ckcNo:'CKC202610271120005', waybill:'W20261027000006', driver:'李长顺', phone:'135****3391', plate:'辽A·J26M8', status:'待支付', operator:'星星充电', station:'星星充电·沈北新区枢纽站', pile:'B03-03枪', startSoc:19, endSoc:64, startTime:'2026-10-27 11:20:00', endTime:'2026-10-27 12:35:00', kwh:44.1, orderAmt:73.86, wlj:1.20, payAmt:52.92, subsidy:20.94, frozen:486.00, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '未通过', recover:'未追回', fake:'否', createTime:'2026-10-27 11:14:38', syncTime:'2026-10-27 12:36:02', stationAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧', carLoc:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 3 号桩区', photoAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 3 号桩区', photoTime:'2026-10-27 11:19:15', stopReason:'达到云快充停止充电额度', shipper:'沈阳鲜达供应链有限公司', goods:'生鲜冻品', weight:'16.20', fromAddr:'沈阳市大东区东望街 20 号', toAddr:'哈尔滨市香坊区电碳路 18 号', loadTime:'2026-10-27 06:48:29', unloadTime:'', freightAmt:'3,260.00'},
- {no:'CD20261026000006', ckcNo:'CKC202610262001006', waybill:'W20261026000005', driver:'马春林', phone:'134****5527', plate:'辽A·K84V3', status:'已支付', operator:'特来电', station:'特来电·浑南产业新城站', pile:'A08-02枪', startSoc:36, endSoc:79, startTime:'2026-10-26 20:01:00', endTime:'2026-10-26 21:18:00', kwh:23.4, orderAmt:39.04, wlj:1.20, payAmt:28.08, subsidy:10.96, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '无异常', abnTime: '—', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-26 19:55:26', syncTime:'2026-10-26 21:19:07', stationAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼', carLoc:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼北侧', photoAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼北侧', photoTime:'2026-10-26 20:00:26', stopReason:'手动停止充电', thawList:[{no:'W20261026000015',amt:'186.40'},{no:'W20261026000016',amt:'110.32'},{no:'W20261026000017',amt:'87.60'}], shipper:'盘锦禹王粮油物流部', goods:'粮油制品', weight:'30.80', fromAddr:'盘锦市双台子区中华北路 52 号', toAddr:'沈阳市皇姑区黄河北大街 96 号', loadTime:'2026-10-26 12:10:05', unloadTime:'', freightAmt:'2,890.00'},
- {no:'CD20261026000013', ckcNo:'CKC202610262001006', waybill:'W20261026000014', driver:'马春林', phone:'134****5527', plate:'辽A·K84V3', status:'已支付', operator:'特来电', station:'特来电·浑南产业新城站', pile:'A08-02枪', startSoc:36, endSoc:79, startTime:'2026-10-26 20:01:00', endTime:'2026-10-26 21:18:00', kwh:15.5, orderAmt:26.03, wlj:1.20, payAmt:18.60, subsidy:7.43, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '无异常', abnTime: '—', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-26 19:55:26', syncTime:'2026-10-26 21:19:07', stationAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼', carLoc:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼北侧', photoAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼北侧', photoTime:'2026-10-26 20:00:26', stopReason:'', thawList:[{no:'W20261026000015',amt:'186.40'},{no:'W20261026000016',amt:'110.32'},{no:'W20261026000017',amt:'87.60'}], shipper:'沈阳鲜达供应链有限公司', goods:'生鲜冻品', weight:'16.20', fromAddr:'沈阳市大东区东望街 20 号', toAddr:'哈尔滨市香坊区电碳路 18 号', loadTime:'2026-10-26 12:10:05', unloadTime:'', freightAmt:'3,260.00'},
- {no:'CD20261026000007', ckcNo:'CKC202610260947007', waybill:'W20261026000004', driver:'周永康', phone:'133****9903', plate:'辽A·L37N5', status:'已支付', operator:'小桔充电', station:'小桔充电·铁西工业路站', pile:'C02-01枪', startSoc:22, endSoc:88, startTime:'2026-10-26 09:47:00', endTime:'2026-10-26 11:23:00', kwh:61.7, orderAmt:103.24, wlj:1.20, payAmt:74.04, subsidy:29.20, frozen:0, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '无异常', abnTime: '—', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-26 09:41:53', syncTime:'2026-10-26 11:24:40', stationAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场', carLoc:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场 5 号桩区', photoAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场 5 号桩区', photoTime:'2026-10-26 09:46:31', stopReason:'达到停止阈值', shipper:'铁岭恒通货运有限公司', goods:'普通货物', weight:'22.00', fromAddr:'铁岭市银州区广裕街 135 号', toAddr:'沈阳市铁西区开发大路 66 号', loadTime:'2026-10-26 05:55:41', unloadTime:'2026-10-26 15:31:18', freightAmt:'3,050.00'},
- {no:'CD20261025000008', ckcNo:'CKC202610251612008', waybill:'W20261025000003', driver:'吴建军', phone:'132****4468', plate:'辽A·M92Q7', status:'已支付', operator:'星星充电', station:'星星充电·沈北新区枢纽站', pile:'B07-01枪', startSoc:47, endSoc:95, startTime:'2026-10-25 16:12:00', endTime:'2026-10-25 17:36:00', kwh:42.5, orderAmt:71.18, wlj:1.15, payAmt:48.88, subsidy:22.30, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '无异常', abnTime: '—', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-25 16:06:19', syncTime:'2026-10-25 17:38:02', stationAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧', carLoc:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 3 号桩区', photoAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 3 号桩区', photoTime:'2026-10-25 16:11:09', stopReason:'', shipper:'抚顺同益商贸物流中心', goods:'日用百货', weight:'18.40', fromAddr:'抚顺市顺城区新华大街 61 号', toAddr:'沈阳市沈北新区道义大街 128 号', loadTime:'2026-10-25 10:22:56', unloadTime:'2026-10-25 20:40:33', freightAmt:'2,540.00'},
- {no:'CD20261025000009', ckcNo:'CKC202610251058009', waybill:'W20261025000002', driver:'郑卫东', phone:'131****6642', plate:'辽A·N48S1', status:'充电中', operator:'特来电', station:'特来电·万联物流园充电站', pile:'A05-02枪', startSoc:30, endSoc:'', startTime:'2026-10-25 10:58:00', endTime:'', kwh:18.2, orderAmt:30.51, wlj:1.20, payAmt:21.84, subsidy:8.67, frozen:398.00, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '未通过', recover:'未追回', fake:'否', createTime:'2026-10-25 10:52:31', syncTime:'2026-10-25 11:40:15', stationAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区', carLoc:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 3 号桩区', photoAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 充电站入口东侧', photoTime:'2026-10-25 10:57:12', stopReason:'', shipper:'沈阳长鑫冷链物流有限公司', goods:'冷链产品', weight:'28.50', fromAddr:'沈阳市于洪区沈大路 88 号', toAddr:'锦州市太和区解放路 33 号', loadTime:'2026-10-25 06:30:12', unloadTime:'', freightAmt:'3,970.00'},
- {no:'CD20261024000010', ckcNo:'CKC202610241423010', waybill:'W20261024000001', driver:'冯玉梅', phone:'130****2285', plate:'辽A·P63U9', status:'充电中', operator:'小桔充电', station:'小桔充电·铁西工业路站', pile:'C09-02枪', startSoc:26, endSoc:'', startTime:'2026-10-24 14:23:00', endTime:'', kwh:9.6, orderAmt:16.08, wlj:1.18, payAmt:11.33, subsidy:4.75, frozen:287.00, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '未通过', recover:'未追回', fake:'否', createTime:'2026-10-24 14:17:48', syncTime:'2026-10-24 15:05:22', stationAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场', carLoc:'', photoAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场 5 号桩区', photoTime:'2026-10-24 14:22:05', stopReason:'', shipper:'本溪北台钢材物流园', goods:'钢材制品', weight:'34.60', fromAddr:'本溪市平山区北台路 17 号', toAddr:'沈阳市苏家屯区雪松路 85 号', loadTime:'2026-10-24 09:12:38', unloadTime:'', freightAmt:'4,520.00'},
- {no:'CD20261022000012', ckcNo:'CKC202610222014012', waybill:'W20261022000010', driver:'段成林', phone:'158****7719', plate:'辽A·S52X3', status:'已完成', operator:'特来电', station:'特来电·浑南产业新城站', pile:'A11-01枪', startSoc:'', endSoc:'', startTime:'2026-10-22 20:14:00', endTime:'', kwh:0.32, orderAmt:0.54, wlj:1.20, payAmt:0.38, subsidy:0.16, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '取消运单', abnTime: '2026-10-22 20:08:39', ocr: '未通过', recover:'未追回', fake:'是', createTime:'2026-10-22 20:08:39', syncTime:'2026-10-22 20:22:47', stationAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼', carLoc:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼北侧', photoAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼北侧', photoTime:'2026-10-22 20:13:26', stopReason:'', shipper:'营口港丰物流有限公司', goods:'化工原料', weight:'26.10', fromAddr:'营口市西市区滨海路 188 号', toAddr:'沈阳市于洪区沈大路 88 号', loadTime:'2026-10-22 11:05:53', unloadTime:'', freightAmt:'3,680.00'},
+ {no:'CD20261028000001', ckcNo:'CKC202610280915001', waybill:'W20261028000011', driver:'王建国', phone:'138****4021', plate:'辽A·D81K2', status:'充电中', operator:'特来电', station:'特来电·万联物流园充电站', pile:'A03-01枪', startSoc:32, endSoc:'', startTime:'2026-10-28 09:15:00', endTime:'', kwh:36.4, orderAmt:60.98, wlj:1.2035, frozen:520.00, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '未通过', recover:'未追回', fake:'否', createTime:'2026-10-28 09:10:22', syncTime:'2026-10-28 09:15:03', stationAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区', carLoc:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 3 号桩区', photoAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 充电站入口东侧', photoTime:'2026-10-28 09:14:21', stopReason:'', shipper:'沈阳长鑫冷链物流有限公司', goods:'冷链产品', weight:'28.50', fromAddr:'沈阳市于洪区沈大路 88 号', toAddr:'长春市绿园区青冈路 45 号', loadTime:'2026-10-28 07:32:10', unloadTime:'', freightAmt:'4,180.00'},
+ {no:'CD20261028000002', ckcNo:'CKC202610281032002', waybill:'W20261028000012', driver:'刘志强', phone:'139****8834', plate:'辽A·F52R9', status:'充电中', operator:'星星充电', station:'星星充电·沈北新区枢纽站', pile:'B12-02枪', startSoc:41, endSoc:'', startTime:'2026-10-28 10:32:00', endTime:'', kwh:12.8, orderAmt:21.40, wlj:1.1542, frozen:356.00, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '未通过', recover:'未追回', fake:'否', createTime:'2026-10-28 10:28:07', syncTime:'2026-10-28 10:32:04', stationAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧', carLoc:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 1 号桩区', photoAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 3 号桩区', photoTime:'2026-10-28 10:31:37', stopReason:'', shipper:'沈阳鲜达供应链有限公司', goods:'生鲜冻品', weight:'16.20', fromAddr:'沈阳市大东区东望街 20 号', toAddr:'哈尔滨市香坊区电碳路 18 号', loadTime:'2026-10-28 08:15:44', unloadTime:'', freightAmt:'3,260.00'},
+ {no:'CD20261027000003', ckcNo:'CKC202610271846003', waybill:'W20261027000008', driver:'赵德海', phone:'137****2260', plate:'辽A·G19P6', status:'充电结束', operator:'特来电', station:'特来电·万联物流园充电站', pile:'A01-01枪', startSoc:28, endSoc:86, startTime:'2026-10-27 18:46:00', endTime:'2026-10-27 20:12:00', kwh:52.3, orderAmt:87.61, wlj:1.1986, frozen:0, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-27 18:40:11', syncTime:'2026-10-27 20:13:26', stationAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区', carLoc:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 3 号桩区', photoAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 充电站入口东侧', photoTime:'2026-10-27 18:45:22', stopReason:'达到停止阈值', shipper:'沈阳长鑫冷链物流有限公司', goods:'冷链产品', weight:'28.50', fromAddr:'长春市绿园区青冈路 45 号', toAddr:'沈阳市于洪区沈大路 88 号', loadTime:'2026-10-27 09:20:33', unloadTime:'2026-10-27 21:48:02', freightAmt:'4,180.00'},
+ {no:'CD20261027000004', ckcNo:'CKC202610271509004', waybill:'W20261027000007', driver:'孙国庆', phone:'136****7712', plate:'辽A·H73T4', status:'充电结束', operator:'小桔充电', station:'小桔充电·铁西工业路站', pile:'C05-01枪', startSoc:55, endSoc:92, startTime:'2026-10-27 15:09:00', endTime:'2026-10-27 16:02:00', kwh:30.6, orderAmt:51.30, wlj:1.1832, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-27 15:02:44', syncTime:'2026-10-27 16:03:19', stationAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场', carLoc:'', photoAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场 5 号桩区', photoTime:'2026-10-27 15:08:40', stopReason:'', shipper:'铁岭恒通货运有限公司', goods:'普通货物', weight:'22.00', fromAddr:'铁岭市银州区广裕街 135 号', toAddr:'沈阳市铁西区开发大路 66 号', loadTime:'2026-10-27 08:05:17', unloadTime:'2026-10-27 18:22:40', freightAmt:'3,050.00'},
+ {no:'CD20261027000005', ckcNo:'CKC202610271120005', waybill:'W20261027000006', driver:'李长顺', phone:'135****3391', plate:'辽A·J26M8', status:'待支付', operator:'星星充电', station:'星星充电·沈北新区枢纽站', pile:'B03-03枪', startSoc:19, endSoc:64, startTime:'2026-10-27 11:20:00', endTime:'2026-10-27 12:35:00', kwh:44.1, orderAmt:73.86, wlj:1.2021, frozen:486.00, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '未通过', recover:'未追回', fake:'否', createTime:'2026-10-27 11:14:38', syncTime:'2026-10-27 12:36:02', stationAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧', carLoc:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 3 号桩区', photoAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 3 号桩区', photoTime:'2026-10-27 11:19:15', stopReason:'达到云快充停止充电额度', shipper:'沈阳鲜达供应链有限公司', goods:'生鲜冻品', weight:'16.20', fromAddr:'沈阳市大东区东望街 20 号', toAddr:'哈尔滨市香坊区电碳路 18 号', loadTime:'2026-10-27 06:48:29', unloadTime:'', freightAmt:'3,260.00'},
+ {no:'CD20261026000006', ckcNo:'CKC202610262001006', waybill:'W20261026000005', driver:'马春林', phone:'134****5527', plate:'辽A·K84V3', status:'已支付', operator:'特来电', station:'特来电·浑南产业新城站', pile:'A08-02枪', startSoc:36, endSoc:79, startTime:'2026-10-26 20:01:00', endTime:'2026-10-26 21:18:00', kwh:23.4, orderAmt:39.04, wlj:1.1963, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '无异常', abnTime: '—', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-26 19:55:26', syncTime:'2026-10-26 21:19:07', stationAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼', carLoc:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼北侧', photoAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼北侧', photoTime:'2026-10-26 20:00:26', stopReason:'手动停止充电', thawList:[{no:'W20261026000015',amt:'186.40'},{no:'W20261026000016',amt:'110.32'},{no:'W20261026000017',amt:'87.60'}], shipper:'盘锦禹王粮油物流部', goods:'粮油制品', weight:'30.80', fromAddr:'盘锦市双台子区中华北路 52 号', toAddr:'沈阳市皇姑区黄河北大街 96 号', loadTime:'2026-10-26 12:10:05', unloadTime:'', freightAmt:'2,890.00'},
+ {no:'CD20261026000013', ckcNo:'CKC202610262001006', waybill:'W20261026000014', driver:'马春林', phone:'134****5527', plate:'辽A·K84V3', status:'已支付', operator:'特来电', station:'特来电·浑南产业新城站', pile:'A08-02枪', startSoc:36, endSoc:79, startTime:'2026-10-26 20:01:00', endTime:'2026-10-26 21:18:00', kwh:15.5, orderAmt:26.03, wlj:1.2007, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '无异常', abnTime: '—', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-26 19:55:26', syncTime:'2026-10-26 21:19:07', stationAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼', carLoc:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼北侧', photoAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼北侧', photoTime:'2026-10-26 20:00:26', stopReason:'', thawList:[{no:'W20261026000015',amt:'186.40'},{no:'W20261026000016',amt:'110.32'},{no:'W20261026000017',amt:'87.60'}], shipper:'沈阳鲜达供应链有限公司', goods:'生鲜冻品', weight:'16.20', fromAddr:'沈阳市大东区东望街 20 号', toAddr:'哈尔滨市香坊区电碳路 18 号', loadTime:'2026-10-26 12:10:05', unloadTime:'', freightAmt:'3,260.00'},
+ {no:'CD20261026000007', ckcNo:'CKC202610260947007', waybill:'W20261026000004', driver:'周永康', phone:'133****9903', plate:'辽A·L37N5', status:'已支付', operator:'小桔充电', station:'小桔充电·铁西工业路站', pile:'C02-01枪', startSoc:22, endSoc:88, startTime:'2026-10-26 09:47:00', endTime:'2026-10-26 11:23:00', kwh:61.7, orderAmt:103.24, wlj:1.1948, frozen:0, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '无异常', abnTime: '—', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-26 09:41:53', syncTime:'2026-10-26 11:24:40', stationAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场', carLoc:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场 5 号桩区', photoAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场 5 号桩区', photoTime:'2026-10-26 09:46:31', stopReason:'达到停止阈值', shipper:'铁岭恒通货运有限公司', goods:'普通货物', weight:'22.00', fromAddr:'铁岭市银州区广裕街 135 号', toAddr:'沈阳市铁西区开发大路 66 号', loadTime:'2026-10-26 05:55:41', unloadTime:'2026-10-26 15:31:18', freightAmt:'3,050.00'},
+ {no:'CD20261025000008', ckcNo:'CKC202610251612008', waybill:'W20261025000003', driver:'吴建军', phone:'132****4468', plate:'辽A·M92Q7', status:'已支付', operator:'星星充电', station:'星星充电·沈北新区枢纽站', pile:'B07-01枪', startSoc:47, endSoc:95, startTime:'2026-10-25 16:12:00', endTime:'2026-10-25 17:36:00', kwh:42.5, orderAmt:71.18, wlj:1.1527, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '无异常', abnTime: '—', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-25 16:06:19', syncTime:'2026-10-25 17:38:02', stationAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧', carLoc:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 3 号桩区', photoAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 3 号桩区', photoTime:'2026-10-25 16:11:09', stopReason:'', shipper:'抚顺同益商贸物流中心', goods:'日用百货', weight:'18.40', fromAddr:'抚顺市顺城区新华大街 61 号', toAddr:'沈阳市沈北新区道义大街 128 号', loadTime:'2026-10-25 10:22:56', unloadTime:'2026-10-25 20:40:33', freightAmt:'2,540.00'},
+ {no:'CD20261025000009', ckcNo:'CKC202610251058009', waybill:'W20261025000002', driver:'郑卫东', phone:'131****6642', plate:'辽A·N48S1', status:'充电中', operator:'特来电', station:'特来电·万联物流园充电站', pile:'A05-02枪', startSoc:30, endSoc:'', startTime:'2026-10-25 10:58:00', endTime:'', kwh:18.2, orderAmt:30.51, wlj:1.1975, frozen:398.00, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '未通过', recover:'未追回', fake:'否', createTime:'2026-10-25 10:52:31', syncTime:'2026-10-25 11:40:15', stationAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区', carLoc:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 3 号桩区', photoAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 充电站入口东侧', photoTime:'2026-10-25 10:57:12', stopReason:'', shipper:'沈阳长鑫冷链物流有限公司', goods:'冷链产品', weight:'28.50', fromAddr:'沈阳市于洪区沈大路 88 号', toAddr:'锦州市太和区解放路 33 号', loadTime:'2026-10-25 06:30:12', unloadTime:'', freightAmt:'3,970.00'},
+ {no:'CD20261024000010', ckcNo:'CKC202610241423010', waybill:'W20261024000001', driver:'冯玉梅', phone:'130****2285', plate:'辽A·P63U9', status:'充电中', operator:'小桔充电', station:'小桔充电·铁西工业路站', pile:'C09-02枪', startSoc:26, endSoc:'', startTime:'2026-10-24 14:23:00', endTime:'', kwh:9.6, orderAmt:16.08, wlj:1.1819, frozen:287.00, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '未付款', waybillAbn: '无异常', abnTime: '—', ocr: '未通过', recover:'未追回', fake:'否', createTime:'2026-10-24 14:17:48', syncTime:'2026-10-24 15:05:22', stationAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场', carLoc:'', photoAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场 5 号桩区', photoTime:'2026-10-24 14:22:05', stopReason:'', shipper:'本溪北台钢材物流园', goods:'钢材制品', weight:'34.60', fromAddr:'本溪市平山区北台路 17 号', toAddr:'沈阳市苏家屯区雪松路 85 号', loadTime:'2026-10-24 09:12:38', unloadTime:'', freightAmt:'4,520.00'},
+ {no:'CD20261022000012', ckcNo:'CKC202610222014012', waybill:'W20261022000010', driver:'段成林', phone:'158****7719', plate:'辽A·S52X3', status:'已完成', operator:'特来电', station:'特来电·浑南产业新城站', pile:'A11-01枪', startSoc:'', endSoc:'', startTime:'2026-10-22 20:14:00', endTime:'', kwh:0.32, orderAmt:0.54, wlj:1.2014, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '取消运单', abnTime: '2026-10-22 20:08:39', ocr: '未通过', recover:'未追回', fake:'是', createTime:'2026-10-22 20:08:39', syncTime:'2026-10-22 20:22:47', stationAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼', carLoc:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼北侧', photoAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼北侧', photoTime:'2026-10-22 20:13:26', stopReason:'', shipper:'营口港丰物流有限公司', goods:'化工原料', weight:'26.10', fromAddr:'营口市西市区滨海路 188 号', toAddr:'沈阳市于洪区沈大路 88 号', loadTime:'2026-10-22 11:05:53', unloadTime:'', freightAmt:'3,680.00'},
  /* 追回相关演示数据：已追回 ×2（取消运单 / 终止结算）、恢复正常支付 ×1（运单异常已撤销）、未追回 ×1（终止结算） */
- {no:'CD20261021000017', ckcNo:'CKC202610210931017', waybill:'W20261021000018', driver:'李春生', phone:'137****5093', plate:'辽A·T24B8', status:'已支付', operator:'特来电', station:'特来电·万联物流园充电站', pile:'A07-03枪', startSoc:24, endSoc:81, startTime:'2026-10-21 09:31:00', endTime:'2026-10-21 10:42:00', kwh:52.0, orderAmt:87.36, wlj:1.20, payAmt:62.40, subsidy:24.96, frozen:0, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '取消运单', abnTime: '2026-10-21 09:26:38', ocr: '通过', recover:'已追回', fake:'否', createTime:'2026-10-21 09:26:38', syncTime:'2026-10-21 10:44:12', stationAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区', carLoc:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 3 号桩区', photoAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 3 号桩区', photoTime:'2026-10-21 09:30:18', stopReason:'手动停止充电', shipper:'沈阳长鑫冷链物流有限公司', goods:'冷链产品', weight:'31.20', fromAddr:'沈阳市于洪区沈大路 88 号', toAddr:'哈尔滨市香坊区化四路 22 号', loadTime:'2026-10-21 06:58:14', unloadTime:'', freightAmt:'5,260.00'},
- {no:'CD20261020000018', ckcNo:'CKC202610201548018', waybill:'W20261020000016', driver:'高志伟', phone:'135****7781', plate:'辽A·W61C3', status:'已支付', operator:'星星充电', station:'星星充电·沈北新区枢纽站', pile:'B05-02枪', startSoc:38, endSoc:90, startTime:'2026-10-20 15:48:00', endTime:'2026-10-20 16:55:00', kwh:44.8, orderAmt:74.82, wlj:1.15, payAmt:51.52, subsidy:23.30, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '终止结算', abnTime: '2026-10-20 15:42:19', ocr: '通过', recover:'已追回', fake:'否', createTime:'2026-10-20 15:42:19', syncTime:'2026-10-20 16:58:40', stationAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧', carLoc:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 2 号桩区', photoAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 2 号桩区', photoTime:'2026-10-20 15:47:22', stopReason:'停止指令超时', shipper:'营口港丰物流有限公司', goods:'化工原料', weight:'22.80', fromAddr:'营口市西市区滨海路 188 号', toAddr:'沈阳市铁西区北一西路 26 号', loadTime:'2026-10-20 12:20:07', unloadTime:'', freightAmt:'3,180.00'},
- {no:'CD20261019000019', ckcNo:'CKC202610191022019', waybill:'W20261019000021', driver:'宋晓峰', phone:'136****2245', plate:'辽A·Y98D5', status:'已支付', operator:'小桔充电', station:'小桔充电·铁西工业路站', pile:'C01-02枪', startSoc:44, endSoc:87, startTime:'2026-10-19 10:22:00', endTime:'2026-10-19 11:28:00', kwh:38.6, orderAmt:64.86, wlj:1.18, payAmt:45.55, subsidy:19.31, frozen:0, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '无异常', abnTime: '2026-10-19 10:16:05', ocr: '通过', recover:'恢复正常支付', fake:'否', createTime:'2026-10-19 10:16:05', syncTime:'2026-10-19 11:30:22', stationAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场', carLoc:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场 6 号桩区', photoAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场 6 号桩区', photoTime:'2026-10-19 10:21:34', stopReason:'达到停止阈值', shipper:'本溪北台钢材物流园', goods:'钢材制品', weight:'29.40', fromAddr:'本溪市平山区北台路 17 号', toAddr:'沈阳市浑南区全运路 109 号', loadTime:'2026-10-19 07:41:56', unloadTime:'', freightAmt:'4,020.00'},
- {no:'CD20261018000020', ckcNo:'CKC202610180913020', waybill:'W20261018000024', driver:'崔明亮', phone:'138****6630', plate:'辽A·Z15F7', status:'已支付', operator:'特来电', station:'特来电·浑南产业新城站', pile:'A09-01枪', startSoc:29, endSoc:76, startTime:'2026-10-18 09:13:00', endTime:'2026-10-18 10:20:00', kwh:41.2, orderAmt:68.80, wlj:1.20, payAmt:49.44, subsidy:19.36, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '终止结算', abnTime: '2026-10-18 09:08:41', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-18 09:08:41', syncTime:'2026-10-18 10:22:35', stationAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼', carLoc:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼南侧', photoAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼南侧', photoTime:'2026-10-18 09:12:41', stopReason:'', shipper:'沈阳长鑫冷链物流有限公司', goods:'冷链产品', weight:'25.60', fromAddr:'沈阳市于洪区沈大路 88 号', toAddr:'大连市金州区东北大街 66 号', loadTime:'2026-10-18 05:12:30', unloadTime:'', freightAmt:'3,860.00'}
+ {no:'CD20261021000017', ckcNo:'CKC202610210931017', waybill:'W20261021000018', driver:'李春生', phone:'137****5093', plate:'辽A·T24B8', status:'已支付', operator:'特来电', station:'特来电·万联物流园充电站', pile:'A07-03枪', startSoc:24, endSoc:81, startTime:'2026-10-21 09:31:00', endTime:'2026-10-21 10:42:00', kwh:52.0, orderAmt:87.36, wlj:1.1952, frozen:0, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '取消运单', abnTime: '2026-10-21 09:26:38', ocr: '通过', recover:'已追回', fake:'否', createTime:'2026-10-21 09:26:38', syncTime:'2026-10-21 10:44:12', stationAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区', carLoc:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 3 号桩区', photoAddr:'辽宁省沈阳市苏家屯区丁香街 186 号 万联物流园 A 区 3 号桩区', photoTime:'2026-10-21 09:30:18', stopReason:'手动停止充电', shipper:'沈阳长鑫冷链物流有限公司', goods:'冷链产品', weight:'31.20', fromAddr:'沈阳市于洪区沈大路 88 号', toAddr:'哈尔滨市香坊区化四路 22 号', loadTime:'2026-10-21 06:58:14', unloadTime:'', freightAmt:'5,260.00'},
+ {no:'CD20261020000018', ckcNo:'CKC202610201548018', waybill:'W20261020000016', driver:'高志伟', phone:'135****7781', plate:'辽A·W61C3', status:'已支付', operator:'星星充电', station:'星星充电·沈北新区枢纽站', pile:'B05-02枪', startSoc:38, endSoc:90, startTime:'2026-10-20 15:48:00', endTime:'2026-10-20 16:55:00', kwh:44.8, orderAmt:74.82, wlj:1.1503, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '终止结算', abnTime: '2026-10-20 15:42:19', ocr: '通过', recover:'已追回', fake:'否', createTime:'2026-10-20 15:42:19', syncTime:'2026-10-20 16:58:40', stationAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧', carLoc:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 2 号桩区', photoAddr:'辽宁省沈阳市沈北新区辉山大街 123 号 枢纽货运站西侧 2 号桩区', photoTime:'2026-10-20 15:47:22', stopReason:'停止指令超时', shipper:'营口港丰物流有限公司', goods:'化工原料', weight:'22.80', fromAddr:'营口市西市区滨海路 188 号', toAddr:'沈阳市铁西区北一西路 26 号', loadTime:'2026-10-20 12:20:07', unloadTime:'', freightAmt:'3,180.00'},
+ {no:'CD20261019000019', ckcNo:'CKC202610191022019', waybill:'W20261019000021', driver:'宋晓峰', phone:'136****2245', plate:'辽A·Y98D5', status:'已支付', operator:'小桔充电', station:'小桔充电·铁西工业路站', pile:'C01-02枪', startSoc:44, endSoc:87, startTime:'2026-10-19 10:22:00', endTime:'2026-10-19 11:28:00', kwh:38.6, orderAmt:64.86, wlj:1.1846, frozen:0, whSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '无异常', abnTime: '2026-10-19 10:16:05', ocr: '通过', recover:'恢复正常支付', fake:'否', createTime:'2026-10-19 10:16:05', syncTime:'2026-10-19 11:30:22', stationAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场', carLoc:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场 6 号桩区', photoAddr:'辽宁省沈阳市铁西区开发大路 22 号 工业路停车场 6 号桩区', photoTime:'2026-10-19 10:21:34', stopReason:'达到停止阈值', shipper:'本溪北台钢材物流园', goods:'钢材制品', weight:'29.40', fromAddr:'本溪市平山区北台路 17 号', toAddr:'沈阳市浑南区全运路 109 号', loadTime:'2026-10-19 07:41:56', unloadTime:'', freightAmt:'4,020.00'},
+ {no:'CD20261018000020', ckcNo:'CKC202610180913020', waybill:'W20261018000024', driver:'崔明亮', phone:'138****6630', plate:'辽A·Z15F7', status:'已支付', operator:'特来电', station:'特来电·浑南产业新城站', pile:'A09-01枪', startSoc:29, endSoc:76, startTime:'2026-10-18 09:13:00', endTime:'2026-10-18 10:20:00', kwh:41.2, orderAmt:68.80, wlj:1.1938, frozen:0, whSubj:'鲁通冷链物流有限公司', settleSubj:'鲁通冷链物流有限公司', belongCo: '万联易达物流科技有限公司', waybillPay: '已支付', waybillAbn: '终止结算', abnTime: '2026-10-18 09:08:41', ocr: '通过', recover:'未追回', fake:'否', createTime:'2026-10-18 09:08:41', syncTime:'2026-10-18 10:22:35', stationAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼', carLoc:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼南侧', photoAddr:'辽宁省沈阳市浑南区全运五路 35 号 产业新城配套楼南侧', photoTime:'2026-10-18 09:12:41', stopReason:'', shipper:'沈阳长鑫冷链物流有限公司', goods:'冷链产品', weight:'25.60', fromAddr:'沈阳市于洪区沈大路 88 号', toAddr:'大连市金州区东北大街 66 号', loadTime:'2026-10-18 05:12:30', unloadTime:'', freightAmt:'3,860.00'}
 ];
 /* ===== 充电订单状态口径（2026-11-30 收敛为 7 值）=====
    4PL 订单状态枚举：10 启动中 / 20 充电中 / 30 停止中 / 40 已结束 / 50 待支付 / 60 已完成 / 90 未知；
@@ -138,26 +140,44 @@ LIVE.chargeOrders = [
     fromAddr:'沈阳市于洪区沈大路 88 号', toAddr:'长春市绿园区青冈路 45 号', startSoc:'', endSoc:'', endTime:'', payAmt:0, subsidy:0};
   const extras=[
     Object.assign({}, base, {no:'CD20261110000021', ckcNo:'—', waybill:'W20261110000031', driver:'王建国', phone:'138****4021', plate:'辽A·D81K2',
-      status:'启动中', pile:'A03-01枪', startTime:'', kwh:0, orderAmt:0, wlj:1.20, frozen:456.00,
+      status:'启动中', pile:'A03-01枪', startTime:'', kwh:0, orderAmt:0, wlj:1.2028, frozen:456.00,
       createTime:'2026-11-10 09:05:12', syncTime:'2026-11-10 09:05:40', photoTime:'2026-11-10 09:04:48', stopReason:''}),
     Object.assign({}, base, {no:'CD20261110000022', ckcNo:'CKC202611100912022', waybill:'W20261110000032', driver:'刘志强', phone:'139****8834', plate:'辽A·F52R9',
-      status:'停止中', pile:'A05-02枪', startSoc:33, startTime:'2026-11-10 09:12:00', kwh:18.40, orderAmt:30.91, wlj:1.20, frozen:420.00,
+      status:'停止中', pile:'A05-02枪', startSoc:33, startTime:'2026-11-10 09:12:00', kwh:18.40, orderAmt:30.91, wlj:1.1991, frozen:420.00,
       createTime:'2026-11-10 09:06:20', syncTime:'2026-11-10 10:02:15', photoTime:'2026-11-10 09:11:36', stopReason:''}),
     Object.assign({}, base, {no:'CD20261109000023', ckcNo:'CKC202611092010023', waybill:'W20261109000029', driver:'赵德海', phone:'137****2260', plate:'辽A·G19P6',
-      status:'充电中', pile:'A08-01枪', startSoc:27, startTime:'2026-11-09 20:10:00', kwh:32.70, orderAmt:55.20, wlj:1.20, frozen:512.00,
+      status:'充电中', pile:'A08-01枪', startSoc:27, startTime:'2026-11-09 20:10:00', kwh:32.70, orderAmt:55.20, wlj:1.2033, frozen:512.00,
       createTime:'2026-11-09 20:04:36', syncTime:'2026-11-09 21:05:48', photoTime:'2026-11-09 20:09:22', stopReason:''}),
     Object.assign({}, base, {no:'CD20261109000024', ckcNo:'—', waybill:'W20261109000030', driver:'孙国庆', phone:'136****7712', plate:'辽A·H73T4',
-      status:'未知', pile:'A11-02枪', startTime:'', kwh:0, orderAmt:0, wlj:1.15, frozen:380.00,
+      status:'未知', pile:'A11-02枪', startTime:'', kwh:0, orderAmt:0, wlj:1.1511, frozen:380.00,
       createTime:'2026-11-09 18:22:04', syncTime:'2026-11-09 18:25:31', photoTime:'2026-11-09 18:21:39', stopReason:''})
   ];
   extras.forEach(function(o){ LIVE.chargeOrders.unshift(normalize(o)); });
+
+  /* ===== 2026-12-01：总订单号 / 子订单号、结算主体与金额派生（演示数据一次性生成） =====
+     ① 子订单号＝总订单号-序号；同一云快充订单拆出的多张子单共用一个总订单号（演示 CD20261026000006 拆 2 张子单）；
+     ② 结算主体＝所属运营商的运营商认证主体名称（314.5 口径），也是列表「结算主体」筛选项取值；
+     ③ 时段明细、万联价（4 位）、实付与补贴由 cgPeriods() 统一派生，保证三条勾稽：
+        时段小计合计＝订单金额、实付金额＝万联价×充电度数、补贴金额＝订单金额−实付金额。 */
+  const byCkc={};
+  LIVE.chargeOrders.forEach(function(o){
+    o.mainNo=o.no;
+    if(o.ckcNo&&o.ckcNo!=='—'){ if(byCkc[o.ckcNo]) o.mainNo=byCkc[o.ckcNo]; else byCkc[o.ckcNo]=o.no; }
+  });
+  const seqOf={};
+  LIVE.chargeOrders.forEach(function(o){
+    seqOf[o.mainNo]=(seqOf[o.mainNo]||0)+1;
+    o.no=o.mainNo+'-'+seqOf[o.mainNo];
+    o.settleSubj=CG_OPERATOR_SUBJ[o.operator]||o.settleSubj;
+    cgPeriods(o);
+  });
 })();
 
 /* 4PL 端 · 追回记录（一行＝一次追回登记：追回凭证张数 + 备注 + 操作动作/操作人/操作时间，与油气口径一致） */
 LIVE.chargeRecovers = {
-  CD20261021000017:{resume:false, opr:'新增', by:'张世民（运营中台）', time:'2026-10-21 15:42:10', remark:'已与云快充核对并线下追缴，款项已退回平台账户', files:2},
-  CD20261020000018:{resume:false, opr:'新增', by:'李静（运营中台）', time:'2026-10-20 18:05:33', remark:'终止结算运单已撤回，充电费用由司机账户扣回', files:1},
-  CD20261019000019:{resume:true, opr:'恢复正常支付', by:'张世民（运营中台）', time:'2026-10-19 14:20:07', remark:'', files:0}
+  'CD20261021000017-1':{resume:false, opr:'新增', by:'张世民（运营中台）', time:'2026-10-21 15:42:10', remark:'已与云快充核对并线下追缴，款项已退回平台账户', files:2},
+  'CD20261020000018-1':{resume:false, opr:'新增', by:'李静（运营中台）', time:'2026-10-20 18:05:33', remark:'终止结算运单已撤回，充电费用由司机账户扣回', files:1},
+  'CD20261019000019-1':{resume:true, opr:'恢复正常支付', by:'张世民（运营中台）', time:'2026-10-19 14:20:07', remark:'', files:0}
 };
 function liveFilters(page){
   return '<div class="card"><div class="filters">'+LIVE_FILTERS[page].map(([label,key,type,opt])=>{
@@ -1137,6 +1157,7 @@ VIEWS.chargeOrders=()=>{
   const list=liveRows('chargeOrders');
   const rows=list.map(o=>'<tr>'
     +'<td><b class="mono">'+o.no+'</b></td>'
+    +'<td class="mono">'+o.mainNo+'</td>'
     +'<td class="mono">'+o.ckcNo+'</td>'
     +'<td class="mono">'+o.waybill+'</td>'
     +'<td>'+o.driver+'</td>'
@@ -1144,11 +1165,11 @@ VIEWS.chargeOrders=()=>{
     +'<td class="mono">'+o.plate+'</td>'
     +'<td>'+cgStatusBadge(o.status)+leqiFieldHelp('cgStatus')+'</td>'
     +'<td>'+o.operator+'</td>'
-    +'<td>'+o.station+'<div class="t2">'+o.pile+'</div></td>'
-    +'<td class="mono">'+(o.startTime||'—')+'</td>'
+    +'<td>'+o.station+'</td>'
+    +'<td class="mono">'+(o.createTime||'—')+'</td>'
     +'<td class="num">'+(o.kwh?o.kwh.toFixed(2):'—')+'</td>'
     +'<td class="num">'+cgMoney(o.orderAmt)+'</td>'
-    +'<td class="num" style="white-space:nowrap">'+o.wlj.toFixed(2)+' 元/度'+leqiFieldHelp('cgWlj')+'</td>'
+    +'<td class="num" style="white-space:nowrap">'+o.wlj.toFixed(4)+' 元/度'+leqiFieldHelp('cgWlj')+'</td>'
     +'<td class="num">'+cgMoney(o.subsidy)+leqiFieldHelp('cgSubsidy')+'</td>'
     +'<td class="num">'+cgMoney(o.payAmt)+leqiFieldHelp('cgPayAmt')+'</td>'
     +'<td>'+o.shipper+'</td>'
@@ -1169,27 +1190,64 @@ VIEWS.chargeOrders=()=>{
     +'</tr>');
   return liveFilters('chargeOrders')
     +liveListCard('充电订单管理','<button class="btn sm" onclick="liveExport(\'chargeOrders\')">导出</button>',
-      ['能源订单号','云快充订单号','关联运单号','司机姓名','手机号'+leqiFieldHelp('cgPhone'),'车牌号','订单状态'+leqiFieldHelp('cgStatus'),'运营商名称','站点名称','启动时间','充电量(度)','订单金额','万联价(元/度)'+leqiFieldHelp('cgWlj'),'补贴金额'+leqiFieldHelp('cgSubsidy'),'实付金额'+leqiFieldHelp('cgPayAmt'),'货主企业','网货主体','业务归属公司','结算主体','发货地','卸货地','运单支付状态','运单异常','异常发生时间','是否追回'+leqiFieldHelp('cgRecover'),'OCR 识别状态','操作'],
-      rows,'4250px')
+      ['能源订单号','总订单号','云快充订单号','关联运单号','司机姓名','手机号'+leqiFieldHelp('cgPhone'),'车牌号','订单状态'+leqiFieldHelp('cgStatus'),'运营商名称','站点名称','创建时间','充电量(度)','订单金额','万联价(元/度)'+leqiFieldHelp('cgWlj'),'补贴金额'+leqiFieldHelp('cgSubsidy'),'实付金额'+leqiFieldHelp('cgPayAmt'),'货主企业','网货主体','业务归属公司','结算主体','发货地','卸货地','运单支付状态','运单异常','异常发生时间','是否追回'+leqiFieldHelp('cgRecover'),'OCR 识别状态','操作'],
+      rows,'4400px')
     +notes(
-      nb('子订单口径','<p>充电订单按<b>运单维度拆分子订单</b>同步 4PL（本列表一行＝一个运单的子订单）：司机启动充电即冻结组内全部匹配运单总额度，<b>建单时按冻结池运单逐单生成子订单</b>并同步（子订单状态跟随总订单，<b>每次状态变更都同步更新，中间状态同样通知</b>）；完成后按运单时间先进先出扣款，实际扣款子订单更新最终数据，<b>未扣款运单的子订单撤回</b>。云快充 15 秒过程数据（电量/费用/SOC）只在万油通侧消费，不同步给 4PL——4PL 仅展示开始与结束的数据。</p>')+
-      nb('金额口径','<p>子订单金额均为<b>本运单承担部分</b>：订单金额＝该运单承担的云快充金额（电费＋服务费）；万联价＝按司机补贴规则电补贴比例计算的电单价（订单创建时快照）；实付金额＝万联价×本单实际充电度数（司机扣款）；补贴金额＝订单金额−实付金额。充电中冻结组内所有匹配运单的总额度，完成按扣款解冻返还剩余。</p>'));
+      nb('子订单口径','<p>充电订单按<b>运单维度拆分子订单</b>同步 4PL（本列表一行＝一张子订单，<b>子订单号＝总订单号-序号</b>，同一云快充订单可拆多张子单）：司机启动充电即冻结组内全部匹配运单总额度，<b>建单时按冻结池运单逐单生成子订单</b>并同步（子订单状态跟随总订单，<b>每次状态变更都同步更新，中间状态同样通知</b>）；完成后按运单时间先进先出扣款，实际扣款子订单更新最终数据，<b>未扣款运单的子订单撤回</b>。云快充 15 秒过程数据（电量/费用/SOC）只在万油通侧消费，不同步给 4PL——4PL 仅展示开始与结束的数据。</p>')+
+      nb('金额口径','<p>子订单金额均为<b>本运单承担部分</b>：订单金额＝该运单承担的云快充金额（电费＋服务费）；万联价＝按司机补贴规则电补贴比例计算的电单价（订单创建时快照，单价 4 位小数，金额两位小数）；实付金额＝万联价×本单实际充电度数（司机扣款）；补贴金额＝订单金额−实付金额。充电中冻结组内所有匹配运单的总额度，完成按扣款解冻返还剩余。</p>'));
 };
 
 /* ===== 充电订单详情 · 独立页面（4PL 端详情均为新页面展示，非抽屉） ===== */
 let chargeOrderCurrent = '';
 function openChargeOrder(no){ chargeOrderCurrent = no; go('chargeOrderDetail'); }
 
-/* 演示时段拆分（按订单金额比例拆尖峰平谷，仅演示） */
-function chargePeriodsOf(o){
-  if(o.no==='CD20261027000003') return [{range:'2026-10-27 18:46 ~ 19:30（峰）',kwh:31.4,efee:36.02,sfee:14.13},{range:'2026-10-27 19:30 ~ 20:12（平）',kwh:20.9,efee:18.81,sfee:9.40}];
-  if(o.no==='CD20261027000004') return [{range:'2026-10-27 15:09 ~ 16:02（平）',kwh:30.6,efee:27.54,sfee:13.77}];
-  if(o.no==='CD20261027000005') return [{range:'2026-10-27 11:20 ~ 12:02（尖）',kwh:22.3,efee:28.32,sfee:10.03},{range:'2026-10-27 12:02 ~ 12:35（谷）',kwh:21.8,efee:15.26,sfee:9.81}];
-  if(o.no==='CD20261026000006') return [{range:'2026-10-26 20:01 ~ 20:40（谷）',kwh:14.2,efee:11.93,sfee:11.68},{range:'2026-10-26 20:40 ~ 21:18（谷）',kwh:9.2,efee:7.73,sfee:7.70}];
-  if(o.no==='CD20261026000013') return [{range:'2026-10-26 20:01 ~ 21:18（谷）',kwh:15.5,efee:12.51,sfee:13.52}];
-  if(o.no==='CD20261026000007') return [{range:'2026-10-26 09:47 ~ 10:40（峰）',kwh:36.2,efee:41.51,sfee:16.29},{range:'2026-10-26 10:40 ~ 11:23（平）',kwh:25.5,efee:22.95,sfee:11.48}];
-  if(o.no==='CD20261025000008') return [{range:'2026-10-25 16:12 ~ 17:36（平）',kwh:42.5,efee:38.25,sfee:17.88}];
-  return [{range:'—',kwh:o.kwh||0,efee:+(o.orderAmt*0.6).toFixed(2),sfee:+(o.orderAmt*0.4).toFixed(2)}];
+/* 充电时段明细与金额派生（时段表与金额列的唯一数据源）：
+   ① 云快充时段单价＝订单金额÷充电度数，按两段分时系数拆分并归一，保证各时段小计合计＝订单金额；
+   ② 时段万联单价（万联电价 / 万联服务费价）＝时段云快充单价×（万联价÷云快充均价），即按电补贴比例折算，4 位小数；
+   ③ 万联价＝各时段（万联电价＋万联服务费价）×时段电量 之和 ÷充电度数，4 位小数；未产生有效充电的订单保留建单快照值；
+   ④ 实付金额＝万联价×充电度数（四舍五入到分）、补贴金额＝订单金额−实付金额，金额均两位小数。 */
+function cgRange(a,b){
+  const pad=n=>String(n).padStart(2,'0');
+  const fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes());
+  if(!a) return '—';
+  const s=fmt(a);
+  if(!b) return s;                       /* 无结束时间（未完成订单）只展示开始时间，时段明细不展示这类订单 */
+  const e=fmt(b);
+  return s+' ~ '+(s.slice(0,10)===e.slice(0,10)?e.slice(11):e);
+}
+function cgPeriods(o){
+  if(o.periods) return o.periods;
+  o.periods=[]; o.payAmt=0; o.subsidy=0;
+  const kwh=+o.kwh||0, amt=+o.orderAmt||0, wl=+o.wlj||0;
+  o.wlj=+wl.toFixed(4);
+  if(!(kwh>0.005)||!(amt>0)||!(wl>0)) return o.periods;   /* 未产生有效充电：无时段明细，实付与补贴为 0 */
+  const avg=amt/kwh, ratio=Math.min(0.45,Math.max(0.05,1-wl/avg));
+  const t0=o.startTime?new Date(o.startTime.replace(/-/g,'/')):null;
+  const t1=o.endTime?new Date(o.endTime.replace(/-/g,'/')):null;
+  const two=!!(t0&&t1)&&kwh>=20;                         /* 有起止时间且电量足够才拆两段，否则一段 */
+  const segs=two?[{share:0.62,mul:1.145},{share:0.38,mul:0.885}]:[{share:1,mul:1}];
+  const qty=[]; let acc=0;
+  segs.forEach(function(sg,i){ const q=i===segs.length-1?+(kwh-acc).toFixed(2):+(kwh*sg.share).toFixed(2); acc=+(acc+q).toFixed(2); qty.push(q); });
+  const rawSum=segs.reduce(function(a,sg,i){ return a+sg.mul*qty[i]; },0);
+  const unit=segs.map(function(sg){ return amt*sg.mul/rawSum; });   /* 云快充时段单价（电价＋服务费，元/度），归一后各时段小计合计＝订单金额 */
+  let cut=t0;
+  o.periods=segs.map(function(sg,i){
+    const q=qty[i], price=unit[i];
+    const efeePrice=+(price*0.68).toFixed(4), sfeePrice=+(price-efeePrice).toFixed(4);
+    let range='—';
+    if(t0&&t1&&two){
+      const next=i===segs.length-1?t1:new Date(t0.getTime()+(t1.getTime()-t0.getTime())*0.62);
+      range=cgRange(cut,next); cut=next;
+    } else if(t0){ range=cgRange(t0,t1); }
+    return {range:range, kwh:q, efeePrice:efeePrice, sfeePrice:sfeePrice,
+      efee:+(q*efeePrice).toFixed(2), sfee:+(q*sfeePrice).toFixed(2),
+      wlElec:+(efeePrice*(1-ratio)).toFixed(4), wlSvc:+(sfeePrice*(1-ratio)).toFixed(4)};
+  });
+  o.orderAmt=+o.periods.reduce(function(a,p){ return a+p.efee+p.sfee; },0).toFixed(2);
+  o.wlj=+(o.periods.reduce(function(a,p){ return a+(p.wlElec+p.wlSvc)*p.kwh; },0)/kwh).toFixed(4);
+  o.payAmt=+(o.wlj*kwh).toFixed(2);
+  o.subsidy=+(o.orderAmt-o.payAmt).toFixed(2);
+  return o.periods;
 }
 /* 充电信息分组小组（3 列 kv，dd 可带 span2） */
 function cgGrp(title, fields){
@@ -1227,8 +1285,8 @@ VIEWS.chargeOrderDetail=()=>{
   chargeOrderCurrent = o.no;
   const periods=['已结束','待支付','已完成'].indexOf(o.status)<0
     ? '<p class="t2">时段充电明细为订单最终账单生成后的数据，当前订单未完成（'+o.status+'），暂无时段明细。</p>'
-    : liveTable(['时段','电量(度)','电费(元)','服务费(元)','小计(元)'],
-        chargePeriodsOf(o).map(p=>'<tr><td class="mono">'+p.range+'</td><td class="num">'+p.kwh.toFixed(2)+'</td><td class="num">'+cgMoney(p.efee)+'</td><td class="num">'+cgMoney(p.sfee)+'</td><td class="num"><b>'+cgMoney(p.efee+p.sfee)+'</b></td></tr>'),'760px');
+    : liveTable(['时段','万联电价(元/度)'+leqiFieldHelp('cgPeriodWl'),'万联服务费价(元/度)','电量(度)','电费(元)','服务费(元)','小计(元)'],
+        cgPeriods(o).map(p=>'<tr><td class="mono">'+p.range+'</td><td class="num">'+p.wlElec.toFixed(4)+'</td><td class="num">'+p.wlSvc.toFixed(4)+'</td><td class="num">'+p.kwh.toFixed(2)+'</td><td class="num">'+cgMoney(p.efee)+'</td><td class="num">'+cgMoney(p.sfee)+'</td><td class="num"><b>'+cgMoney(p.efee+p.sfee)+'</b></td></tr>'),'980px');
   const waybillRow = '<tr><td>1</td><td class="mono">'+o.waybill+'</td><td>'+o.shipper+'</td><td>'+o.goods+'</td><td class="num">'+o.weight+'</td><td>'+o.fromAddr+'</td><td>'+o.toAddr+'</td><td>'+o.driver+'</td><td class="mono">'+o.phone+'</td><td class="mono">'+o.plate+'</td><td class="mono">'+(o.loadTime||'—')+'</td><td class="mono">'+(o.unloadTime||'—')+'</td><td>'+o.whSubj+'</td><td class="num">'+o.freightAmt+'</td><td>'+(o.waybillPay==='已支付'?'<span class="tag ok">已支付</span>':'<span class="tag warn">未付款</span>')+'</td><td>'+(o.waybillAbn==='无异常'?'<span class="t2">无异常</span>':'<span style="color:#c0483c">'+o.waybillAbn+'</span>')+'</td><td class="mono">'+(o.abnTime||'—')+'</td><td>'+cgRecoverBadge(o.recover)+'</td></tr>';
   return cgHeadBar(o)
     + '<div class="card"><div class="card-b"><div class="sec-title">充电信息</div>'
@@ -1242,7 +1300,7 @@ VIEWS.chargeOrderDetail=()=>{
         ])
       + cgGrp('金额信息',[
           ['订单金额','<b class="num">'+cgMoney(o.orderAmt)+'</b>'],
-          ['万联价(元/度)','<b class="num">'+o.wlj.toFixed(2)+'</b>'+leqiFieldHelp('cgWlj')],
+          ['万联价(元/度)','<b class="num">'+o.wlj.toFixed(4)+'</b>'+leqiFieldHelp('cgWlj')],
           ['司机实付金额','<b class="num">'+cgMoney(o.payAmt)+'</b>'+leqiFieldHelp('cgPayAmt')],
           ['补贴金额','<b class="num">'+cgMoney(o.subsidy)+'</b>'+leqiFieldHelp('cgSubsidy')],
           ['冻结金额（运单维度）','<b class="num">'+cgMoney(o.frozen)+'</b>'+leqiFieldHelp('cgFrozen')]
@@ -1260,7 +1318,7 @@ VIEWS.chargeOrderDetail=()=>{
     + '<div class="card"><div class="card-b"><div class="sec-title">关联运单信息</div>'
       + liveTable(['序号','运单号','货主企业','货品名称','承运重量(吨)','发货地','卸货地','司机姓名','司机手机号','车牌号','装车时间','卸车时间','网货主体','运费总金额(元)','运单支付状态','运单异常','异常发生时间','是否追回'],[waybillRow],'2800px')
     + '</div></div>'
-    + '<div class="card"><div class="card-b"><div class="sec-title">充电与时段明细<span class="t2" style="margin-left:10px;font-weight:400">充电时段按云快充最终订单拆分（尖/峰/平/谷）</span></div>' + periods + '</div></div>'
+    + '<div class="card"><div class="card-b"><div class="sec-title">充电与时段明细<span class="t2" style="margin-left:10px;font-weight:400">充电时段按云快充最终订单时段拆分；万联电价 / 万联服务费价＝时段云快充单价×(1−电补贴比例)</span></div>' + periods + '</div></div>'
     + '<div style="padding:6px 2px 18px"><button type="button" class="btn" onclick="go(\'chargeOrders\')">返回列表</button></div>';
 };
 
@@ -1298,17 +1356,31 @@ leqiFieldHelp = function(kind){
     '<h5>万联价（元/度）</h5>'
     +'<p>按司机补贴规则的<b>电补贴比例</b>计算的电单价，订单创建时记录快照。</p>'
     +tbl(['口径','说明'],[
+      ['展示精度','单价 4 位小数（如 1.2035 元/度）；订单金额、实付金额、补贴金额等金额仍两位小数'],
+      ['与时段的关系','万联价＝各时段（万联电价＋万联服务费价）×时段电量 之和 ÷充电度数，即时段单价按电量加权平均'],
       ['司机扣款','实付金额＝万联价 × 实际充电度数'],
       ['补贴差额','补贴金额＝订单金额 − 实付金额'],
       ['停止阈值','可充度数＝冻结额度 ÷ 万联价，到达阈值下发停止充电'],
       ['计价配置','司机补贴规则（万联价计算配置）维护电补贴比例；公式以配置页最终口径为准']
     ])
     +'<p class="mut">与 PRD 7.2 / 数据定义同源。</p>');
+  if(kind==='cgPeriodWl') return fhCardHTML(
+    '<h5>时段万联电价 / 时段万联服务费价（元/度）</h5>'
+    +'<p>充电账单按云快充最终订单拆成若干时段，每段分别给出电网电价与服务费价；<b>时段万联单价＝时段云快充单价×(1−电补贴比例)</b>，订单创建时快照，展示 4 位小数。</p>'
+    +tbl(['口径','说明'],[
+      ['万联电价','时段电网电价×(1−电补贴比例)，4 位小数'],
+      ['万联服务费价','时段服务费价×(1−电补贴比例)，4 位小数'],
+      ['时段万联价','万联电价＋万联服务费价＝该时段司机侧单价'],
+      ['订单万联价','各时段万联价按时段电量加权平均，即列表「万联价(元/度)」列的 4 位小数'],
+      ['金额口径','电费 / 服务费 / 小计为云快充账单金额（两位小数）；司机实付金额＝万联价×充电度数'],
+      ['时段展示','时段列只展示时间区间（不标注尖/峰/平/谷档位）；时段明细仅 已结束 / 待支付 / 已完成 订单展示']
+    ])
+    +'<p class="mut">与 PRD 7.2 / 数据定义同源。</p>');
   if(kind==='cgSubsidy') return fhCardHTML(
     '<h5>补贴金额</h5>'
     +'<p>补贴金额＝<b>订单金额 − 实付金额</b>（自然差额，不做独立拆分计算）。</p>'
     +tbl(['场景','展示'],[
-      ['正常订单','订单金额（云快充电费＋服务费）− 万联价×度数；如 87.61 − 62.76 ＝ 24.85'],
+      ['正常订单','订单金额（云快充电费＋服务费）− 万联价×度数；如 87.36 − 62.15 ＝ 25.21'],
       ['关单退款','0.00（无有效充电）'],
       ['假充电','按实际度数计算（0.32 度 → 补贴 0.16），同时打标假充电']
     ])
@@ -1328,7 +1400,7 @@ leqiFieldHelp = function(kind){
     +tbl(['位置','展示'],[
       ['列表「是否追回」列 / 详情「关联运单信息」','未追回＝橙色「未追回」；已追回＝绿色「已追回」；恢复正常支付＝灰色「恢复正常支付」；无追回语义的正常订单同为「未追回」（码值默认 1）'],
       ['列表操作列','未追回：详情 / 追回；已追回、恢复正常支付：详情 / 查看追回（两个按钮互斥）'],
-      ['追回操作弹层','头部 4 项示例如「能源订单号 CD20261021000017 · 关联运单号 W20261021000018 · 司机姓名 李春生 · 订单金额 87.36元」；勾选框「恢复正常支付」；追回凭证（最多 5 张，jpg / png / jpeg，单张 ≤5MB，未勾选恢复正常支付时必填，缺凭证提示「请上传追回凭证」）；追回备注 0–200 字选填；提交成功提示「追回操作提交成功」'],
+      ['追回操作弹层','头部 4 项示例如「能源订单号 CD20261021000017-1 · 关联运单号 W20261021000018 · 司机姓名 李春生 · 订单金额 87.36元」；勾选框「恢复正常支付」；追回凭证（最多 5 张，jpg / png / jpeg，单张 ≤5MB，未勾选恢复正常支付时必填，缺凭证提示「请上传追回凭证」）；追回备注 0–200 字选填；提交成功提示「追回操作提交成功」'],
       ['查看追回弹层','操作记录示例：1 ｜ 新增 ｜ 张世民（运营中台）｜ 2026-10-21 15:42:10 ｜ 已与云快充核对并线下追缴，款项已退回平台账户']
     ])
     +'<p class="mut">追回只落追回记录与状态：不动司机电额度 / 运单额度、不写能源变更日志、不触发资金；与油气能源订单的追回口径一致，与 PRD 7.2 同源。</p>');
@@ -1480,8 +1552,8 @@ LIVE.elecLogs=[
   {type:'冻结', amt:'-431.00', wb:'W20261026000005', order:'CKC202610262001006', avail:'833.60', used:'2,871.40', op:'系统（充电预冻结）', time:'2026-10-26 20:01:02'},
   {type:'解冻', amt:'+186.40', wb:'W20261026000015', order:'CKC202610262001006', avail:'1,020.00', used:'2,871.40', op:'系统（完成解冻返还）', time:'2026-10-26 21:19:07'},
   {type:'解冻', amt:'+110.32', wb:'W20261026000016', order:'CKC202610262001006', avail:'1,130.32', used:'2,871.40', op:'系统（完成解冻返还）', time:'2026-10-26 21:19:07'},
-  {type:'实扣', amt:'-28.08', wb:'W20261026000005', order:'CD20261026000006', avail:'1,102.24', used:'2,899.48', op:'系统（万联价扣款）', time:'2026-10-26 21:19:08'},
-  {type:'实扣', amt:'-18.60', wb:'W20261026000014', order:'CD20261026000013', avail:'1,083.64', used:'2,918.08', op:'系统（万联价扣款）', time:'2026-10-26 21:19:08'},
+  {type:'实扣', amt:'-27.99', wb:'W20261026000005', order:'CD20261026000006-1', avail:'1,102.24', used:'2,899.48', op:'系统（万联价扣款）', time:'2026-10-26 21:19:08'},
+  {type:'实扣', amt:'-18.61', wb:'W20261026000014', order:'CD20261026000006-2', avail:'1,083.64', used:'2,918.08', op:'系统（万联价扣款）', time:'2026-10-26 21:19:08'},
   {type:'回收', amt:'-200.00', wb:'W2026102000000036', order:'—', avail:'883.64', used:'2,918.08', op:'张世民', time:'2026-10-25 15:44:21'},
   {type:'回收', amt:'-64.10', wb:'W2026101500000009', order:'—', avail:'819.54', used:'2,918.08', op:'系统（回收节点）', time:'2026-10-22 00:30:00'},
   {type:'恢复', amt:'+64.10', wb:'W2026101500000009', order:'—', avail:'883.64', used:'2,918.08', op:'李文静', time:'2026-10-23 11:08:15'},
@@ -1729,7 +1801,7 @@ LIVE.energyWaybillOrders = {
     {orderNo:'YY202610310019002', energy:'油气', site:'中国石油·沈北新区加油站', goods:'0#柴油', qty:12.66, wlj:'7.00', amt:88.62, payAmt:88.62, subsidy:0.00, status:'已完成', time:'2026-10-31 19:40:35'}
   ],
   'UD2026110200000034':[
-    {orderNo:'CD202611020034001', energy:'电', site:'特来电·万联物流园充电站', goods:'电（快充）', qty:52.30, wlj:'1.20', amt:87.61, payAmt:62.76, subsidy:24.85, status:'已完成', time:'2026-11-02 15:06:02'}
+    {orderNo:'CD202611020034001', energy:'电', site:'特来电·万联物流园充电站', goods:'电（快充）', qty:52.30, wlj:'1.2035', amt:87.61, payAmt:62.94, subsidy:24.67, status:'已完成', time:'2026-11-02 15:06:02'}
   ],
   'UD2026110200000014':[
     {orderNo:'YY202611020014001', energy:'油气', site:'中国石化·沈阳丁香街加油站', goods:'0#柴油', qty:96.00, wlj:'7.05', amt:676.80, payAmt:676.80, subsidy:0.00, status:'已完成', time:'2026-11-02 11:20:44'},
@@ -1765,7 +1837,7 @@ VIEWS.energyWaybillDetail=()=>{
     +'<td>'+o.site+'</td>'
     +'<td>'+o.goods+'</td>'
     +'<td class="num">'+o.qty.toFixed(2)+'</td>'
-    +'<td class="num">'+o.wlj+'</td>'
+    +'<td class="num">'+(o.energy==='电'?(+o.wlj).toFixed(4):(+o.wlj).toFixed(2))+'</td>'
     +'<td class="num">'+money(o.amt)+'</td>'
     +'<td class="num">'+money(o.payAmt)+'</td>'
     +'<td class="num">'+money(o.subsidy)+'</td>'
@@ -1825,7 +1897,7 @@ VIEWS.energyWaybillDetail=()=>{
     + notes(
       nb('页面定位','<p>能源运单详情（列表<b>点行进入</b>）：展示运单维度的能源额度、派发/回收规则与补贴配置、关联能源订单与结算信息。油气与电共用同一详情结构，字段按运单能源类型取对应账本金额。</p>')+
       nb('额度口径','<p>额度等式：<b>分配额度 ＝ 已使用额度 ＋ 冻结额度 ＋ 可用额度 ＋ 已回收额度</b>。<b>冻结额度仅电运单有值</b>（司机发起充电按冻结池全额冻结，油气运单显示「—」——加注冻结在司机维度，不落运单）；额度使用率＝已使用额度÷分配额度。</p>')+
-      nb('关联能源订单口径','<p>汇总＝该运单关联能源订单的合计（订单总数 / 合计使用(L/kg/度) / 合计金额(元)），数量单位按运单能源类型：柴油 L、天然气 kg、电 度。</p><p>订单列表列对齐现网详情（去掉支付状态、对账状态、开票状态三列）：序号 / 订单号 / 能源类型 / 油站名称 / 商品名称 / 数量(L/kg/度) / 万联价(元) / 订单金额(元) / 司机实付金额(元) / 平台补贴金额(元) / 订单状态 / 下单时间；无关联订单时显示「暂无数据」。</p>'));
+      nb('关联能源订单口径','<p>汇总＝该运单关联能源订单的合计（订单总数 / 合计使用(L/kg/度) / 合计金额(元)），数量单位按运单能源类型：柴油 L、天然气 kg、电 度。</p><p>订单列表列对齐现网详情（去掉支付状态、对账状态、开票状态三列）：序号 / 订单号 / 能源类型 / 油站名称 / 商品名称 / 数量(L/kg/度) / 万联价(元) / 订单金额(元) / 司机实付金额(元) / 平台补贴金额(元) / 订单状态 / 下单时间；<b>万联价按能源类型定精度：电 4 位小数（元/度）、油气 2 位小数（元/L 或元/kg）</b>，司机实付＝万联价×数量、平台补贴＝订单金额−司机实付；无关联订单时显示「暂无数据」。</p>'));
 };
 
 /* —— 能源规则配置（现网字段 + 本期新增能源类型/分电上限比例配置；三维唯一） —— */
