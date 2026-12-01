@@ -295,8 +295,8 @@ VIEWS.oilRuleEdit=()=>{
       +ruleLimitFi('油气','一天加注上限（油）',liveUnit('<input class="inp" value="'+(d.limitOil||'')+'" placeholder="0–9999，两位小数，空＝不限" style="max-width:150px">','L'),'',d.etype!=='电')
       +ruleLimitFi('油气','一天加注上限（气）',liveUnit('<input class="inp" value="'+(d.limitGas||'')+'" placeholder="0–9999，两位小数，空＝不限" style="max-width:150px">','m³'),'',d.etype!=='电')
       +ruleLimitFi('油气','一天加注次数上限',liveUnit('<input class="inp" value="'+(d.limitTimes||'')+'" style="max-width:110px">','次'),'',d.etype!=='电')
-      +ruleLimitFi('电','一天充电上限（电）',liveUnit('<input class="inp" value="'+(d.limitElec||'')+'" placeholder="0–9999，两位小数，空＝不限" style="max-width:150px">','度'),'按司机当天累计充电度数限制；0–9999、最多两位小数；不填＝不限',d.etype==='电','dayChargeLimit')
-      +ruleLimitFi('电','一天充电次数上限',liveUnit('<input class="inp" value="'+(d.limitTimes||'')+'" style="max-width:110px">','次'),'电充电走云快充订单管控（可充度数＝冻结额度÷万联价），次数上限同时生效',d.etype==='电'))
+      +ruleLimitFi('电','一天充电上限（电）',liveUnit('<input class="inp" value="'+(d.limitElec||'')+'" placeholder="0–9999，两位小数，空＝不限" style="max-width:150px">','度'),'按同一车牌号当天累计充电度数限制（与油气加注上限同维度）；0–9999、最多两位小数；不填＝不限',d.etype==='电','dayChargeLimit')
+      +ruleLimitFi('电','一天充电次数上限',liveUnit('<input class="inp" value="'+(d.limitTimes||'')+'" style="max-width:110px">','次'),'按同一车牌号当天累计充电次数限制（与油气一致）；电充电走云快充订单管控（可充度数＝冻结额度÷万联价），次数上限同时生效',d.etype==='电'))
     +liveEditBtns('oilRules');
 };
 /* 司机补贴规则编辑页（现网 addDriverSubsidyRule + 电补贴比例；底部按钮=保存） */
@@ -1328,9 +1328,9 @@ leqiFieldHelp = function(kind){
   const dot=c=>'<span class="fh-dot'+(c?' '+c:'')+'"></span>';
   if(kind==='dayChargeLimit') return fhCardHTML(
     '<h5>一天充电上限（电）</h5>'
-    +'<p>按<b>同一司机当天累计充电度数</b>限制的用电上限，只在能源类型=电 的规则出现；油气规则显示「一天加注上限（油）/（气）」。</p>'
+    +'<p>按<b>同一车牌号当天累计充电度数</b>限制的用电上限（与油气「一天加注上限」同为车牌号维度校验），只在能源类型=电 的规则出现；油气规则显示「一天加注上限（油）/（气）」。</p>'
     +tbl(['口径','说明'],[
-      ['限制对象','同一司机当天累计充电度数（度）'],
+      ['限制对象','同一车牌号当天累计充电度数（度）；同维度校验「一天充电次数上限」（同一车牌号当天累计充电次数）'],
       ['输入范围','0–9999、最多两位小数'],
       ['空值','不填＝不限'],
       ['生效条件','能源类型=电 的能源规则；与「一天充电次数上限」同时生效'],
