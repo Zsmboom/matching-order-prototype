@@ -1426,12 +1426,12 @@ leqiFieldHelp = function(kind){
   if(kind==='etypeTip') return fhCardHTML(
     '<h5>车辆能源类型 / 能源类型</h5>'
     +tbl(['场景','展示'],[
-      ['能源运单管理','装车时按车辆档案写入；枚举：柴油 / 天然气 / 电 / 油，标签样式：柴油·天然气灰、电绿、油橙'],
-      ['运单列表/详情「能源类型」','取车辆能源类型展示（柴油 / 天然气 / 电）；油气 / 电为账本与规则维度，不在运单列表/详情展示'],
+      ['车辆能源类型','装车时按车辆档案写入；枚举：柴油 / 天然气 / 电 / 油，标签样式：柴油·天然气灰、电绿、油橙'],
+      ['运单列表/详情「能源类型」','油气 / 电（账本维度，标签：油气橙、电绿），决定额度取哪个账本；车辆粒度看「车辆能源类型」列（柴油 / 天然气 / 电 / 油）'],
       ['能源规则配置','规则的能源类型：油气 / 电——电规则即分电规则，与油气规则三维唯一分开校验'],
       ['能源类型与额度','能源类型=油气/电 决定额度归属：「分配/已使用/可用/已回收额度」为同一套字段，按能源类型取油气或电账本的金额']
     ])
-    +'<p class="mut">展示口径：电=绿标、油=橙标、柴油/天然气=灰标；同列名按能源类型区分含义。</p>');
+    +'<p class="mut">展示口径：能源类型＝油气橙标、电绿标；车辆能源类型＝电绿、油橙、柴油/天然气灰。</p>');
   if(kind==='eRateTip') return fhCardHTML(
     '<h5>电补贴比例</h5>'
     +'<p>司机补贴规则的新增字段（y）：用于计算电的万联价——订单创建时按司机补贴规则记录万联价快照。</p>'
@@ -1760,7 +1760,7 @@ VIEWS.driverWaybills=()=>{
     +'<td>'+(d.abn==='无异常'?'<span class="t2">无异常</span>':'<span style="color:#c0483c">'+d.abn+'</span>')+'</td>'
     +'<td class="mono">'+d.plate+'</td>'
     +'<td>'+etypeTag(d.etype)+leqiFieldHelp('etypeTip')+'</td>'
-    +'<td>'+etypeTag(d.etype)+'</td>'
+    +'<td>'+energyTag(d.energy)+'</td>'
     +'<td>'+d.driver+'</td>'
     +'<td class="mono">'+d.phone+'</td>'
     +'<td>'+d.cust+'</td>'
@@ -1833,7 +1833,7 @@ VIEWS.energyWaybillDetail=()=>{
   const orderRows = orders.map(function(o,i){ return '<tr>'
     +'<td class="num">'+(i+1)+'</td>'
     +'<td class="mono">'+o.orderNo+'</td>'
-    +'<td>'+etypeTag(d.etype)+'</td>'
+    +'<td>'+energyTag(d.energy)+'</td>'
     +'<td>'+o.site+'</td>'
     +'<td>'+o.goods+'</td>'
     +'<td class="num">'+o.qty.toFixed(2)+'</td>'
@@ -1857,7 +1857,7 @@ VIEWS.energyWaybillDetail=()=>{
       + '</div></div></div>'
     + '<div class="card"><div class="card-b"><div class="sec-title">能源额度规则</div>'
       + cgGrp('派发与回收',[
-          ['能源类型', etypeTag(d.etype)+leqiFieldHelp('etypeTip')],
+          ['能源类型', energyTag(d.energy)+leqiFieldHelp('etypeTip')],
           ['派发比例', d.splitRate],['派发状态', d.splitStatus],['派发节点', d.node],['派发时间', '<span class="mono">'+d.splitTime+'</span>'],
           ['回收节点', d.recycleNode],['回收时间', '<span class="mono">'+d.recycleTime+'</span>']
         ])
@@ -1876,7 +1876,7 @@ VIEWS.energyWaybillDetail=()=>{
       + cgGrp('运单信息',[
           ['运单号', '<b class="mono">'+d.wb+'</b>'],['运单状态', d.status],['派发状态', d.splitStatus],
           ['运单创建时间', '<span class="mono">'+d.ctime+'</span>'],['运单异常类型', d.abn==='无异常'?'<span class="t2">无异常</span>':'<span style="color:#c0483c">'+d.abn+'</span>'],['异常发生时间', '<span class="mono">'+d.abnTime+'</span>'],
-          ['支付状态', d.payStatus],['运单作废状态', d.voidStatus],['能源类型', etypeTag(d.etype)+leqiFieldHelp('etypeTip')]
+          ['支付状态', d.payStatus],['运单作废状态', d.voidStatus],['能源类型', energyTag(d.energy)+leqiFieldHelp('etypeTip')]
         ])
     + '</div></div>'
     + '<div class="card"><div class="card-b"><div class="sec-title">关联能源订单列表</div>'
