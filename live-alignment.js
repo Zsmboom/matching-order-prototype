@@ -1828,8 +1828,8 @@ VIEWS.energyWaybillDetail=()=>{
   const totalAmt = orders.reduce(function(s,o){return s+o.amt;},0);
   const usage = d.grant ? Math.round(d.used/d.grant*100) : 0;
   const frozenVal = d.energy==='电' ? (d.frozen ? money(d.frozen) : money(0)) : '<span class="t2">—</span>';
-  const ewCard = (l,v,hl)=>'<div style="border:1px solid #e5ebf3;border-radius:10px;padding:10px 14px;background:#fff;min-width:0">'
-    +'<div style="font-size:11px;color:#8491a4;line-height:1.5;white-space:normal;overflow-wrap:anywhere">'+l+'</div><div class="num" style="font-size:17px;font-weight:700;margin-top:4px;white-space:normal;overflow-wrap:anywhere'+(hl?';color:#d46b08':'')+'">'+v+'</div></div>';
+  const ewCard = (l,v,hl)=>'<div style="border:1px solid #e5e6eb;border-radius:10px;padding:10px 14px;background:#fff;min-width:0">'
+    +'<div style="font-size:11px;color:#8c92a0;line-height:1.5;white-space:normal;overflow-wrap:anywhere">'+l+'</div><div class="num" style="font-size:17px;font-weight:700;margin-top:4px;white-space:normal;overflow-wrap:anywhere'+(hl?';color:#d46b08':'')+'">'+v+'</div></div>';
   const orderRows = orders.map(function(o,i){ return '<tr>'
     +'<td class="num">'+(i+1)+'</td>'
     +'<td class="mono">'+o.orderNo+'</td>'

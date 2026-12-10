@@ -116,6 +116,9 @@ body.live-surface .oms-entry-icon{width:22px;flex:none;text-align:center;color:#
 body.live-surface .oms-chevron{margin-left:auto;font-size:15px;color:#9ba5b8}
 body.live-surface .oms-group.expanded>.oms-group-title{color:#245ab6}
 body.live-surface .oms-group.expanded>.oms-group-title .oms-entry-icon{color:#245ab6}
+body.live-surface .oms-subgrp{padding:10px 12px 4px 30px;font-size:12px;font-weight:600;color:#4e5969;letter-spacing:.02em}
+body.live-surface .oms-entry.dis{color:#8c92a0;cursor:not-allowed;font-size:13px;padding-left:30px}
+body.live-surface .oms-entry.dis:hover{background:none;color:#8c92a0}
 body.live-surface .oms-children{margin:0 0 5px;padding:0}
 body.live-surface .nav .oms-entry{display:flex;align-items:center;gap:8px;width:100%;min-height:45px;margin:1px 0;padding:7px 12px 7px 54px;border-radius:10px;font-size:14px;color:#778299}
 body.live-surface .nav .oms-entry .oms-entry-icon{display:none}

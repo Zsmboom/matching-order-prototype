@@ -11,18 +11,18 @@
 <body>
 <style>
 :root{
-  --ground:#eef1f7; --surface:#ffffff; --surface-2:#f7f9fc; --surface-3:#eff3fa;
-  --ink:#1b2330; --ink-2:#48536a; --muted:#79839a; --line:#e2e7f1; --line-2:#eceff6;
-  --brand:#1e3fa8; --brand-2:#2f54c7; --brand-soft:#e9edfd; --brand-ink:#2544a8;
-  --oil:#2f6fed; --oil-soft:#e8f0ff;
-  --fee:#a86a08; --fee-soft:#fdf1dd;
-  --ok:#0f7f5b; --ok-soft:#e2f5ee;
-  --warn:#a96c05; --warn-soft:#fbf0d9;
-  --bad:#c23b2c; --bad-soft:#fdeae7;
-  --info:#2f6fed; --info-soft:#e9f1ff;
-  --note-bg:#f4f6fb; --note-line:#c9d3e6;
-  --shadow:0 1px 2px rgba(27,35,48,.05),0 8px 24px -12px rgba(27,35,48,.18);
-  --radius:10px;
+  --ground:#f5f6fa; --surface:#ffffff; --surface-2:#fafbfc; --surface-3:#f2f4f8;
+  --ink:#1f2329; --ink-2:#4e5969; --muted:#8c92a0; --line:#e5e6eb; --line-2:#f0f1f5;
+  --brand:#2f5bd4; --brand-2:#2450c8; --brand-soft:#e9eefb; --brand-ink:#2251c9;
+  --oil:#2f5bd4; --oil-soft:#e9eefb;
+  --fee:#c87a12; --fee-soft:#fdf3e2;
+  --ok:#3aa76d; --ok-soft:#e8f7ef;
+  --warn:#c87a12; --warn-soft:#fdf3e2;
+  --bad:#d9363e; --bad-soft:#fdecec;
+  --info:#2f5bd4; --info-soft:#e9eefb;
+  --note-bg:#f7f8fa; --note-line:#e5e6eb;
+  --shadow:0 1px 2px rgba(31,35,41,.03),0 6px 18px -14px rgba(31,35,41,.10);
+  --radius:8px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -91,7 +91,7 @@ button{font:inherit;color:inherit}
 .nav a .dot{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.45;flex:none}
 .nav a.on .dot{opacity:1}
 .nav a.dis{opacity:.42;cursor:not-allowed}
-.platform-switch{display:flex;gap:2px;margin:10px 14px 0;padding:3px;border-radius:9px;background:var(--surface-3);border:1px solid var(--line-2)}
+.platform-switch{display:flex;gap:2px;margin:10px 14px 0;padding:3px;border-radius:8px;background:var(--surface-3);border:1px solid var(--line-2)}
 .platform-switch button{flex:1;border:0;background:transparent;color:var(--text-2);font:600 12px/1.6 var(--sans);padding:5px 4px;border-radius:7px;cursor:pointer;white-space:nowrap}
 .platform-switch button:hover{color:var(--text-1)}
 .platform-switch button.on{background:var(--surface-1);color:var(--text-1);box-shadow:0 1px 3px rgba(15,23,42,.14)}
@@ -106,7 +106,7 @@ button{font:inherit;color:inherit}
 .cg-grp dl dd{font-size:13px;color:#303744;overflow-wrap:anywhere;margin:0}
 .cg-grp dl .span2{grid-column:span 2}
 /* 4PL 充电订单详情 · 地图占位（实际接入高德地图 SDK） */
-.cg-map{position:relative;height:280px;border-radius:10px;border:1px solid var(--line-2);overflow:hidden;
+.cg-map{position:relative;height:280px;border-radius:8px;border:1px solid var(--line-2);overflow:hidden;
   background:
     linear-gradient(90deg,rgba(148,163,184,.14) 1px,transparent 1px),
     linear-gradient(rgba(148,163,184,.14) 1px,transparent 1px),
@@ -123,7 +123,7 @@ button{font:inherit;color:inherit}
 .cg-pin.station .dot{background:#f59e0b}
 .cg-pin .lbl{background:var(--surface-1);border:1px solid var(--line-2);border-radius:6px;padding:2px 7px;white-space:nowrap;box-shadow:0 1px 4px rgba(15,23,42,.10)}
 .cg-dash{position:absolute;border-top:2px dashed rgba(37,99,235,.45);transform-origin:0 0}
-.site-switch{display:flex;gap:2px;margin:0 14px 8px;padding:3px;border-radius:9px;background:var(--surface-3);border:1px solid var(--line-2)}
+.site-switch{display:flex;gap:2px;margin:0 14px 8px;padding:3px;border-radius:8px;background:var(--surface-3);border:1px solid var(--line-2)}
 .site-switch button{flex:1;min-width:0;border:0;background:none;padding:6px 4px;border-radius:7px;font-size:12px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
 .site-switch button:hover{color:var(--ink)}
 .site-switch button.on{background:var(--surface);color:var(--brand-ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -167,7 +167,7 @@ button{font:inherit;color:inherit}
 
 /* 真实表单控件 */
 .fc{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
-.inp{width:100%;min-width:0;height:30px;border:1px solid var(--line);background:var(--surface-2);border-radius:7px;padding:0 10px;font-size:12px;color:var(--ink);font-family:inherit}
+.inp{width:100%;min-width:0;height:32px;border:1px solid #d9d9d9;background:var(--surface);border-radius:6px;padding:0 11px;font-size:13px;color:var(--ink);font-family:inherit}
 .inp::placeholder{color:var(--muted)}
 .inp:hover{border-color:color-mix(in srgb,var(--brand) 40%,var(--line))}
 .inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 14%,transparent)}
@@ -189,26 +189,30 @@ textarea.inp{height:64px;padding:7px 10px;resize:vertical;line-height:1.5}
 .counter{font-size:10.5px;color:var(--muted);text-align:right}
 .filter-actions{display:flex;justify-content:flex-end;gap:8px;padding:6px 16px 16px}
 
-.btn{height:30px;padding:0 14px;border-radius:7px;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:6px}
+.btn{height:32px;padding:0 16px;border-radius:999px;border:1px solid #d9d9d9;background:var(--surface);cursor:pointer;font-size:13px;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
 .btn:hover{border-color:var(--brand);color:var(--brand-ink)}
 .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
 .btn.primary:hover{background:var(--brand-2);color:#fff}
-.btn.sm{height:26px;padding:0 10px;font-size:11.5px}
+.btn.sm{height:28px;padding:0 12px;font-size:12px}
 
 /* quick filter chips */
 .chips{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line-2)}
-.chips button{height:27px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2);font-size:12px;cursor:pointer;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
-.chips button.on{background:var(--brand-soft);border-color:color-mix(in srgb,var(--brand) 40%,transparent);color:var(--brand-ink);font-weight:600}
+.chips.seg{display:inline-flex;gap:0;padding:3px;border:1px solid #d9d9d9;border-radius:8px;background:var(--surface);flex-wrap:nowrap}
+.chips.seg button{border:0;border-radius:6px;background:transparent;height:32px;padding:0 16px;font-size:13px;color:var(--ink-2)}
+.chips.seg button.on{background:var(--brand);color:#fff;font-weight:500}
+.chips.seg button+button{border-left:0}
+.chips button{height:32px;padding:0 14px;border-radius:999px;border:1px solid #d9d9d9;background:var(--surface);font-size:13px;cursor:pointer;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px}
+.chips button.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:500}
 .chips button b{font-variant-numeric:tabular-nums}
 .chips button.alert.on{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 40%,transparent);color:var(--bad)}
 
 /* kpi */
 .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.kpi .lab{color:var(--muted);font-size:11.5px}
-.kpi .val{font-size:21px;font-weight:600;margin-top:4px;letter-spacing:-.01em}
-.kpi .sub{font-size:11px;color:var(--muted);margin-top:2px}
-.kpi .stripe{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand)}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi .lab{color:var(--ink-2);font-size:12.5px}
+.kpi .val{font-size:22px;font-weight:600;margin-top:8px;letter-spacing:-.01em;color:var(--ink)}
+.kpi .sub{font-size:12px;color:var(--muted);margin-top:8px}
+.kpi .stripe{display:none}
 .kpi.fee .stripe{background:var(--fee)} .kpi.fee .val{color:var(--fee)}
 .kpi.oil .stripe{background:var(--oil)} .kpi.oil .val{color:var(--oil)}
 .kpi.warn .stripe{background:var(--warn)} .kpi.warn .val{color:var(--warn)}
@@ -235,8 +239,9 @@ thead th.acts{position:sticky;right:0;z-index:7;background:var(--surface-3)}
 .lockpill{font-size:10.5px;padding:1px 6px;border-radius:4px;background:var(--brand-soft);color:var(--brand-ink);white-space:nowrap}
 .tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse}
-thead th{position:sticky;top:0;background:var(--surface-3);text-align:left;font-size:11.5px;font-weight:600;color:var(--ink-2);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
-tbody td{padding:11px 12px;border-bottom:1px solid var(--line-2);vertical-align:middle;font-size:12px}
+thead th{position:sticky;top:0;background:var(--surface);text-align:left;font-size:13px;font-weight:400;color:var(--muted);padding:12px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:13px 12px;border-bottom:1px solid var(--line-2);vertical-align:middle;font-size:13px}
+tbody td.num{white-space:nowrap}
 tbody tr:hover{background:var(--surface-2)}
 tbody tr.sub-row{background:var(--surface-2)}
 tbody tr.sub-row td{padding-top:8px;padding-bottom:8px;font-size:11.5px;color:var(--ink-2)}
@@ -250,7 +255,9 @@ td .t1.mono,td .t2.mono,td.mono{white-space:nowrap}
 .acts>*+*{margin-left:6px}
 .btn-group{display:inline-flex;gap:6px;white-space:nowrap}
 .btn-group button{flex:none}
-.acts button{background:none;border:0;padding:0;color:var(--brand-ink);cursor:pointer;font-size:12px}
+.acts button{background:none;border:0;padding:0;color:var(--brand-ink);cursor:pointer;font-size:13px}
+.acts .btn{background:none;border:0;height:auto;padding:0;border-radius:0;color:var(--brand-ink);font-size:13px;gap:0}
+.acts .btn:hover{color:var(--brand);text-decoration:underline}
 .acts button:hover{text-decoration:underline}
 /* 操作按钮多时允许换行：只作用于显式加了 acts-wrap 的列（自营订单操作列），不影响其他页面 */
 .acts.acts-wrap{white-space:normal}
@@ -262,19 +269,19 @@ thead th.acts{box-shadow:-6px 0 8px -8px rgba(0,0,0,.28)}
 .acts button.off{color:var(--muted);cursor:not-allowed;text-decoration:none}
 
 /* pills */
-.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid transparent;white-space:nowrap}
-.pill.ok{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 24%,transparent)}
-.pill.warn{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 24%,transparent)}
-.pill.bad{background:var(--bad-soft);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 26%,transparent)}
-.pill.info{background:var(--info-soft);color:var(--info);border-color:color-mix(in srgb,var(--info) 24%,transparent)}
-.pill.mut{background:var(--surface-3);color:var(--muted);border-color:var(--line)}
-.tag{display:inline-flex;align-items:center;padding:1px 6px;border-radius:5px;font-size:10.5px;border:1px solid var(--line);color:var(--ink-2);background:var(--surface-2);white-space:nowrap}
-.tag.b{border-color:color-mix(in srgb,var(--brand) 35%,transparent);color:var(--brand-ink);background:var(--brand-soft)}
-.tag.f{border-color:color-mix(in srgb,var(--fee) 35%,transparent);color:var(--fee);background:var(--fee-soft)}
-.tag.o{border-color:color-mix(in srgb,var(--oil) 35%,transparent);color:var(--oil);background:var(--oil-soft)}
-.tag.info{border-color:color-mix(in srgb,var(--info,#3b7ddd) 35%,transparent);color:var(--brand-ink);background:var(--brand-soft)}
-.tag.warn{border-color:color-mix(in srgb,var(--warn) 35%,transparent);color:var(--warn);background:var(--warn-soft)}
-.tag.ok{border-color:color-mix(in srgb,var(--ok) 35%,transparent);color:var(--ok);background:var(--ok-soft)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border-radius:4px;font-size:12px;font-weight:400;border:1px solid transparent;white-space:nowrap;background:var(--surface)}
+.pill.ok{background:var(--surface);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.pill.warn{background:var(--surface);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 55%,transparent)}
+.pill.bad{background:var(--surface);color:var(--bad);border-color:color-mix(in srgb,var(--bad) 55%,transparent)}
+.pill.info{background:var(--surface);color:var(--info);border-color:color-mix(in srgb,var(--info) 55%,transparent)}
+.pill.mut{background:var(--surface);color:var(--muted);border-color:var(--line)}
+.tag{display:inline-flex;align-items:center;padding:1px 7px;border-radius:4px;font-size:12px;border:1px solid var(--line);color:var(--ink-2);background:var(--surface);white-space:nowrap}
+.tag.b{border-color:color-mix(in srgb,var(--brand) 35%,transparent);color:var(--brand-ink);background:var(--surface)}
+.tag.f{border-color:color-mix(in srgb,var(--fee) 35%,transparent);color:var(--fee);background:var(--surface)}
+.tag.o{border-color:color-mix(in srgb,var(--oil) 35%,transparent);color:var(--oil);background:var(--surface)}
+.tag.info{border-color:color-mix(in srgb,var(--info,#3b7ddd) 35%,transparent);color:var(--brand-ink);background:var(--surface)}
+.tag.warn{border-color:color-mix(in srgb,var(--warn) 35%,transparent);color:var(--warn);background:var(--surface)}
+.tag.ok{border-color:color-mix(in srgb,var(--ok) 35%,transparent);color:var(--ok);background:var(--surface)}
 .tag.danger{border-color:color-mix(in srgb,var(--danger,#c0483c) 35%,transparent);color:var(--danger,#c0483c);background:color-mix(in srgb,var(--danger,#c0483c) 8%,#fff)}
 .form-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
 .form-tbl th{width:110px;text-align:left;font-weight:500;color:var(--muted);background:var(--bg2);padding:9px 12px;border:1px solid var(--line-2);white-space:nowrap}
@@ -324,17 +331,17 @@ thead th.acts{box-shadow:-6px 0 8px -8px rgba(0,0,0,.28)}
 @media (prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
 .drawer-h{display:flex;align-items:center;gap:10px;min-height:62px;padding:16px 22px;background:var(--surface);border-bottom:1px solid var(--line)}
 .drawer-h h2{margin:0;font-size:18px;font-weight:650;display:flex;align-items:center;gap:10px;letter-spacing:.01em}
-.drawer-h h2::before{content:"☷";font-size:24px;line-height:1;color:var(--brand);font-weight:700}
+.drawer-h h2::before{content:"⊟";font-size:19px;line-height:1;color:var(--brand);font-weight:400}
 .drawer-h .spacer{flex:1}
-.x{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);cursor:pointer;display:grid;place-items:center;color:var(--muted)}
+.x{width:30px;height:30px;border-radius:50%;border:1px solid #e5e6eb;background:var(--surface);cursor:pointer;display:grid;place-items:center;color:var(--ink-2)}
 .drawer-body{flex:1;min-height:0;overflow:hidden;display:grid;grid-template-columns:188px minmax(0,1fr)}
 .drawer-body.nonav{grid-template-columns:minmax(0,1fr)}
 .drawer-nav{border-right:1px solid var(--line);background:var(--surface-2);padding:24px 14px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;overscroll-behavior:contain}
 .drawer-nav:empty{display:none}
-.drawer-nav button{text-align:left;background:transparent;border:1px solid transparent;padding:11px 12px;border-radius:9px;cursor:pointer;font-size:13.5px;color:var(--ink-2);display:flex;align-items:center;gap:10px;min-height:44px;transition:background .16s,border-color .16s,color .16s,box-shadow .16s}
+.drawer-nav button{text-align:left;background:transparent;border:1px solid transparent;padding:11px 12px;border-radius:8px;cursor:pointer;font-size:13.5px;color:var(--ink-2);display:flex;align-items:center;gap:10px;min-height:44px;transition:background .16s,border-color .16s,color .16s,box-shadow .16s}
 .drawer-nav button:hover{background:var(--surface);border-color:var(--line-2);color:var(--ink)}
-.drawer-nav button.on{background:var(--surface);border-color:color-mix(in srgb,var(--brand) 24%,var(--line));color:var(--brand-ink);font-weight:650;box-shadow:0 8px 20px -18px rgba(20,75,155,.7)}
-.drawer-nav button.on::after{content:"";width:3px;height:20px;border-radius:3px;background:var(--brand);margin-left:auto}
+.drawer-nav button.on{background:var(--brand-soft);border-color:transparent;color:var(--brand-ink);font-weight:600;box-shadow:none}
+.drawer-nav button.on::after{content:none}
 .drawer-nav button svg{width:19px;height:19px;flex:none;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .drawer-nav button span{min-width:0}
 .drawer-main{padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--ground)}
@@ -355,7 +362,15 @@ thead th.acts{box-shadow:-6px 0 8px -8px rgba(0,0,0,.28)}
 .sumhead .money div.oilv .v{color:var(--oil)}
 .sumhead .money div.feev .v{color:var(--fee)}
 
-.sec-title{font-size:13px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;gap:8px}
+/* 开关（UAT 蓝色 toggle） */
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.sw .tk{width:36px;height:20px;border-radius:999px;background:#d9d9d9;position:relative;transition:background .16s;flex:none}
+.sw .tk::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:transform .16s}
+.sw.on .tk{background:var(--brand)}
+.sw.on .tk::after{transform:translateX(16px)}
+.sw .lb{font-size:13px;color:var(--ink-2);white-space:nowrap}
+.sec-title{font-size:14px;font-weight:600;padding:0 0 8px 10px;border-bottom:1px solid var(--line-2);display:flex;align-items:center;gap:8px;position:relative}
+.sec-title::before{content:"";position:absolute;left:0;top:1px;bottom:9px;width:3px;border-radius:2px;background:var(--brand)}
 .kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:9px 14px;font-size:12.5px;margin:10px 0 0}
 .kv dt{color:var(--muted)}
 .kv dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
@@ -378,14 +393,14 @@ thead th.acts{box-shadow:-6px 0 8px -8px rgba(0,0,0,.28)}
 .tl .m{color:var(--muted);font-size:11.5px;margin-top:2px}
 .tl .track{font-size:10.5px;font-weight:400;color:var(--muted)}
 
-.banner{display:flex;gap:10px;align-items:flex-start;border-radius:9px;padding:11px 13px;font-size:12px;border:1px solid}
+.banner{display:flex;gap:10px;align-items:flex-start;border-radius:8px;padding:11px 13px;font-size:12px;border:1px solid}
 .banner.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 28%,transparent);color:var(--bad)}
 .banner.warn{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 28%,transparent);color:var(--warn)}
 .banner b{display:block;margin-bottom:2px}
 .banner .txt b{display:inline;margin:0}
 .banner .txt{color:var(--ink-2)}
 
-.steps{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.steps{display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .steps .s{flex:1;padding:10px 12px;border-right:1px solid var(--line)}
 .steps .s:last-child{border-right:0}
 .steps .s .k{font-size:10.5px;color:var(--muted);letter-spacing:.1em}
@@ -394,6 +409,16 @@ thead th.acts{box-shadow:-6px 0 8px -8px rgba(0,0,0,.28)}
 .steps .s.done{background:var(--ok-soft)}
 .steps .s.now{background:var(--warn-soft)}
 .steps .s.fail{background:var(--bad-soft)}
+/* 易宝开户步骤条（对齐 UAT：圆点编号 + 连接线 + 两行文字） */
+.yeepay-steps{display:flex;align-items:center;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 22px;margin-bottom:14px}
+.ystep{display:flex;align-items:center;gap:10px;flex:none}
+.ystep .n{width:22px;height:22px;border-radius:50%;background:var(--surface);border:1px solid #d9d9d9;color:var(--muted);font-size:12px;display:grid;place-items:center;flex:none}
+.ystep.on .n{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.ystep b{display:block;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.ystep.on b{color:var(--ink)}
+.ystep i{display:block;font-style:normal;font-size:12px;color:var(--muted);margin-top:1px}
+.ystep + .ystep{margin-left:44px;position:relative}
+.ystep + .ystep::before{content:"";position:absolute;left:-36px;top:11px;width:28px;height:1px;background:#d9d9d9}
 
 .matrix{width:100%;border-collapse:collapse;font-size:12px}
 .matrix th,.matrix td{border:1px solid var(--line-2);padding:8px 10px;text-align:left;vertical-align:top}
@@ -459,7 +484,7 @@ pre.code{margin:10px 0 0;background:var(--surface-2);border:1px solid var(--line
 .group-title{font-size:12px;font-weight:600;color:var(--ink-2);padding-bottom:7px;border-bottom:1px solid var(--line-2)}
 
 /* 银行回单样式 */
-.receipt{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.receipt{border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
 .receipt .rh{padding:16px 20px 12px;text-align:center;border-bottom:2px solid var(--brand);position:relative}
 .receipt .rh .org{font-size:11.5px;color:var(--muted);letter-spacing:.2em}
 .receipt .rh .ti{font-size:17px;font-weight:700;letter-spacing:.3em;margin-top:4px}
@@ -698,8 +723,8 @@ body.drawer-foot-on:not(.live-surface) .oms-drawer-footer .btn{min-width:92px;ju
    页面主体铺满内容区：头部（标题 + 页签）以下全给 iframe，内部自己滚动 */
 body.chg-surface.live-surface .main{height:100vh}
 body.chg-surface.live-surface .body{flex:1;min-height:0;padding:0;gap:0;overflow:hidden}
-.chg-wrap{flex:1;min-height:0;display:flex;background:#f4f7fb}
-.chg-frame{display:block;flex:1;width:100%;height:100%;border:0;background:#f4f7fb}
+.chg-wrap{flex:1;min-height:0;display:flex;background:#f2f4f8}
+.chg-frame{display:block;flex:1;width:100%;height:100%;border:0;background:#f2f4f8}
 
 /* 4PL 编辑/详情页（对齐现网 wk-editform：面包屑 + 分组 header 卡 + 两列表单 + 底部按钮条；紧凑版） */
 .crumbbar{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-2);padding:7px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:8px;flex-wrap:wrap}
@@ -2001,9 +2026,16 @@ const PAGES = [
   {id:'refund',  name:'退款申请管理', sub:'整单全额退款 / 审核 / 进度', side:'运营平台', grp:'撮合订单'},
 
   /* ---- 运营平台 · 订单中心（自营）· 网点中心：乐企开票配套 ---- */
-  {id:'selfOrders',  name:'自营订单管理', sub:'自营站订单 / 司机支付与油站扣款 / 乐企开票渠道分治', side:'运营平台', grp:'订单中心'},
   {id:'selfRefund',  name:'自营订单退款', sub:'客户退款 / 油站退款 / 审核（乐企红冲前置）', side:'运营平台', grp:'订单中心'},
   {id:'siteCompany', name:'网点公司管理', sub:'网点公司档案 / 易宝账户 / 开票失败自动下线配置', side:'运营平台', grp:'网点中心'},
+
+  /* ---- 运营平台 · 后结算全链路（六页，2026-12-08） ---- */
+  {id:'orderMgmt',             name:'超级订单管理',         sub:'全量订单 / 资金状态 / 开票渠道分治 / 查询支付结果与立即重付', side:'运营平台', grp:'订单中心'},
+  {id:'wanghuoOrders',         name:'网货订单管理',         sub:'网货订单同步 / 结算方式 / 付款主体与结算主体', side:'运营平台', grp:'订单中心'},
+  {id:'payChannelAccounts',    name:'三方支付通道账户管理', sub:'平台付款户 / 共享虚拟户 / 三方渠道收款户', side:'运营平台', grp:'财务中心', subgrp:'支付通道账户'},
+  {id:'postpayFundOverview',   name:'后结算资金概览',       sub:'按签约主体查看订单支付 / 油站记账 / 提现', side:'运营平台', grp:'财务中心', subgrp:'油站公司账户'},
+  {id:'internalCompany',       name:'内部公司管理',         sub:'主体档案 / 扣款顺序 / 平台付款易宝户开户', side:'运营平台', grp:'平台中心'},
+  {id:'postpayEnergyAccounts', name:'账户管理',               sub:'油站公司账户 / 后结算能源记账账户 / 结算与提现规则', side:'运营平台', grp:'财务中心', subgrp:'油站公司账户'},
 
   /* ---- 运营平台 · 财务中心 ---- */
   {id:'flow',    name:'资金交易流水明细', sub:'客户 / 油站 / 平台三侧全账户流水', side:'运营平台', grp:'财务中心', subgrp:'资金流水管理'},
@@ -2157,15 +2189,19 @@ const CHG_ALL_PAGES = [...CHG_PAGES, ...EVO_PAGES];
 const LIVE_PAGES = ['orders','fee','refund','energyInvApply','feeInvApply','serviceFee','withdrawRecord'];
 /* 客户中心（网货货主，路由 oilWangHuoCustomerInfo）与商品中心（货主锁站锁价）均为 OMS 现网既有模块；
    页面 UI 与其余运营页统一走 live-surface 对齐层皮肤，菜单分组同为 OMS 结构。 */
-const PHASE2_PAGES = ['oilWangHuoCustomerInfo','freightLock','selfOrders','selfRefund','siteCompany','orderInvoices'];
+const PHASE2_PAGES = ['oilWangHuoCustomerInfo','freightLock','selfRefund','siteCompany','orderInvoices','orderMgmt','wanghuoOrders','payChannelAccounts','postpayFundOverview','internalCompany','postpayEnergyAccounts'];
 /* 运营平台按 OMS 现网菜单展示；只保留有页面的分组 */
 const LIVE_NAV = [
+  /* 运营平台菜单树按 UAT（2026-12-08 盘点 §1）执行：财务中心下「支付通道账户/服务费账户管理/油站公司账户」三个子分组，
+     油站公司账户子菜单顺序=账户管理/后结算资金概览/提现记录（UAT 顺序），其余 UAT 既有子菜单以占位项（dis:）呈现 */
   ['客户中心','❖',['oilWangHuoCustomerInfo']],
   ['撮合订单','♧',['orders','fee','refund']],
-  ['订单中心','◈',['selfOrders','selfRefund']],
+  ['订单中心','◈',['orderMgmt','wanghuoOrders','selfRefund']],
   ['网点中心','◉',['siteCompany']],
   ['开票中心','▣',['energyInvApply','feeInvApply','orderInvoices']],
-  ['财务中心','◩',['serviceFee','withdrawRecord']],
+  ['财务中心','◩',['payChannelAccounts','serviceFee','postpayEnergyAccounts','postpayFundOverview','withdrawRecord',
+    'dis:账户交易','dis:账户明细','dis:账户快照','dis:油站充值记录']],
+  ['平台中心','▦',['internalCompany']],
   ['商品中心','◇',['freightLock']],
   ['充电业务','⚡',CHG_ALL_PAGES],
 ];
@@ -2224,8 +2260,17 @@ function renderNav(){
   if((OMS_NAV_PAGES.includes(current) || CHG_ALL_PAGES.includes(current)) && side==='运营平台'){
     const entry=id=>`<a href="#${id}" class="oms-entry oms-child ${id===current?'on':''}" data-go="${id}"><span class="oms-entry-icon" aria-hidden="true">▫</span>${PAGES.find(p=>p.id===id).name}</a>`;
     const grp = LIVE_NAV.find(g=>g[2].includes(current));
-    document.getElementById('nav').innerHTML = LIVE_NAV.map(([label,icon,ids])=>
-      `<div class="oms-group ${navOpen.has(label)||label===grp?.[0]?'expanded':''}"><div class="oms-group-title" data-nav-toggle="${label}"><span class="oms-entry-icon" aria-hidden="true">${icon}</span>${label}<span class="oms-chevron">⌄</span></div><div class="oms-children">${ids.map(entry).join('')}</div></div>`).join('');
+    document.getElementById('nav').innerHTML = LIVE_NAV.map(([label,icon,ids])=>{
+      let lastSg=''; const children=[];
+      ids.forEach(id=>{
+        if(String(id).startsWith('dis:')){ children.push(`<span class="oms-entry oms-child dis" title="UAT 既有页面，原型未演示">${String(id).slice(4)}</span>`); return; }
+        const sg=PAGES.find(p=>p.id===id)?.subgrp;
+        if(sg && sg!==lastSg) children.push(`<div class="oms-subgrp">${sg}</div>`);
+        lastSg=sg||lastSg;
+        children.push(entry(id));
+      });
+      return `<div class="oms-group ${navOpen.has(label)||label===grp?.[0]?'expanded':''}"><div class="oms-group-title" data-nav-toggle="${label}"><span class="oms-entry-icon" aria-hidden="true">${icon}</span>${label}<span class="oms-chevron">⌄</span></div><div class="oms-children">${children.join('')}</div></div>`;
+    }).join('');
     return;
   }
   const link=p=>`<a href="#${p.id}" class="${p.id===current?'on':''}" data-go="${p.id}"><span class="dot"></span>${p.name}</a>`;
@@ -2306,6 +2351,13 @@ function paint(){
 }
 
 document.addEventListener('click', e=>{
+  const seg=e.target.closest('.chips.seg');
+  if(seg && e.target.tagName==='BUTTON'){
+    [...seg.querySelectorAll('button')].forEach(b=>b.classList.remove('on'));
+    e.target.classList.add('on');
+  }
+});
+document.addEventListener('click', e=>{
   const ap = e.target.closest('[data-application-order-page]'); if(ap){ changeApplicationOrderPage(ap); return; }
   const bill = e.target.closest('[data-bill-orders]'); if(bill){ openBillOrderDrawer(bill.dataset.billOrders,Number(bill.dataset.billIndex)); return; }
   const pt = e.target.closest('[data-platform]'); if(pt){ go(PLAT_META[pt.dataset.platform].home); return; }
@@ -2347,6 +2399,14 @@ document.addEventListener('click', e=>{
   const sd = e.target.closest('[data-sdetail]'); if(sd){ openSimple('selfOrder', sd.dataset.sdetail); return; }
   const sr = e.target.closest('[data-srefdetail]'); if(sr){ openSimple('selfRefund', sr.dataset.srefdetail); return; }
   const sau = e.target.closest('[data-selfaudit]'); if(sau){ window._selfAuditKey = sau.dataset.selfaudit; openSimple('selfRefund', sau.dataset.selfaudit); return; }
+  const srt = e.target.closest('[data-selfretry]'); if(srt){
+    const r = SELF_REFUNDS.find(x=>x.id===srt.dataset.selfretry);
+    const o = r && MG_ALL.find(x=>x.no===r.order);
+    if(o){ o.deductSt='退款中'; o.fundSt='退款中'; if(o.fund) o.fund.refundReq = o.fund.refundReq || ('RFD'+o.no.slice(2,16)+'0009'); }
+    showToast('已重新发起退款：订单扣款状态=退款中、资金状态=-2 退款中；已通知网货「退款中」（不重复发送受理通知）');
+    paint(); if(r) openSimple('selfRefund', r.id);
+    return;
+  }
   const sao = e.target.closest('[data-selfaudit-ok]'); if(sao){ window._selfAuditKey = sao.dataset.selfauditId || window._selfAuditKey; processSelfRefundAudit(sao.dataset.selfauditOk); return; }
   const slc = e.target.closest('[data-siteline]'); if(slc){ window._siteLineKey = slc.dataset.siteline; openModal('siteLineConf'); return; }
   const sls = e.target.closest('[data-siteline-save]'); if(sls){ saveSiteLineConf(); return; }
@@ -3356,6 +3416,32 @@ function zyRefundNodeHelp(k, r, o){
 /* ---- 250.4 乐企开票 · 关键字段说明卡（撮合订单 / 自营订单 / 订单发票管理 / 网点公司管理共用，跨页展示一致）----
    通过列定义 help 字段挂到表头（dataTable 渲染），列设置面板只读 c.t 文案不受影响 */
 function leqiFieldHelp(kind){
+   if(kind==='selfRefType') return fhCardHTML(
+    '<h5>退款类型（穷举 3 值）与申请来源</h5>'
+    +tbl(['取值','页面展示内容（示例）','说明'],[
+      ['整体退款','<span class="tag g">整体退款</span>·来源标签','一条退款单，退款金额按<b>客户侧＋油站侧</b>拆两段，两侧一并结算'],
+      ['客户退款','<span class="tag b">客户退款</span>·来源标签','只退客户侧金额；不触发红冲'],
+      ['油站退款','<span class="tag o">油站退款</span>·来源标签','只退油站侧金额；乐企渠道审核通过后先红冲原蓝票']
+    ])
+    +'<p><b>申请来源（2 值）：</b>平台向平台申请退款（超级订单管理「操作▾」发起）/ 司机向平台申请退款（既有入口）。</p>'
+    +'<p class="mut">与 PRD 7.2.4 同源。</p>');
+   if(kind==='selfRefAudit') return fhCardHTML(
+    '<h5>审核状态（穷举 3 值）</h5>'
+    +tbl(['取值','页面展示内容（示例）','说明'],[
+      ['待审核','<span class="pill warn">待审核</span>','点「审核」打开详情，核对子订单明细后选择「审核通过 / 审核驳回」'],
+      ['审核通过','<span class="pill ok">审核通过</span>','进入资金退回；乐企渠道按退款类型先红冲原蓝票，红冲成功才执行退回'],
+      ['审核驳回','<span class="pill bad">审核驳回</span>','流程终止、订单资金状态不变']
+    ])
+    +'<p><b>钱退没退成看订单扣款状态</b>（退款中 / 已退款 / 退款失败），审批结论与资金结果分离展示。</p>'
+    +'<p class="mut">与 PRD 7.2.4 同源。</p>');
+   if(kind==='selfRefOps') return fhCardHTML(
+    '<h5>操作出现条件（穷举）</h5>'
+    +tbl(['操作','出现条件','说明'],[
+      ['详情','全部行','打开退款单详情（子订单明细 / 退款信息 / 资金退回 / 退款处理进度）'],
+      ['审核','仅「待审核」行','审核通过走乐企红冲前置（按退款类型）；审核驳回即终止'],
+      ['重新发起退款','仅「审核通过 且 订单扣款状态=退款失败」行','按失败原因分流处置后人工重发；不重复发送网货受理通知']
+    ])
+    +'<p class="mut">与 PRD 7.2.4 同源。</p>');
   const dot=c=>'<span class="fh-dot'+(c?' '+c:'')+'"></span>';
   if(kind==='invCh') return fhCardHTML(
     '<h5>取值（穷举 2 值）</h5>'
@@ -3364,7 +3450,7 @@ function leqiFieldHelp(kind){
       ['线下','天然气订单（本期不自动开票、不排斥后续纳入）、三方渠道站（网点一级渠道≠自营）、非易宝支付订单；另：自营订单中<b>平台开给客户的销项票为线下开票后上传</b>（现网客户开票已有能力，本期不改）；沿用既有线下开票流程（客户申请 ＋ 油站上传）']
     ])
     +'<p><b>历史订单：</b>上线前历史订单不处理，按线下渠道展示。</p>'
-    +'<p class="mut">与 PRD 7.2.1 同源。</p>');
+    +'<p class="mut">与 PRD《易宝支付订单接乐企开票》 7.2.1 同源。</p>');
   if(kind==='invStatus') return fhCardHTML(
     '<h5>渠道分治 · 同列展示最新 1 次开票（蓝票＋红票）结果</h5>'
     +'<h5>乐企渠道（穷举 7 态）</h5>'
@@ -3386,7 +3472,7 @@ function leqiFieldHelp(kind){
     ])
     +'<p><b>筛选口径：</b>列表区提供两个筛选项——<b>乐企开票状态</b>（乐企 7 值，仅匹配乐企渠道订单）与<b>开票状态</b>（线下 4 值，仅匹配线下渠道订单）。</p>'
     +'<p><b>关键规则：</b>开票中 / 红冲中（进行中）拦截退款申请与退款审核；乐企订单不进「批量申请开票」勾选池（保留给线下）。</p>'
-    +'<p class="mut">与 PRD 7.2.1 同源。</p>');
+    +'<p class="mut">与 PRD《易宝支付订单接乐企开票》 7.2.1 同源。</p>');
   if(kind==='invFail') return fhCardHTML(
     '<h5>展示规则（穷举 3 场景）</h5>'
     +tbl(['场景','页面展示内容（示例）'],[
@@ -3395,7 +3481,7 @@ function leqiFieldHelp(kind){
       ['其余状态','「—」']
     ])
     +'<p><b>联动：</b>开票失败累计计入网点公司「线上开票失败 n 笔自动下线」计数（做过红冲的订单不算「未开」）。</p>'
-    +'<p class="mut">与 PRD 7.2.1 同源。</p>');
+    +'<p class="mut">与 PRD《易宝支付订单接乐企开票》 7.2.1 同源。</p>');
   if(kind==='orderOps') return fhCardHTML(
     '<h5>操作出现条件（穷举）</h5>'
     +tbl(['操作','出现条件','说明'],[
@@ -3407,7 +3493,7 @@ function leqiFieldHelp(kind){
       ['修改结算信息（操作下拉）','乐企且 未开票 / 开票失败 / 已红冲（无有效蓝票）时可操作','乐企渠道已开出蓝票（开票中/开票成功/红冲中/红冲失败）时该项<b>置灰不可点</b>，点击提示「乐企发票已开具或开具中，不可修改结算信息；需先红冲，已红冲后可修改」；<b>线下渠道不受此限制</b>'],
       ['批量申请开票（页头）','仅线下订单进勾选池','乐企订单不进「批量申请开票」勾选池（保留给线下）']
     ])
-    +'<p class="mut">与 PRD 7.2.1 同源。</p>');
+    +'<p class="mut">与 PRD《易宝支付订单接乐企开票》 7.2.1 同源。</p>');
   if(kind==='invoiceType') return fhCardHTML(
     '<h5>取值（穷举 2 值）</h5>'
     +tbl(['类型','页面展示内容（示例）'],[
@@ -3416,7 +3502,7 @@ function leqiFieldHelp(kind){
     ])
     +'<p><b>折扣行口径：</b>折扣行＝<b>销方（油站）给购方的优惠</b>（自营=油站给平台的优惠，撮合=油站给客户的优惠，如充值返利）。判定依据＝订单实付金额中是否已拆出优惠金额抵扣：拆出则带 1 行负数折扣行、金额=该优惠额；未拆出不带折扣行。<b>平台补贴不进折扣行</b>、不影响票面金额。</p>'
     +'<p><b>序列留痕：</b>同一订单 开票 → 红冲 → 再次开票 形成多条记录，按开票时间倒序展示（蓝 → 红 → 蓝）。</p>'
-    +'<p class="mut">与 PRD 7.2.6 同源。</p>');
+    +'<p class="mut">与 PRD《易宝支付订单接乐企开票》 7.2.6 同源。</p>');
   if(kind==='invoiceTrigger') return fhCardHTML(
     '<h5>取值（穷举 4 值）</h5>'
     +tbl(['触发方式','出现条件'],[
@@ -3426,7 +3512,7 @@ function leqiFieldHelp(kind){
       ['手动红冲','运营点「手动红冲」（开票成功 / 红冲失败重发；红冲原因必填 5–200 字）']
     ])
     +'<p><b>关联发票：</b>红票行「关联发票」= 被冲销的原蓝票票号；蓝票行「关联发票」=「—」。</p>'
-    +'<p class="mut">与 PRD 7.2.6 同源。</p>');
+    +'<p class="mut">与 PRD《易宝支付订单接乐企开票》 7.2.6 同源。</p>');
   if(kind==='invoiceSt') return fhCardHTML(
     '<h5>取值（穷举 2 值）</h5>'
     +tbl(['发票类型','页面展示内容（示例）'],[
@@ -3434,7 +3520,7 @@ function leqiFieldHelp(kind){
       ['红票','「已红冲」——原蓝票已由该红票冲销']
     ])
     +'<p><b>口径：</b>本列为<b>票面维度</b>的结果状态，区别于订单维度「开票状态」（显示最新 1 次开票结果）。</p>'
-    +'<p class="mut">与 PRD 7.2.6 同源。</p>');
+    +'<p class="mut">与 PRD《易宝支付订单接乐企开票》 7.2.6 同源。</p>');
   if(kind==='siteLine') return fhCardHTML(
     '<h5>线上开票失败 n 笔自动下线 · 配置口径</h5>'
     +tbl(['项','口径'],[
@@ -3444,7 +3530,164 @@ function leqiFieldHelp(kind){
       ['触发动作','累计达 n 笔 → <b>自动下线</b>：启用状态置停用并<b>下透网点</b>——名下上线中网点全部联动下线（不可加注、不可产生新订单）；站内信/短信预警；操作记录记「自动下线」（与人工停用区分）'],
       ['恢复','手动「启用」后重新上线：被联动下线的网点<b>恢复上线</b>（网点自身原为下线的不动），<b>开票失败计数清零</b>、从 0 重新累计']
     ])
-    +'<p class="mut">与 PRD 7.2.5 同源。</p>');
+    +'<p class="mut">与 PRD《易宝支付订单接乐企开票》 7.2.5 同源。</p>');
+  if(kind==='subjType') return fhCardHTML(
+    '<h5>取值（穷举 2 值）</h5>'
+    +tbl(['取值','页面展示内容','平台后结算付款账户（易宝开户）'],[
+      ['内部主体','<span class="tag b">内部主体</span> 万油通的内部签约主体（如 江苏乾鑫物流管理有限公司、国硕（西安）供应链有限公司）','<b>可办理</b>——付款户=万油通主体付款户'],
+      ['网货','<span class="tag o">网货</span> 网货业务的公司主体（如 万联易达物流科技有限公司、天津网络货运供应链有限公司）','<b>可办理（本次新增网货主体办理的后端实现）</b>——付款户=网货主体付款户，办理链路与内部主体一致'],
+
+    ])
+    +'<p><b>扣款顺序排序：</b><b>仅内部主体参与</b>（有合同/账户的内部主体按顺位排序）；网货主体均<b>不参与扣款顺序</b>——网货订单付款主体固定为该网货主体，结算主体由其合同与账户命中确定。</p>'
+    +'<p class="mut">与 PRD 7.2.1 同源。</p>');
+  if(kind==='icYeepaySt') return fhCardHTML(
+    '<h5>易宝开户状态（穷举 4 值）</h5>'
+    +tbl(['状态','圆点','页面展示内容（示例）','后续流转'],[
+      ['未开通','灰','「未开通」——尚未发起易宝开户；行操作「易宝开户」可点','提交后转 办理中'],
+      ['办理中','蓝（易宝审核/签约进行中）','「办理中」+办理进度四节点（申请提交 → 易宝审核 → 在线签约 → 开户）；三方尚未返回的编号或文件不显示','易宝返回成功 → 已开通；返回失败 → 开户失败'],
+      ['已开户（已开通）','绿','「已开通」+ 账户标识（开户成功后由易宝返回的虚拟账户号）','终态；平台付款户余额由财务线下备款'],
+      ['开户失败','红','「开户失败」——显示易宝返回原因（如受益所有人信息与工商登记不一致）；修改资料后沿原账户重试，办理中不能重开第二个','重试成功 → 已开通']
+    ])
+    +'<p><b>筛选项「易宝开户状态」按本枚举四值过滤。</b></p>'
+    +'<p class="mut">与 PRD 7.2.1 同源。</p>');
+  if(kind==='icOps') return fhCardHTML(
+    '<h5>操作出现条件（穷举）</h5>'
+    +tbl(['操作','出现条件','说明'],[
+      ['修改 / 审核','恒显','现网既有能力（原型演示提示）'],
+      ['详情','恒显','抽屉展示企业主体信息 / 内部公司业务配置 / 创建信息'],
+      ['注册至集团','内部主体、尚无集团公司编号时前置','集团开户前置资料（原型演示提示）'],
+      ['易宝开户','内部主体与网货主体均可点（网货主体办理链路为本次新增后端实现）','两步表单：①配置与资料核对（开户主体/账户用途/开户配置/资料自动校验/绑定对公收款卡/补充开户资料 2 项必传）→ ②确认并提交；提交后状态置「办理中」，办理中不可重复提交']
+    ])
+    +'<p class="mut">与 PRD 7.2.1 同源。</p>');
+  if(kind==='deductOrder') return fhCardHTML(
+    '<h5>扣款顺序排序 · 扣款规则（两条）</h5>'
+    +tbl(['规则','口径'],[
+      ['① 客户扣款链（既有）','若客户签约与网点签约非同一内部主体或签约为同一主体但余额不足，将从网点签约内部主体按此顺序进行扣款'],
+      ['② 后结算主体匹配（本次新增）','订单按「网点公司 × 能源类型」结算方式过滤候选记账账户（预充值单只看预付账户、易宝后结算单只看后结算账户）后，易宝后结算单先校验第一顺位内部主体付款户余额：<b>不足则在与该网点公司有合同的内部主体中按扣款顺序顺延，取第一个余额足额者付款</b>（结算主体=该主体，同一笔只用一个主体、不混用）；<b>全部不足→记账锁定第一顺位主体挂账，资金状态=0 待付款，等充值后支付</b>（充值足额后由补偿巡检自动支付或「立即重付」，重付固定用第一顺位主体）；<b>网货主体不参与扣款顺序</b>（网货订单付款主体固定为该网货主体，结算主体由其合同与账户命中确定）']
+    ])
+    +'<p><b>排序范围：</b><b>仅内部主体</b>（网货主体不参与扣款顺序——网货没有扣款顺序）；拖拽调整后保存，保存后将按新顺序重置扣款顺序。</p>'
+    +'<p class="mut">与 PRD 7.2.1 同源。</p>');
+  if(kind==='acctPurpose') return fhCardHTML(
+    '<h5>账户用途（穷举 3 值，第 3 值为本次新增）</h5>'
+    +tbl(['取值','标签','账户主体','用途'],[
+      ['平台付款户','<span class="tag b">平台付款户</span>','平台账户（内部主体=万油通主体 / 网货主体=网货主体）','平台后结算订单的付款账户，订单完成后按订单付款给收款共享户'],
+      ['标准电子卡后结算·共享虚拟户','<span class="tag f">共享虚拟户</span>','油站公司账户（网点公司）','油站公司级收款虚拟户；同公司不同能源与不同签约主体复用一个账户，跨主体复用'],
+      ['三方渠道后结算收款户','<span class="tag o">三方渠道收款户</span>','三方渠道账户（万金油、卡世通等）','<b>本次新增</b>——三方渠道作为收款主体开通的共享收款易宝户；三方渠道站订单完成后由平台付款主体按订单付款给该户，替代三方授信额度依赖']
+    ])
+    +'<p><b>同公司多户：</b>一个油站公司最多可能出现 3 个易宝户（后结算混合能源户 + 柴油户 + LNG 户），多户分别拉账单、分别对账。</p>'
+    +'<p class="mut">与 PRD 7.2.2 同源。</p>');
+  if(kind==='chOpenSt') return fhCardHTML(
+    '<h5>开户状态（穷举 6 值，与现网一致）</h5>'
+    +tbl(['状态','圆点','进入条件 / 展示','后续动作'],[
+      ['待审核','灰','开户申请已提交、三方已受理开户资料','易宝返回 → 待签约 / 审核失败'],
+      ['审核失败','红','易宝审核不通过；显示返回原因','修改资料后沿原账户重试'],
+      ['待签约','橙','审核通过、线上合同待客户签署；详情展示签约链接（新标签页打开 / 复制链接 / 短信发送）','签署完成 → 签约中'],
+      ['签约中','蓝','客户签署中','签约完成 → 开户成功；失败 → 签约失败'],
+      ['开户成功','绿','开户完成，展示账户标识、余额与核对状态','可用；「立即更新」刷新开户结果与余额'],
+      ['签约失败','红','线上签约未完成','可重新获取签约链接']
+    ])
+    +'<h5>余额核对（穷举 3 值）</h5>'
+    +tbl(['取值','展示'],[
+      ['正常','<span class="tag ok">正常</span> 最近一次查询成功，余额即当前值+查询时间'],
+      ['查询失败','<span class="tag danger">查询失败</span> 保留上次成功值及时间；依赖实时余额的动作暂停'],
+      ['待同步','<span class="tag warn">待同步</span> 尚未查询或未返回；不用 0 冒充']
+    ])
+    +'<p class="mut">与 PRD 7.2.2 同源。</p>');
+  if(kind==='settleD') return fhCardHTML(
+    '<h5>结算方式（穷举 2 值）</h5>'
+    +tbl(['取值','口径'],[
+      ['D0（D+0 · 实时结算）','油站可提现时效当天；易宝开户后由我方在易宝侧维护，默认按 D0 申请'],
+      ['D1（D+1 · 次日结算）','把油站可提现时效压后一天；先切 D0 再切 D1 可及时生效']
+    ])
+    +'<p><b>设置位置：</b>电子卡开户 / 油站公司账户「后结算设置」；自动提现时间限北京时间 01:00—23:00 整点，默认次日 10:00。</p>'
+    +'<p class="mut">与 PRD 7.2.6 同源。</p>');
+  if(kind==='paychOps') return fhCardHTML(
+    '<h5>操作出现条件（穷举）</h5>'
+    +tbl(['操作','出现条件','说明'],[
+      ['详情','恒显','抽屉展示开户与审核过程时间线 / 签约链接（待签约、签约中）/ 账户基本信息'],
+      ['立即更新','恒显','只刷新本账户的开户结果或适用余额；重复点击合并同一账户请求；失败保留上次成功值及时间并标查询失败'],
+      ['复制链接 / 打开链接','待签约、签约中','线上合同签约链接；可直接打开、复制给客户，或二次确认后发送至客户主联系人手机']
+    ])
+    +'<p class="mut">与 PRD 7.2.2 同源。</p>');
+  if(kind==='fundStatus') return fhCardHTML(
+    '<h5>订单资金状态（fund_status，穷举 6 值；本列与详情、查询、导出共用）</h5>'
+    +tbl(['码值','展示名','进入条件','后续动作'],[
+      ['9','无需付款','非逐笔付款订单（预充值扣减、无应付油站金额）','确认完成且产生应付事实后转 0'],
+      ['0','待付款','应付已形成但首笔未发起；或最近付款尝试明确失败且确认未扣款','发起唯一首笔/受控重付后转 2；失败原因、次数单列'],
+      ['2','付款中','付款请求已提交，尚无可信终态（含超时及回调缺失）','原请求确认成功转 1；明确失败且未扣款转 0；未知保持 2'],
+      ['1','付款成功','原付款明确成功且金额、收付款户核对一致','退款申请/审核中仍为 1；退回请求受理后转 -2'],
+      ['-2','退款中','原订单的全额反向资金请求已受理且未确认终态','明确成功转 -1；明确失败且原付款仍有效转 1；未知保持 -2'],
+      ['-1','已退款','成功支付的金额已确认全额退回','终态；部分退回不得标整单 -1']
+    ])
+    +'<p><b>付款失败不是第七个状态</b>：失败只是最近一次尝试结果，订单资金状态仍为 待付款。司机支付状态、油站扣款状态、订单核销状态各自保持原状态。</p>'
+    +'<p class="mut">与 PRD 7.2.3 同源。</p>');
+  if(kind==='mgOrderOps') return fhCardHTML(
+    '<h5>操作出现条件（穷举）</h5>'
+    +tbl(['操作','出现条件','说明'],[
+      ['详情','恒显','抽屉含 订单信息 + 资金信息（付款主体/收款方/记账账户/请求号/流水/失败原因与次数）'],
+      ['查询支付结果','付款中 / 退款中','有原请求时只查该请求；结果未知保持原状态、禁重复点击；查询失败不改变原状态'],
+      ['立即重付','仅 待付款 且 原尝试明确失败未扣款，且订单仍应付、无退款冲突、账户与合同有效、付款户余额足额','确认弹窗展示 订单号/金额/收付款户/原失败原因/尝试次数；与定时任务共用订单级互斥；其余状态不显示或禁用']
+    ])
+    +'<p class="mut">与 PRD 7.2.3 同源。</p>');
+  if(kind==='settleMode') return fhCardHTML(
+    '<h5>结算方式判定（本次定稿，两步匹配）</h5>'
+    +tbl(['步骤','规则'],[
+      ['① 方式过滤','订单生成时按该订单「网点公司 × 能源类型」的结算方式设定（预充值 / 易宝后结算，即记账账户的预付/后付属性）过滤候选记账账户——预充值单只看预付账户、易宝后结算单只看后结算账户；同一油站柴油走易宝、天然气走预充值在此自然分流'],
+      ['② 顺位挑选','过滤后的候选账户中：易宝后结算单的内部主体按扣款顺位依次校验<b>与该网点公司的合同</b>与<b>付款户实时余额</b>，取第一顺位「有合同且余额足额」者付款；<b>全部不足→记账锁定第一顺位主体挂账待付款（等充值后支付）</b>；<b>网货主体不参与扣款顺序</b>——网货订单付款主体固定为该网货主体，结算主体由其合同与账户命中确定；命中的即本单结算主体'],
+      ['③ 校验','预充值：校验余额（不允许为负，不足即终止不顺延、下单失败）；易宝后结算：校验所选主体易宝付款户余额足额 + 收款共享户（油站公司/三方渠道）有效，生成按单付款请求——司机先扣款成功、订单照常生成'],
+      ['④ 锁定与同步','司机扣款成功锁定交易关系 → 拆单/向网货同步前锁定结算主体；同步网货标注「付款主体（该网货主体，固定）+ 结算主体（实际扣款主体）」']
+    ])
+    +'<p><b>混合并存：</b>同一网点公司×能源下不存在两种方式混抢（按能源分流）；「先预付后后付」不做新配置项，顺位即优先级。</p>'
+    +'<p class="mut">与 PRD 7.2.7 同源。</p>');
+  if(kind==='payerSubj') return fhCardHTML(
+    '<h5>付款主体（同步给网货订单的固定标注 + 订单付款实际出账户）</h5>'
+    +tbl(['取值','付款户','说明'],[
+      ['万油通主体（内部主体）','内部主体的平台后结算付款户','客户/自营订单按命中的签约主体付款'],
+      ['网货主体','网货主体的平台后结算付款户（本次新增网货主体办理实现）','网货订单的「付款主体」固定为该网货主体；结算主体（实际扣款主体）可为其自身或命中的内部主体']
+    ])
+    +'<p><b>易宝开户：</b>内部主体与网货主体均在「平台中心 → 内部公司管理」办理（网货主体办理为本次新增后端实现）。</p>'
+    +'<p class="mut">与 PRD 7.2.2 / 7.2.6 同源。</p>');
+  if(kind==='settleSubj') return fhCardHTML(
+    '<h5>结算主体（实际扣款主体）</h5>'
+    +tbl(['项','口径'],[
+      ['取值来源','按「网点公司×能源」结算方式过滤候选账户后命中：内部主体候选按扣款顺位挑选；网货主体候选按订单归属（付款主体固定）与其合同、账户确定——网货主体不参与扣款顺序'],
+      ['取值口径','同步/推送时点快照；主体名称变更不追溯已同步订单（重新推送才更新）——沿用 314.5'],
+      ['展示位置','网货订单管理 列与详情；订单详情资金区「本笔收款记账账户」关联展示']
+    ])
+    +'<p class="mut">与 PRD 7.2.7（结算方式判定与结算主体匹配）/ 314.5 同源。</p>');
+  if(kind==='whSync') return fhCardHTML(
+    '<h5>网货同步（穷举 2 值 + 退款同步）</h5>'
+    +tbl(['取值','展示','说明'],[
+      ['已同步','<span class="tag ok">已同步</span>','支付/退款结果已同步网货平台（支付通知 / 退款通知）；锁定结算主体后才允许同步'],
+      ['同步失败','<span class="tag danger">同步失败</span>','网货拒绝或超时——系统自动退款，自动退款失败提示人工处理（现网 WangHuoPostPaymentSyncService 既有口径）']
+    ])
+    +'<p class="mut">与 PRD 7.2.7（锁定与同步）/ 314.5 同源。</p>');
+  if(kind==='postpayAttr') return fhCardHTML(
+    '<h5>账户属性（穷举 3 值，本页仅管理后付费）</h5>'
+    +tbl(['取值','说明'],[
+      ['标准电子卡后结算（后付费）','本页管理范围：先有公司共享户、后开能源账户并绑定共享户；订单完成后由签约主体付款户按单付款'],
+      ['标准电子卡预付（预付费）','在「财务中心 → 油站公司账户 → 账户管理」管理（预付账户余额扣减）；预付转后付须共享户可用、合同有效且原账户无未完资金动作'],
+      ['撮合','撮合账户沿用既有链路，不在本次范围']
+    ])
+    +'<p class="mut">与 PRD 7.2.6（账户管理）同源。</p>');
+  if(kind==='drawableAmt') return fhCardHTML(
+    '<h5>可提现金额</h5>'
+    +tbl(['项','口径'],[
+      ['公式','该能源账户已到期的已确认收款归属 − 已成功退款 − 提现在途占用 − 已成功提现'],
+      ['维度','按记账账户（网点公司+签约主体+能源）独立计算；同公司其他能源账户余额不可借用；不直接取易宝户余额（同一易宝户可能对应多个记账账户）'],
+      ['D0 口径','可提现 = 当前账户总余额 − 待支付订单总金额']
+    ])
+    +'<p class="mut">与 PRD 7.2.6 同源。</p>');
+  if(kind==='wdWay') return fhCardHTML(
+    '<h5>提现方式（穷举 2 值）</h5>'
+    +tbl(['取值','口径'],[
+      ['手动提现','油站端按能源账户手动申请，OMS 与撮合共用提现记录页'],
+      ['自动提现','到计划时间生成申请；自动时间限北京时间 01:00—23:00 整点，默认次日 10:00；选择手动后不提交自动时间']
+    ])
+    +'<p><b>限制沿用现有撮合交易提现配置（提现次数/金额上限），本次由后台配置变更为线上配置。</b></p>'
+    +'<p class="mut">与 PRD 7.2.6 同源。</p>');
+  return '';
+
   return '';
 }
 
@@ -4069,7 +4312,7 @@ function selfOrderOps(o){
 /* 全局唯一操作菜单：body 级 fixed 定位，避免被表格冻结列/后续行的层叠上下文遮盖 */
 function toggleSelfMenu(no, btn){
   const m = document.getElementById('selfMenuGlobal'); if(!m||!btn) return;
-  const _so = SELFORDES.find(x=>x.no===no);
+  const _so = MG_ALL.find(x=>x.no===no);
   if(_so && leqiRefundBlocked(_so)){ showToast('开票/红冲进行中，暂不可申请退款'); return; }
   const wasHidden = m.hidden;
   closeSelfMenus();
@@ -4093,109 +4336,29 @@ function toggleSelfMenu(no, btn){
 function closeSelfMenus(){ const m=document.getElementById('selfMenuGlobal'); if(m) m.hidden=true; }
 /* 客户退款 / 油站退款 = 同一次退款的资金两侧：整体退款生成两张退款单 */
 function handleSelfAction(act, no){
-  const o = SELFORDES.find(x=>x.no===no); if(!o) return;
+  const o = MG_ALL.find(x=>x.no===no); if(!o) return;
   closeSelfMenus();
   if(act==='整体退款'||act==='客户退款'||act==='油站退款'){
     if(leqiRefundBlocked(o)){ showToast('开票/红冲进行中，暂不可申请退款'); return; }
-    const mk = (type,suf,extra)=>({
-      id:'ZRTK'+Date.now()+suf, order:o.no, time:leqiNow().slice(0,16), type,
-      driver:o.driver, plate:o.plate, goods:`${o.goods} · ${o.qty.toFixed(2)} ${qtyUnit(o)}`, amt:o.amt,
-      reason:'演示：从自营订单列表发起', audit:'待审核', source:'平台向平台申请退款',
-      redResult:(o.invCh==='乐企'&&o.inv==='开票成功')?'红冲成功':undefined, auditBy:'—', auditAt:'—',
-      subs:[{no:o.no+'001', waybill:'—', driver:`${o.driver} / ${o.plate}`, amt:o.amt}],
-      ...(extra||{})
-    });
-    /* 整体退款 = 一条退款单，金额按客户侧/油站侧拆两段（与现网一致） */
-    if(act==='整体退款'){ SELF_REFUNDS.unshift(mk('整体退款','A',{custAmt:o.amt, staAmt:+((o.amt*0.9).toFixed(2))})); showToast('已生成「整体退款」退款单（客户侧＋油站侧金额一并结算），待审核'); }
-    else { SELF_REFUNDS.unshift(mk(act,'C')); showToast(`已生成「${act}」退款单，待审核`); }
-    paint();
+    openConfirm('selfRefundApply', `${o.no}|${act}`);
   } else if(act==='网点支付'){ showToast('演示：进入网点支付流程'); }
   else if(act==='修改结算信息'){
     if(selfSettleBlocked(o)){ showToast('乐企发票已开具或开具中（'+o.inv+'），不可修改结算信息；需先红冲，已红冲后可修改'); return; }
     showToast('演示：进入修改结算信息流程');
   } else { showToast('演示：进入修改结算信息流程'); }
 }
-VIEWS.selfOrders = () => {
-  return `
-  <div class="card">
-    <div class="filters collapsed" id="selfOrderFilters">
-      ${filterRow([
-        {l:'订单流水号',t:'code',p:'ZY 开头，字母数字',max:32},
-        {l:'订单时间',t:'range',w2:1},
-        {l:'所属公司',t:'sel',o:OPT.cust,w2:1},
-        {l:'司机支付状态',t:'sel',o:OPT.selfPaySt,w2:1},
-        {l:'油站扣款状态',t:'sel',o:OPT.selfDeductSt,w2:1},
-        {l:'订单核销状态',t:'sel',o:OPT.selfVerifySt,w2:1},
-        {l:'开票渠道',t:'sel',o:OPT.invChannel,w2:1},
-        {l:'乐企开票状态',t:'sel',o:OPT.leqiInvSt,w2:1},
-        {l:'开票状态',t:'sel',o:OPT.invFlowSt,w2:1},
-        {l:'油站名称',t:'text',p:'油站名称模糊查询',max:30,w2:1},
-        {l:'车牌号',t:'plate',p:'如 辽AEK808'}
-      ])}
-    </div>
-    <div class="filter-actions"><button class="btn primary">搜索</button><button class="btn">重置</button><span class="spacer"></span>
-      <button class="btn link" onclick="const f=document.getElementById('selfOrderFilters');f.classList.toggle('collapsed');this.textContent=f.classList.contains('collapsed')?'展开更多筛选':'收起筛选'">展开更多筛选</button></div>
-  </div>
-
-  <div class="card">
-    <div class="card-h">
-      <button class="btn sm" onclick="batchDownloadLeqiInvoices()">批量下载发票</button>
-      <button class="btn sm" data-export-async="selfOrders">导出</button>
-      <span class="spacer"></span></div>
-    <div class="card-b">
-      ${dataTable('selfOrders', SELFORDES, '1522px', '暂无自营订单')}
-      ${pagerHTML(SELFORDES.length)}
-    </div>
-  </div>
-  ${notes(
-    nb('这个页面是做什么的',
-      '<p>对应现网「<b>订单中心 → 订单管理</b>」（oms.wanyoutong.cn#/orderInfo/orderInfo，原型页名用「自营订单管理」、现网菜单名为「订单管理」，同指一页；原型做字段级简化）。</p>' +
-      '<p style="margin-top:6px"><b>自营＝业务场景</b>：客户合作模式=电子卡模式，特征是平台过资金、过票——客户付款给平台、平台付款给油站，油站开票给平台（进项）、平台开票给客户（销项）。注意与「网点一级渠道=自营（平台直签站）」区分，后者是油站资源属性，与业务线是两个维度。</p>' +
-      '<p style="margin-top:6px">本需求在本页落地<b>乐企开票渠道分治</b>的展示与操作。</p>') +
-    nb('关键规则',
-      tbl(['列 / 操作','口径'],[
-        ['开票渠道','乐企 / 线下。乐企=柴油＋易宝支付＋网点一级渠道=自营（直签站）三条件同时满足；线下=天然气订单、三方渠道站（一级渠道≠自营）、非易宝支付订单（含记账扣款类订单）'],
-        ['开票状态','按渠道分治：乐企=未开票/开票中/开票失败/开票成功/红冲中/红冲失败/已红冲；线下=未开票/开票中/已开票/已撤销。同列显示，展示最新一次开票（蓝票+红票）的结果'],
-        ['本页开票口径（重要）','本页开票渠道/状态显示的是<b>油站开给平台的进项票</b>（销方=油站公司、购方=平台内部主体）；<b>平台开给客户的销项票为线下开票后上传</b>（现网「客户开票」已有能力），本页不体现'],
-        ['失败原因','乐企「开票失败/红冲失败」时展示接口原因；开票失败自动重试每分钟 1 次×3 次'],
-        ['司机支付状态（客户侧，6 值）','待支付 → 已支付；失败分支：支付失败；退款链路：<b>退款待审核 → 退款中 → 已退款</b>（退款审核通过置「退款中」，资金退回成功置「已退款」）'],
-        ['油站扣款状态（油站侧，5 值）','待支付 → 支付成功（平台已扣/已付油站）；失败分支：支付失败；<b>油站侧退款未退成（红冲失败或资金退回失败）置「退款失败」</b>；订单取消为已取消。退款在途或成功时不改本值'],
-        ['手动开票','乐企渠道且状态为 未开票/开票失败/已红冲 时亮；<b>订单处于退款中/已退款时不展示该入口，并停止开票失败自动重试</b>；已红冲可重开蓝票（换开场景）'],
-        ['手动红冲','<b>仅乐企渠道</b>且状态为 开票成功/红冲失败（重发）时亮；必填红冲原因 5–200 字写入开票记录；成功→已红冲（原蓝票冲销）可再次手动开票，失败→红冲失败展示乐企原因；红冲中拦截退款审核'],
-        ['票与订单关系','<b>一张票对一张订单（总单）</b>，不按子订单/运单拆分；红冲按订单一次。子订单只作为退款业务明细展示'],
-        ['红冲范围','只红冲<b>油站开出的这张乐企票</b>；平台开给客户的发票在线下渠道处理，不在本链路上红冲'],
-        ['操作下拉','整体退款=生成一条整体退款单（金额拆客户侧＋油站侧两段，两侧一并审核结算）；客户退款/油站退款只生成对应一侧的退款单；网点支付、修改结算信息为现网既有能力；开票中/红冲中不可发起退款（菜单置灰拦截）'],
-        ['退款与开票联动','开票中/红冲中（进行中）不允许申请退款；未开票/开票失败/开票成功/红冲失败/已红冲（终态）可申请退款'],
-        ['批量下载发票','勾选「开票成功/已红冲」订单，仅下载各单最新 1 次发票，异步任务到下载中心获取']
-      ])) +
-    nb('票池：进项入池、销项消耗',
-      tbl(['环节','口径'],[
-        ['进项入池','油站开给平台的进项票（乐企自动开）按<b>货物名称 + 规格</b>记入票池库存数量'],
-        ['销项消耗','平台开给客户的销项票（线下开票后上传）开票时消耗对应品类的库存数量——<b>只有收到发票后才给客户开票</b>，避免多开'],
-        ['红冲回退','进项票红冲后回退票池库存，不产生负数记录，已开销项不追溯'],
-        ['品类一致性','进项与销项的项目名称、规格必须一致（按「发票进项油品映射」字典取值）']
-      ])) +
-    nb('校验与提示',
-      '<ul style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px">' +
-      '<li>「整体退款 / 客户退款 / 油站退款」生成的退款单进入<b>自营订单退款</b>页审核；<b>整体退款、油站退款</b>审核通过后先红冲油站的乐企蓝票（红冲失败拦截退款）；<b>客户退款</b>只退客户侧、不红冲（客户发票线下处理）。</li>' +
-      '<li>支付成功即自动开票（交易与开票解耦），开票失败不影响订单交易完成。</li>' +
-      '<li>操作列「发票查看下载」入口仅开票成功/已红冲可见，点击直达订单详情页「开票信息（乐企）」页签，展示该订单全部蓝/红票，支持逐张查看与下载（不限格式 url/pdf/ofd）。</li></ul>')
-  )}`;
-};
-
-/* ================= 自营订单退款（订单中心） ================= */
 const SELFRF_COLS = regCols('selfRefund', [
   {k:'id',    t:'退款单号', w:'190px', td:r=>`<span class="mono">${r.id}</span><div class="t2">${r.time}</div>`},
-  {k:'type',  t:'退款类型', w:'110px', td:r=>`<span class="tag ${r.type==='客户退款'?'b':(r.type==='整体退款'?'g':'o')}">${r.type}</span><div class="t2">${r.source||'平台向平台申请退款'}</div>`},
+  {k:'type',  t:'退款类型', w:'110px', help:'selfRefType', td:r=>`<span class="tag ${r.type==='客户退款'?'b':(r.type==='整体退款'?'g':'o')}">${r.type}</span><div class="t2">${r.source||'平台向平台申请退款'}</div>`},
   {k:'order', t:'订单流水号', w:'190px', td:r=>`<span class="mono">${r.order}</span>`},
-  {k:'invCh', t:'开票渠道',   w:'92px',  td:r=>invChTag({invCh:(SELFORDES.find(x=>x.no===r.order)||{}).invCh})},
+  {k:'invCh', t:'开票渠道',   w:'92px',  td:r=>invChTag({invCh:(MG_ALL.find(x=>x.no===r.order)||{}).invCh})},
   {k:'info',  t:'订单信息',   td:r=>`<div class="t1">${r.driver} · <span class="mono">${r.plate}</span></div><div class="t2">${r.goods}</div>`},
   {k:'amt',   t:'退款金额',   w:'130px', cls:'num', td:r=>r.type==='整体退款'
       ? `<b class="num" style="color:var(--oil)">${money(r.custAmt??r.amt)}</b><div class="t2">客户 ${money(r.custAmt??r.amt)} / 网点 ${money(r.staAmt??r.amt)}</div>`
       : `<b class="num" style="color:var(--oil)">${money(r.amt)}</b>`},
   {k:'reason',t:'退款原因',   td:r=>r.reason},
-  {k:'audit', t:'审核状态',   w:'104px', td:r=>pill(r.audit)},
-  {k:'ops',   t:'操作',       w:'150px', cls:'acts', td:r=>`<span class="btn-group"><button data-srefdetail="${r.id}">详情</button><button class="${r.audit==='待审核'?'danger':'off'}" data-selfaudit="${r.id}">审核</button></span>`}
+  {k:'audit', t:'审核状态',   w:'104px', help:'selfRefAudit', td:r=>pill(r.audit)},
+  {k:'ops',   t:'操作',       w:'150px', cls:'acts', help:'selfRefOps', td:r=>`<span class="btn-group"><button data-srefdetail="${r.id}">详情</button><button class="${r.audit==='待审核'?'danger':'off'}" data-selfaudit="${r.id}">审核</button></span>`}
 ]);
 VIEWS.selfRefund = () => {
   return `
@@ -4232,6 +4395,12 @@ VIEWS.selfRefund = () => {
         ['审核','待审核单点「审核」打开详情，在详细信息底部核对子订单明细后选择「审核通过 / 审核驳回」'],
         ['红冲前置（按退款类型）','整体退款、油站退款：乐企渠道订单（开票成功）审核通过后先红冲油站开出的原蓝票——红冲成功→继续退款；红冲失败→审批单保持「审核通过」、订单油站扣款状态置「退款失败」，线下抵扣处理完成后重新发起退款申请；红冲进行中→拦截审核。<b>客户退款：只退客户侧，不触发红冲</b>（平台开给客户的发票线下处理）']
       ])) +
+    nb('本次变更（2026-12）',
+      tbl(['变更点','口径'],[
+        ['退款单来源扩展','超级订单管理行「操作▾」→ 整体退款／客户退款／油站退款，打开退款申请弹层（退款类型／订单核对／金额／退款原因必填），提交后生成退款单落入本页（状态=待审核）'],
+        ['详情「资金退回（易宝）」增补','网货同步（受理即通知「退款中」→ 终态后补结果）；失败分流三项（账户类/渠道类/其他）；不自动重试——失败单按分流处置后人工「重新发起退款」（详情底部，不重复发送网货受理通知）']
+      ])) +
+
     nb('校验与提示',
       '<ul style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px">' +
       '<li>退款金额只读，等于该订单实付金额（整单退款）。</li>' +
@@ -4245,7 +4414,7 @@ function processSelfRefundAudit(decision){
   const r = SELF_REFUNDS.find(x=>x.id===window._selfAuditKey); if(!r) return;
   const refresh = ()=>{ paint(); if(document.getElementById('drawer').classList.contains('on')) openSimple('selfRefund', r.id); };
   if(r.audit!=='待审核'){ showToast('该退款单已处理'); return; }
-  const o = SELFORDES.find(x=>x.no===r.order);
+  const o = MG_ALL.find(x=>x.no===r.order);
   if(decision==='驳回'){
     r.audit='审核驳回'; r.auditBy='张世民（运营中台）'; r.auditAt=leqiNow().slice(0,16);
     if(o){ o.paySt='已支付'; }
@@ -4333,6 +4502,7 @@ VIEWS.siteCompany = () => {
         ['触发动作','累计达 n 笔 → 自动下线：启用状态置<b>停用</b>，并<b>下透到网点维度</b>——名下「上线中」的网点全部联动下线（列表不展示、不可加注、不可产生新订单）；同时站内信/短信预警（现有能力）并在操作记录留痕'],
         ['恢复','手动「启用」后重新上线：被联动下线的网点<b>恢复上线</b>（网点自身原为下线的不动），<b>开票失败计数清零</b>、从 0 重新累计']
       ])) +
+
     nb('校验与提示',
       '<ul style="margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px">' +
       '<li>自动下线是<b>系统动作</b>：操作记录记「自动下线」，与人工停用区分。</li>' +
@@ -4371,7 +4541,7 @@ function saveSiteLineConf(){
 const LEQIINV_COLS = regCols('orderInvoices', [
   {k:'no',    t:'发票号码', w:'190px', cls:'mono', td:i=>i.no},
   {k:'type',  t:'发票类型', w:'92px', help:'invoiceType', td:i=>pill(i.type)},
-  {k:'order', t:'订单流水号 / 时间', w:'220px', td:i=>`<span class="mono">${i.order}</span><div class="t2">${(SELFORDES.find(o=>o.no===i.order)||ORDERS.find(o=>o.no===i.order)||{}).time||'—'}</div>`},
+  {k:'order', t:'订单流水号 / 时间', w:'220px', td:i=>`<span class="mono">${i.order}</span><div class="t2">${(MG_ALL.find(o=>o.no===i.order)||ORDERS.find(o=>o.no===i.order)||{}).time||'—'}</div>`},
   {k:'biz',   t:'业务线', w:'80px', td:i=>`<span class="tag ${i.biz==='自营'?'o':'b'}">${i.biz}</span>`},
   {k:'drawer',t:'销方', td:i=>i.drawer},
   {k:'buyer', t:'购方', td:i=>i.buyer},
@@ -4574,7 +4744,7 @@ function batchOrderInvoice(){
 function batchDownloadLeqiInvoices(){
   const nos = getCheckedFees();
   if(nos.length===0){ showToast('请先勾选需要下载发票的订单'); return; }
-  const pool = current==='selfOrders' ? SELFORDES : ORDERS;
+  const pool = current==='orderMgmt' ? MG_ALL : (current==='selfOrders' ? SELFORDES : ORDERS);
   const picked = pool.filter(o=>nos.includes(o.no));
   const ok = picked.filter(o=>o.inv==='开票成功'||o.inv==='已红冲');
   if(ok.length===0){ showToast('勾选的订单中没有「开票成功/已红冲」的记录'); return; }
@@ -4602,7 +4772,7 @@ function startAsyncDownload(count){
   setTimeout(()=>showToast('批量下载任务已完成，可前往下载中心获取'),1200);
 }
 function startAsyncExport(name){
-  const counts = {fee:feeExportRows().length, energyInvApply:APPLIES.length, feeInvApply:FEE_INV_APPLIES.length, stationInv:APPLIES.length, stationFeeInv:FEE_INV_APPLIES.length, cApply:CAPPLIES.length, orders:ORDERS.length, selfOrders:SELFORDES.length, selfRefund:SELF_REFUNDS.length, siteCompany:SITE_COS.length, orderInvoices:LEQI_INV.length};
+  const counts = {fee:feeExportRows().length, energyInvApply:APPLIES.length, feeInvApply:FEE_INV_APPLIES.length, stationInv:APPLIES.length, stationFeeInv:FEE_INV_APPLIES.length, cApply:CAPPLIES.length, orders:ORDERS.length, selfRefund:SELF_REFUNDS.length, siteCompany:SITE_COS.length, orderInvoices:LEQI_INV.length, internalCompany:INTCOS.length, payChannelAccounts:PAYCH_ACCTS.length, orderMgmt:MG_ALL.length, postpayEnergyAccounts:POSTPAY_ACCTS.length, wanghuoOrders:WH_ORDERS.length};
   const count = counts[name] || 0;
   if(count>20000){ showToast('当前结果超过 2 万条，请缩小筛选范围后重试'); return; }
   showToast(`已提交 ${count} 条数据的导出任务，请到下载中心查看`);
@@ -4630,7 +4800,7 @@ function toggleAutoInvConfig(on){
   const tip = document.getElementById('autoInvDisabledTip');
   if(on){
     body.style.cssText='';
-    sw.style.backgroundColor='#2f6fed';
+    sw.style.backgroundColor='#2f5bd4';
     dot.style.left='23px';
     if(next) next.style.display='';
     if(tip) tip.style.display='none';
@@ -4651,8 +4821,8 @@ function saveAutoInvConfig(){
   const tag = document.getElementById('autoInvStatusTag');
   if(tag){
     tag.innerHTML = on
-      ? '<span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:10px;background:#e8f7ee;color:#28a745"><span style="width:6px;height:6px;border-radius:50%;background:#28a745"></span>自动开票已启用</span>'
-      : '<span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:10px;background:#f5f5f5;color:#999"><span style="width:6px;height:6px;border-radius:50%;background:#ccc"></span>自动开票已关闭</span>';
+      ? '<span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:8px;background:#e8f7ee;color:#3aa76d"><span style="width:6px;height:6px;border-radius:50%;background:#3aa76d"></span>自动开票已启用</span>'
+      : '<span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:8px;background:#f2f4f8;color:#999"><span style="width:6px;height:6px;border-radius:50%;background:#ccc"></span>自动开票已关闭</span>';
   }
 }
 function toggleAutoInvScope(val){
@@ -4685,7 +4855,7 @@ function autoInvAddCust(name){
   var span = document.createElement('span');
   span.setAttribute('data-cust', name);
   span.style.cssText = 'display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 4px 3px 10px;background-color:#fff;border:1px solid #e2e7f1;border-radius:4px';
-  span.innerHTML = name + '<span onclick="autoInvRemoveCust(this.parentElement)" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background-color:#f0f2f6;color:#999;cursor:pointer;font-size:12px;line-height:1">×</span>';
+  span.innerHTML = name + '<span onclick="autoInvRemoveCust(this.parentElement)" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background-color:#f2f4f8;color:#999;cursor:pointer;font-size:12px;line-height:1">×</span>';
   tags.appendChild(span);
   _refreshAutoInvCustCount();
   var input = document.getElementById('autoInvCustSearch');
@@ -4789,7 +4959,7 @@ VIEWS.fee = () => {
   </div>
 
   <div class="card">
-    <div class="card-h"><h2>服务费订单 <span class="title-stat">共 <b>${FEES.length}</b> 笔 · 合计 <b class="num-fee">¥${money(total)}</b></span> <span id="autoInvStatusTag" style="margin-left:10px"><span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:10px;background:#e8f7ee;color:#28a745"><span style="width:6px;height:6px;border-radius:50%;background:#28a745"></span>自动开票已启用</span></span></h2>
+    <div class="card-h"><h2>服务费订单 <span class="title-stat">共 <b>${FEES.length}</b> 笔 · 合计 <b class="num-fee">¥${money(total)}</b></span> <span id="autoInvStatusTag" style="margin-left:10px"><span style="display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:2px 8px;border-radius:8px;background:#e8f7ee;color:#3aa76d"><span style="width:6px;height:6px;border-radius:50%;background:#3aa76d"></span>自动开票已启用</span></span></h2>
       <button class="btn sm" data-modal="autoInvoiceConfig">自动开票配置</button>
       <button class="btn sm" data-modal="export">导出</button>
       <button class="btn sm primary" onclick="batchFeeInvoice()">批量申请开票</button>
@@ -6813,14 +6983,14 @@ const MODALS = {
     foot:'<button class="btn" data-mclose="1">取消</button><button class="btn primary" onclick="saveAutoInvConfig()">保存配置</button>',
     body:()=>{
       const on = window._autoInvEnabled!==false;
-      const trackBg = on ? '#2f6fed' : '#ccc';
+      const trackBg = on ? '#2f5bd4' : '#ccc';
       const dotLeft = on ? '23px' : '3px';
       const bodyStyle = on ? '' : 'opacity:.4;pointer-events:none;filter:grayscale(.6)';
       const nextStyle = on ? '' : 'display:none';
       const tipStyle = on ? 'display:none' : '';
       return `
       <div style="padding:4px 0">
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background-color:#f7f9fc;border-radius:6px;margin-bottom:16px">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background-color:#f7f8fa;border-radius:6px;margin-bottom:16px">
           <div>
             <div style="font-weight:600;font-size:14px;color:#1b2330">启用自动开票</div>
             <div style="font-size:12px;color:#79839a;margin-top:2px">开启后，系统按设定周期自动为符合条件的服务费订单开具发票</div>
@@ -6855,11 +7025,11 @@ const MODALS = {
             <label style="display:flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:10px">
               <input type="radio" name="autoInvScope" value="指定" onchange="toggleAutoInvScope(this.value)"> 指定客户
             </label>
-            <div id="autoInvCustomerBox" style="display:none;padding:10px 12px;background-color:#f7f9fc;border-radius:4px">
+            <div id="autoInvCustomerBox" style="display:none;padding:10px 12px;background-color:#f7f8fa;border-radius:4px">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
                 <div style="font-size:12px;color:#79839a">已选 <b id="autoInvCustCount">3</b> 个客户</div>
                 <div style="display:flex;gap:8px">
-                  <a href="javascript:void(0)" onclick="autoInvCustSelectAll()" style="font-size:12px;color:#2f6fed">全选</a>
+                  <a href="javascript:void(0)" onclick="autoInvCustSelectAll()" style="font-size:12px;color:#2f5bd4">全选</a>
                   <a href="javascript:void(0)" onclick="autoInvCustClear()" style="font-size:12px;color:#79839a">清空</a>
                 </div>
               </div>
@@ -6867,7 +7037,7 @@ const MODALS = {
                 ${['中石化辽宁石油分公司','高灯能源科技有限公司','中交兴路能源有限公司'].map((c,i)=>`
                   <span data-cust="${c}" style="display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 4px 3px 10px;background-color:#fff;border:1px solid #e2e7f1;border-radius:4px">
                     ${c}
-                    <span onclick="autoInvRemoveCust(this.parentElement)" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background-color:#f0f2f6;color:#999;cursor:pointer;font-size:12px;line-height:1">×</span>
+                    <span onclick="autoInvRemoveCust(this.parentElement)" style="display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background-color:#f2f4f8;color:#999;cursor:pointer;font-size:12px;line-height:1">×</span>
                   </span>`).join('')}
               </div>
               <div style="position:relative">
@@ -6897,7 +7067,7 @@ const MODALS = {
           </div>
         </div>
 
-        <div id="autoInvDisabledTip" style="margin-top:16px;padding:10px 12px;background-color:#f5f5f5;border:1px solid #e0e0e0;border-radius:4px;font-size:12px;color:#888;${tipStyle}">
+        <div id="autoInvDisabledTip" style="margin-top:16px;padding:10px 12px;background-color:#f2f4f8;border:1px solid #e0e0e0;border-radius:4px;font-size:12px;color:#888;${tipStyle}">
           自动开票已关闭，所有服务费订单需手动申请开票。
         </div>
 
@@ -6962,14 +7132,14 @@ const MODALS = {
           '<td class="mono">' + a.acctId + '</td>' +
           '<td><span class="tag ' + (a.wdMethod==='D0'?'o':'info') + '">' + a.wdMethod + '</span></td>' +
           '<td>' + a.wdType + '</td>' +
-          '<td class="num" style="color:' + (dayOver?'#c23b2c':'#1b2330') + '">' + a.todayWdCnt + ' / 3 次' +
-            '<div style="height:4px;background:#f0f2f6;border-radius:2px;margin-top:4px;overflow:hidden">' +
-            '<div style="height:100%;width:' + Math.min(dayPct,100) + '%;background:' + (dayOver?'#c23b2c':'#2f6fed') + ';border-radius:2px"></div></div></td>' +
-          '<td class="num" style="font-weight:600;color:' + (dayOver?'#c23b2c':'#1b2330') + '">¥' + a.todayWdAmt.toFixed(2) + '</td>' +
-          '<td class="num" style="color:' + (monthOver?'#c23b2c':'#1b2330') + '">' + a.monthWdCnt + ' / 20 次' +
-            '<div style="height:4px;background:#f0f2f6;border-radius:2px;margin-top:4px;overflow:hidden">' +
-            '<div style="height:100%;width:' + Math.min(monthPct,100) + '%;background:' + (monthOver?'#c23b2c':'#2f6fed') + ';border-radius:2px"></div></div></td>' +
-          '<td class="num" style="font-weight:600;color:' + (monthOver?'#c23b2c':'#1b2330') + '">¥' + a.monthWdAmt.toFixed(2) + '</td>' +
+          '<td class="num" style="color:' + (dayOver?'#d9363e':'#1b2330') + '">' + a.todayWdCnt + ' / 3 次' +
+            '<div style="height:4px;background:#f2f4f8;border-radius:2px;margin-top:4px;overflow:hidden">' +
+            '<div style="height:100%;width:' + Math.min(dayPct,100) + '%;background:' + (dayOver?'#d9363e':'#2f5bd4') + ';border-radius:2px"></div></div></td>' +
+          '<td class="num" style="font-weight:600;color:' + (dayOver?'#d9363e':'#1b2330') + '">¥' + a.todayWdAmt.toFixed(2) + '</td>' +
+          '<td class="num" style="color:' + (monthOver?'#d9363e':'#1b2330') + '">' + a.monthWdCnt + ' / 20 次' +
+            '<div style="height:4px;background:#f2f4f8;border-radius:2px;margin-top:4px;overflow:hidden">' +
+            '<div style="height:100%;width:' + Math.min(monthPct,100) + '%;background:' + (monthOver?'#d9363e':'#2f5bd4') + ';border-radius:2px"></div></div></td>' +
+          '<td class="num" style="font-weight:600;color:' + (monthOver?'#d9363e':'#1b2330') + '">¥' + a.monthWdAmt.toFixed(2) + '</td>' +
           '<td class="num" style="color:#0f7f5b;font-weight:600">¥' + a.balance.toFixed(2) + '</td>' +
           '<td class="mono" style="font-size:11px">' + a.lastWd + '</td>' +
           '<td>' + (pill(a.status)) + '</td>' +
@@ -6977,7 +7147,7 @@ const MODALS = {
       }).join('');
       return `
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px">
-        <div style="padding:14px;background:#f7f9fc;border-radius:8px">
+        <div style="padding:14px;background:#f7f8fa;border-radius:8px">
           <div style="font-size:12px;color:#79839a">商户账户总数</div>
           <div style="font-size:22px;font-weight:700;color:#1b2330;margin-top:4px">${total} <span style="font-size:12px;font-weight:400;color:#79839a">个 · 正常 ${activeCount}</span></div>
         </div>
@@ -6989,9 +7159,9 @@ const MODALS = {
           <div style="font-size:12px;color:#0f7f5b">本月提现</div>
           <div style="font-size:22px;font-weight:700;color:#0f7f5b;margin-top:4px">${monthCnt} <span style="font-size:12px;font-weight:400">笔 · ¥${monthAmt.toFixed(2)}</span></div>
         </div>
-        <div style="padding:14px;background:#eef0ff;border-radius:8px">
-          <div style="font-size:12px;color:#2f6fed">提现方式分布</div>
-          <div style="font-size:13px;font-weight:600;color:#2f6fed;margin-top:6px">D0 ${d0Count} 个 · D1 ${d1Count} 个</div>
+        <div style="padding:14px;background:#e9eefb;border-radius:8px">
+          <div style="font-size:12px;color:#2f5bd4">提现方式分布</div>
+          <div style="font-size:13px;font-weight:600;color:#2f5bd4;margin-top:6px">D0 ${d0Count} 个 · D1 ${d1Count} 个</div>
           <div style="font-size:11px;color:#79839a;margin-top:2px">定期自动提现 ${autoCount} 个</div>
         </div>
       </div>
@@ -7000,7 +7170,7 @@ const MODALS = {
       <div class="tablewrap" style="margin-top:10px;border:1px solid #e2e7f1;border-radius:8px;max-height:420px;overflow-y:auto">
         <table style="min-width:1200px;width:100%">
           <thead style="position:sticky;top:0;z-index:2">
-            <tr style="background:#f7f9fc">
+            <tr style="background:#f7f8fa">
               <th style="width:40px;padding:10px 12px;text-align:left;font-size:11.5px;font-weight:600;color:#48536a;border-bottom:1px solid #e2e7f1">序号</th>
               <th style="padding:10px 12px;text-align:left;font-size:11.5px;font-weight:600;color:#48536a;border-bottom:1px solid #e2e7f1">油站公司</th>
               <th style="width:80px;padding:10px 12px;text-align:left;font-size:11.5px;font-weight:600;color:#48536a;border-bottom:1px solid #e2e7f1">能源类型</th>
@@ -7063,7 +7233,7 @@ const MODALS = {
       </div>
       <div style="margin-top:16px">
         <div class="sec-title">手动提现配置</div>
-        <div style="margin-top:10px;padding:14px;background:#f7f9fc;border-radius:6px">
+        <div style="margin-top:10px;padding:14px;background:#f7f8fa;border-radius:6px">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
             <div>
               <div style="font-size:11.5px;color:#79839a;margin-bottom:6px">每日提现次数上限</div>
@@ -7463,6 +7633,38 @@ const BINDS = {
 /* 所有会改数据、动钱、或不可撤销的操作，点击后先走这里。
    统一结构：一句话说清后果 → 关键数字 → 关键信息 → 必填项（如需要）→ 不可逆提示 → 主按钮写明动作。 */
 const CONFIRMS = {
+
+  /* --- 订单退款申请（超级订单管理 · 操作▾ 整体/客户/油站退款） --- */
+  selfRefundApply: key => {
+    const [no,type] = String(key||'').split('|');
+    const o = MG_ALL.find(x=>x.no===no);
+    if(!o) return;
+    const isWhole = type==='整体退款';
+    const custAmt = o.amt, staAmt = +((o.amt*0.9).toFixed(2));
+    const amounts = isWhole
+      ? [{l:'客户侧退回',v:money(custAmt),c:'oil'},{l:'油站侧退回',v:money(staAmt),c:'fee'}]
+      : (type==='客户退款' ? [{l:'客户侧退回',v:money(custAmt),c:'oil'}] : [{l:'油站侧退回',v:money(staAmt),c:'fee'}]);
+    const invOpen = (o.invCh==='乐企' && ['开票成功','开票中','红冲失败','已红冲'].includes(o.inv));
+    return {
+      title:`发起${type}`, tone:'warn', ok:'提交退款申请', okClass:'primary',
+      lead: isWhole
+        ? '整体退款为<b>一条退款单</b>，客户侧与油站侧金额一并结算；提交后状态=待审核，审核前订单资金状态保持「付款成功」不变。'
+        : `${type}仅退回对应一侧金额；另一侧由业务按既有流程处理。提交后状态=待审核。`,
+      amounts,
+      kv:[['订单号',`<span class="mono">${o.no}</span>`],['油站',`${o.station}（${o.stationCo}）`],
+          ['客户',`${o.co}${o.coType?` <span class="tag o">${o.coType}</span>`:''}`],
+          ['司机 / 车牌',`${o.driver} · <span class="mono">${o.plate}</span>`],
+          ['资金状态',fundTag(o.fundSt)],['开票',`${invChTag(o)} ${pill(o.inv)}`]],
+      fields:[{l:'退款原因',t:'ta',p:'必填，说明为什么退这一单（跳枪异常 / 实际未加注 / 重复下单 / 计量差异…）',max:200,req:1,span:3}],
+      list:[
+        '提交后生成退款单（状态=待审核），进入「自营订单退款」审核；审核驳回则流程终止、资金状态不变。',
+        invOpen
+          ? '该单乐企发票已开具/开具中：审核通过后<b>先红冲原蓝票</b>，红冲成功才执行资金退回；红冲失败则订单扣款状态=退款失败，待处理乐企问题后重新发起。'
+          : '该单未开票（线下渠道 / 未开票）：审核通过后直接发起原路退款。',
+        '资金退回沿原路：收款共享户→原付款主体付款户；资金状态 付款成功→退款中(-2)→已退款(-1)，成功后冲减原能源记账一次；明确失败且原付款仍有效则回「付款成功」。部分退回不标整单已退款。'
+      ]
+    };
+  },
 
   /* --- 发起退款（订单列表 / 订单详情） --- */
   refundApply: key => {
@@ -8190,6 +8392,26 @@ function openConfirm(kind, key){
 }
 /* 二次确认的确认动作：只有登记在此的操作在确认后才产生数据变化 */
 const CONFIRM_ACTIONS = {
+  /* 订单退款申请：校验退款原因 → 生成退款单（待审核） */
+  selfRefundApply: key => {
+    const [no,type] = String(key||'').split('|');
+    const o = MG_ALL.find(x=>x.no===no); if(!o) return;
+    const ta = document.querySelector('#modalBody textarea');
+    const reason = ((ta && ta.value) || '').trim();
+    if(!reason){ showToast('请填写退款原因后再提交'); openConfirm('selfRefundApply', key); return; }
+    const custAmt = o.amt, staAmt = +((o.amt*0.9).toFixed(2));
+    const rec = {
+      id:'ZRTK'+Date.now(), order:o.no, time:leqiNow().slice(0,16), type,
+      driver:o.driver, plate:o.plate, goods:`${o.goods} · ${o.qty.toFixed(2)} ${qtyUnit(o)}`, amt:o.amt,
+      reason, audit:'待审核', source:'平台向平台申请退款', invCh:o.invCh||'线下', inv:o.inv||'未开票',
+      redResult:((o.invCh==='乐企'&&o.inv==='开票成功')?'红冲成功':undefined), auditBy:'—', auditAt:'—',
+      subs:[{no:o.no+'001', waybill:'—', driver:`${o.driver} / ${o.plate}`, amt:o.amt}]
+    };
+    if(type==='整体退款'){ rec.custAmt=custAmt; rec.staAmt=staAmt; }
+    SELF_REFUNDS.unshift(rec);
+    showToast(`已生成「${type}」退款单 ${rec.id}，待审核——前往「订单中心 → 自营订单退款」审核`);
+    paint();
+  },
   lockRuleDelete: key => {
     const i = LOCK_RULES.findIndex(r=>r.id===key);
     if(i>=0) LOCK_RULES.splice(i,1);
@@ -8460,7 +8682,7 @@ function invOfOrder(o){
 function applyLink(no, type){
   if(no==="—" || !no) return "—";
   const t = type || "apply";
-  return `<a href="javascript:void(0)" style="color:#2f6fed" data-drawer="${t}" data-key="${no}">${no}</a>`;
+  return `<a href="javascript:void(0)" style="color:#2f5bd4" data-drawer="${t}" data-key="${no}">${no}</a>`;
 }
 DTAB.info = o => {
   const f  = feeOfOrder(o);
@@ -8666,14 +8888,14 @@ function receiptHTML(v){
         <span>本回单由系统自动生成，作为撮合交易资金划转凭证，可用于对账与审计。</span>
         <span class="spacer"></span>
         ${ok?`<svg class="seal" viewBox="0 0 120 120" aria-label="交易成功印章">
-          <circle cx="60" cy="60" r="52" fill="none" stroke="#c23b2c" stroke-width="3"/>
-          <circle cx="60" cy="60" r="45" fill="none" stroke="#c23b2c" stroke-width="1"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#d9363e" stroke-width="3"/>
+          <circle cx="60" cy="60" r="45" fill="none" stroke="#d9363e" stroke-width="1"/>
           <path id="sealArc" d="M 25 60 A 35 35 0 0 1 95 60" fill="none"/>
-          <text fill="#c23b2c" font-size="11" font-weight="700" letter-spacing="2">
+          <text fill="#d9363e" font-size="11" font-weight="700" letter-spacing="2">
             <textPath href="#sealArc" startOffset="50%" text-anchor="middle">易宝支付业务专用章</textPath>
           </text>
-          <text x="60" y="66" fill="#c23b2c" font-size="15" font-weight="700" text-anchor="middle">交易成功</text>
-          <text x="60" y="84" fill="#c23b2c" font-size="9" text-anchor="middle">${v.t.slice(0,10)}</text>
+          <text x="60" y="66" fill="#d9363e" font-size="15" font-weight="700" text-anchor="middle">交易成功</text>
+          <text x="60" y="84" fill="#d9363e" font-size="9" text-anchor="middle">${v.t.slice(0,10)}</text>
         </svg>`:'<span class="pill bad">受理失败 · 无回单</span>'}
       </div>
     </div>
@@ -8904,6 +9126,7 @@ const SIMPLE_DRAWER_NAMES = {
   feeInvApply:['申请单信息','订单明细','发票文件'], stationFeeInv:['申请单信息','订单明细','发票文件'],
   apply:['申请单信息','订单明细','发票文件'], invoice:['发票要素','关联订单'], feebill:['账单信息']
 };
+function swTag(on){ return `<span class="sw ${on?'on':''}" data-toast="演示：${on?'已停用':'已启用'}该账户"><span class="tk"></span><span class="lb">${on?'启用':'停用'}</span></span>`; }
 function drawerSectionName(node,kind,index){
   if(node.dataset && node.dataset.tabName) return node.dataset.tabName;
   if(node.matches('.receipt')) return '电子回单';
@@ -9405,52 +9628,98 @@ function openSimple(kind,key,tabIndex=0){
     },
     /* ---- 自营订单详情 ---- */
     selfOrder:()=>{
-      const o = SELFORDES.find(x=>x.no===key);
-      document.getElementById('drawerTitle').textContent='自营订单详情';
+      const o = MG_ALL.find(x=>x.no===key);
+      document.getElementById('drawerTitle').textContent='订单详情';
+      const isWh = o.coType==='网货主体'||o.co==='万联易达物流科技有限公司';
+      const custType = isWh?'网货客户司机':'自营客户司机';
+      const custSubj = isWh?'万联易达物流科技有限公司':'江苏乾鑫物流管理有限公司';
+      const seed = [...o.no].reduce((a,c)=>a+c.charCodeAt(0),0);
+      const waybill = isWh?('YD2026'+String(100000+seed%900000)):'—';
+      const custAcct = isWh?('客户电子卡账户（尾号 '+String(1000+seed%9000)+'）'):'司机电子卡账户（尾号 '+String(1000+seed%9000)+'）';
+      const nodeCh = o.channel?('三方渠道 · '+o.channel.replace(/三方渠道[··]?/,'')):'直营网点';
+      const machine = '油机 '+(seed%4+1)+' · '+(o.energy||'柴油')+'枪 '+(seed%6+2);
+      const nodeAcct = o.stationCo+' - '+(o.energy||'柴油')+' - '+custSubj;
+      const orderSrc = o.channel?'三方平台同步':(isWh?'车旺平台同步':'司机端下单');
+      const whSync = isWh?(seed%5===0?'待同步':'已同步'):'—';
+      const chain = (seed%3!==0)?[
+        {t:o.time,k:'订单上报',r:'成功',d:'订单创建上报车旺平台'},
+        {t:o.time,k:'支付上报',r:'成功',d:'订单支付状态上报'}
+      ]:[];
       return `
       <div class="sumhead"><div class="no mono">${o.no}</div>
-        <div class="sec">${o.time} · ${o.station}（${o.stationCo}）</div>
-        <div class="pills">${pill(o.paySt)}${pill(o.deductSt)}${pill(o.verifySt)}${invChTag(o)}</div>
+        <div class="sec">${o.time} · ${o.station}（${o.stationCo}）${o.channel?' · '+o.channel:''}</div>
+        <div class="pills">${pill(o.paySt)}${pill(o.deductSt)}${pill(o.verifySt)}${fundTag(o.fundSt)}${invChTag(o)}</div>
         <div class="money">
           <div class="oilv"><div class="l">实付金额</div><div class="v num">¥ ${money(o.amt)}</div></div>
           <div><div class="l">油品</div><div class="v">${o.goods}</div></div>
           <div><div class="l">数量</div><div class="v num">${o.qty.toFixed(2)} ${qtyUnit(o)}</div></div>
         </div>
       </div>
+      <div class="tab-stack" data-tab-name="订单信息">
       <div class="card"><div class="card-b">
-        <div class="sec-title">订单信息</div>
+        <div class="sec-title">客户侧信息</div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px">
           <dl class="kv">
-            <dt>订单流水号</dt><dd class="mono">${o.no}</dd>
-            <dt>订单时间</dt><dd class="mono">${o.time}</dd>
-            <dt>所属公司</dt><dd>${o.co}（${o.coType}）</dd>
-            <dt>司机 / 车牌</dt><dd>${o.driver} · <span class="mono">${o.plate}</span></dd>
-            <dt>司机支付状态</dt><dd>${pill(o.paySt)}</dd>
-            ${o.refundFail?`<dt>退款失败原因</dt><dd style="color:var(--bad)">${o.refundFail}</dd>`:''}
+            <dt>客户公司</dt><dd>${o.co}${o.coType?`<span class="tag o" style="margin-left:6px">${o.coType}</span>`:''}</dd>
+            <dt>客户类型</dt><dd>${custType}</dd>
+            <dt>客户侧签约主体</dt><dd>${custSubj}</dd>
           </dl>
           <dl class="kv">
-            <dt>油站信息</dt><dd>${o.station}（${o.stationCo}）</dd>
-            <dt>油品 / 数量</dt><dd>${o.goods} · ${o.qty.toFixed(2)} ${qtyUnit(o)}</dd>
-            <dt>油站扣款状态</dt><dd>${pill(o.deductSt)}</dd>
-            <dt>订单核销状态</dt><dd>${pill(o.verifySt)}</dd>
-            <dt>退款</dt><dd><button data-go="selfRefund">查看自营订单退款</button></dd>
+            <dt>运单号</dt><dd class="mono">${waybill}</dd>
+            <dt>客户实付</dt><dd class="num" style="color:var(--oil)">¥ ${money(o.amt)}</dd>
+            <dt>扣款账户</dt><dd>${custAcct}</dd>
           </dl>
         </div>
       </div></div>
-      <div class="card"><div class="card-b">${o.invCh==='乐企'?leqiOrderInvHTML(o):`
-        <div>
-          <div class="sec-title">开票信息（线下渠道）</div>
-          <dl class="kv" style="grid-template-columns:160px 1fr">
-            <dt>开票渠道</dt><dd>${invChTag(o)}</dd>
-            <dt>开票状态</dt><dd>${pill(o.inv)}</dd>
-            <dt>开票说明</dt><dd>线下渠道订单按既有线下开票流程处理（客户申请 + 油站上传），本页不展示乐企发票。</dd>
+      <div class="card"><div class="card-b">
+        <div class="sec-title">网点侧信息</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px">
+          <dl class="kv">
+            <dt>网点 / 网点公司</dt><dd>${o.station}（${o.stationCo}）</dd>
+            <dt>网点侧签约主体</dt><dd>${custSubj}</dd>
+            <dt>网点渠道</dt><dd>${nodeCh}</dd>
           </dl>
-        </div>`}</div></div>`;
+          <dl class="kv">
+            <dt>油机信息</dt><dd>${machine}</dd>
+            <dt>结算信息 · 扣款账户</dt><dd>${nodeAcct}</dd>
+            <dt>油品 / 数量</dt><dd>${o.goods} · ${o.qty.toFixed(2)} ${qtyUnit(o)}</dd>
+          </dl>
+        </div>
+      </div></div>
+      ${o.fund?mgFundCardHTML(o):''}
+      <div class="card"><div class="card-b">
+        <div class="sec-title">系统信息</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 24px">
+          <dl class="kv">
+            <dt>订单来源</dt><dd>${orderSrc}</dd>
+            <dt>创建时间</dt><dd class="mono">${o.time}</dd>
+            <dt>同步网货</dt><dd>${whSync}</dd>
+          </dl>
+          <dl class="kv">
+            <dt>订单流水号</dt><dd class="mono">${o.no}</dd>
+            <dt>订单时间</dt><dd class="mono">${o.time}</dd>
+            <dt>司机 / 车牌</dt><dd>${o.driver} · <span class="mono">${o.plate}</span></dd>
+          </dl>
+        </div>
+      </div></div>
+      </div>
+      <div class="tab-stack" data-tab-name="星链上报记录">
+      ${(chain.length?`<div class="card"><div class="card-b">
+        <div class="sec-title">星链上报记录（${chain.length} 条）</div>
+        <div class="tablewrap" style="margin-top:10px">
+          <table style="min-width:560px">
+            <thead><tr><th>上报时间</th><th>上报事项</th><th>上报结果</th><th>说明</th></tr></thead>
+            <tbody>${chain.map(c=>`<tr><td class="mono">${c.t}</td><td>${c.k}</td><td>${c.r==='成功'?'<span class="tag f">成功</span>':'<span class="tag d">失败</span>'}</td><td class="t2">${c.d}</td></tr>`).join('')}</tbody>
+          </table>
+        </div>
+      </div></div>`:`<div class="card"><div class="card-b"><div class="empty">暂无上报记录</div></div></div>`)}
+      </div>`;
     },
     /* ---- 自营退款单详情：进度线（乐企含红冲节点） ---- */
     selfRefund:()=>{
       const r = SELF_REFUNDS.find(x=>x.id===key);
-      const o = SELFORDES.find(x=>x.no===r.order) || {};
+      /* 订单在自营域（SELFORDES）或超级订单管理合并域（MG_ALL）中查找——2026-12-10 审查修复：超级订单管理发起的退款单（WYB 单）此前降级显示 */
+      const o = SELFORDES.find(x=>x.no===r.order) || MG_ALL.find(x=>x.no===r.order) || {};
       const done = r.audit==='审核通过' && o.deductSt==='已退款';
       const failed = o.deductSt==='退款失败';          /* 资金结果看订单油站扣款状态 */
       const refunding = o.deductSt==='退款中';
@@ -9506,8 +9775,10 @@ function openSimple(kind,key,tabIndex=0){
         <div class="sec-title">资金退回（易宝）</div>
         <dl class="kv" style="margin-top:8px">
           <dt>订单油站扣款状态</dt><dd>${o.deductSt?pill(o.deductSt):'—'}</dd>
+          <dt>网货同步</dt><dd>${done?'已通知网货：退款成功（结果后补）':refunding?'已通知网货：退款中（受理即通知）':failed?'已通知网货：退款中（失败不发通知，维持退款中）':'—'}</dd>
           ${failed?`<dt>失败原因</dt><dd style="color:var(--bad)">${r.failNote||o.refundFail||'资金转账失败'}</dd>
-          <dt>后续路径</dt><dd>处理资金侧问题后<b>重新发起退款申请</b>；审核通过时红冲自动通过，直接走易宝资金流退款</dd>`:''}
+          <dt>失败分流</dt><dd>①账户类（付款户余额不足/户不可用）先补足余额或修正户状态；②渠道类瞬时失败（超时/通道繁忙）确认原请求未扣款后重发；③其他需人工核实资金侧问题</dd>
+          <dt>后续路径</dt><dd><b>不自动重试</b>，运营在退款单底部点「重新发起退款」（重新发起不重复通知网货）</dd>`:''}
         </dl>
       </div></div>
       <div class="card"><div class="card-b">
@@ -9537,15 +9808,18 @@ function openSimple(kind,key,tabIndex=0){
               :'';
             return `<div class="it"><div class="dot ${redFail?'bad':(redDone||redDoing?'':'pend')}"${redFail?' style="background:var(--bad)"':''}></div><div><div class="h">红冲原蓝票（乐企）${zyRefundNodeHelp('red',r,o)}</div>${m?`<div class="m">${m}</div>`:''}</div></div>`;})():''}
           <div class="it"><div class="dot ${done?'':'pend'}${failed?' bad':''}"></div><div><div class="h">资金退回（${r.type}）${zyRefundNodeHelp('fund',r,o)}</div>
-            ${done?'<div class="m">资金已原路退回，订单扣款状态=已退款</div>'
-              :refunding?'<div class="m">退款处理中，订单扣款状态=退款中</div>'
-              :failed?'<div class="m">资金转账失败，订单扣款状态=退款失败——处理资金侧问题后重新发起退款申请；审核通过时红冲自动通过，直接走易宝资金流退款</div>'
+            ${done?'<div class="m">资金已原路退回，订单扣款状态=已退款，资金状态=-1；冲减能源记账一次；已向网货补发「退款成功」</div>'
+              :refunding?'<div class="m">退款处理中，订单扣款状态=退款中，资金状态=-2；已通知网货「退款中」（受理即通知）</div>'
+              :failed?'<div class="m">资金转账失败，订单扣款状态=退款失败、资金状态回到 1 付款成功——不自动重试，按失败原因分流后由运营「重新发起退款」；网货侧维持「退款中」</div>'
               :''}</div></div>
         </div>
       </div></div>
       ${(r.audit==='待审核')?`<div class="card"><div class="card-b" style="display:flex;justify-content:flex-end;gap:10px">
         <button class="btn danger" data-selfaudit-ok="驳回" data-selfaudit-id="${r.id}">审核驳回</button>
         <button class="btn primary" data-selfaudit-ok="通过" data-selfaudit-id="${r.id}">审核通过</button>
+      </div></div>`:''}
+      ${(failed && r.audit==='审核通过')?`<div class="card"><div class="card-b" style="display:flex;justify-content:flex-end;gap:10px">
+        <button class="btn primary" data-selfretry="${r.id}">重新发起退款</button>
       </div></div>`:''}
       </div>
       <div class="tab-stack" data-tab-name="订单信息">
@@ -9860,7 +10134,9 @@ function openSimple(kind,key,tabIndex=0){
       </div></div>`;
     }
   };
-  renderSimpleDrawerTabs(map[kind](),kind);
+  const _extraSimple = window._SIMPLE_EXTRA || {};
+  const _simpleFn = map[kind] || _extraSimple[kind];
+  renderSimpleDrawerTabs(_simpleFn(key),kind);
   if(tabIndex>0&&simpleDrawerTabs[tabIndex]) activateSimpleDrawerTab(simpleDrawerTabs[tabIndex].id);
   showDrawer(true);
 }
@@ -11274,6 +11550,865 @@ function whImportConfirm(){
   whState.page = 1;
   paint();
 }
+
+
+/* ====== 【后结算】标准电子卡后结算全链路修正与扩展 · 六页原型（口径与 PRD 同源，2026-12-08） ====== */
+/* =====================================================================
+   【后结算】标准电子卡后结算 · 全链路修正与扩展（原型六页）
+   覆盖：① 平台付款主体两类（万油通主体=内部主体 / 网货主体）
+        ② 三方渠道开共享收款易宝户、平台按订单付款（替代三方授信额度依赖）
+        ③ 结算方式判定与结算主体匹配（先按「网点公司×能源」方式过滤，再按扣款顺位挑选）
+        ④ 订单资金状态六值落到订单管理；网货订单管理标注付款主体/结算主体
+        ⑤ 后结算资金概览按主体类型（万油通主体/网货主体）分组
+   口径与 PRD《标准电子卡后结算全链路修正与扩展》同源；演示数据穷举全部状态枚举。
+   ===================================================================== */
+
+/* ---- 后结算域枚举（挂到既有 OPT 上，不改动既有取值） ---- */
+OPT.subjType3     = ['内部主体','网货'];                                            /* 内部公司管理·主体类型（2026-12-09 用户定：两值） */
+OPT.icYeepaySt    = ['未开通','办理中','已开通','开户失败'];                        /* 内部公司管理·易宝开户状态（四值） */
+OPT.chOpenSt      = ['待审核','审核失败','待签约','签约中','开户成功','签约失败'];    /* 三方支付通道账户·开户状态（现网六值） */
+OPT.acctPurpose   = ['平台付款户','标准电子卡后结算·共享虚拟户','三方渠道后结算收款户']; /* 账户用途（本次扩第 3 值） */
+OPT.fundStatus    = ['无需付款','待付款','付款中','付款成功','退款中','已退款'];      /* 订单资金状态（fund_status 六值） */
+OPT.acctMode3     = ['撮合账户','标准电子卡预付账户','标准电子卡后结算账户'];        /* 油站公司账户类型（现网三值） */
+OPT.settleD       = ['D+0 · 实时结算','D+1 · 次日结算'];
+OPT.withdrawWay   = ['手动提现','自动提现'];
+OPT.energy6       = ['柴油','汽油','天然气','尿素','混合能源','非油'];
+OPT.payMode       = ['预充值','易宝后结算'];                                       /* 订单结算方式（本次判定规则落点） */
+OPT.ownerKind     = ['平台账户','客户账户','油站公司账户','三方渠道账户'];
+OPT.balanceChk    = ['正常','查询失败','待同步'];
+
+/* ---- 状态标签（后结算域配色，复用既有 .tag 色位） ---- */
+const fundTag = s => ({'无需付款':'<span class="tag">无需付款</span>','待付款':'<span class="tag warn">待付款</span>','付款中':'<span class="tag b">付款中</span>','付款成功':'<span class="tag ok">付款成功</span>','退款中':'<span class="tag f">退款中</span>','已退款':'<span class="tag info">已退款</span>'}[s]||`<span class="tag">${s}</span>`);
+const subjTypeTag = t => t==='内部主体'?'<span class="tag b">内部主体</span>':t==='网货'?'<span class="tag o">网货</span>':`<span class="tag">${t}</span>`;
+const icYeepayTag = s => ({'未开通':'<span class="tag">未开通</span>','办理中':'<span class="tag b">办理中</span>','已开通':'<span class="tag ok">已开通</span>','开户失败':'<span class="tag danger">开户失败</span>'}[s]||`<span class="tag">${s}</span>`);
+const chOpenTag = s => ({'待审核':'<span class="tag">待审核</span>','审核失败':'<span class="tag danger">审核失败</span>','待签约':'<span class="tag warn">待签约</span>','签约中':'<span class="tag b">签约中</span>','开户成功':'<span class="tag ok">开户成功</span>','签约失败':'<span class="tag danger">签约失败</span>'}[s]||`<span class="tag">${s}</span>`);
+const purposeTag = p => p==='平台付款户'?'<span class="tag b">平台付款户</span>':p==='标准电子卡后结算·共享虚拟户'?'<span class="tag f">共享虚拟户</span>':p==='三方渠道后结算收款户'?'<span class="tag o">三方渠道收款户</span>':`<span class="tag">${p}</span>`;
+const payModeTag = m => m==='易宝后结算'?'<span class="tag b">易宝后结算</span>':'<span class="tag o">预充值</span>';
+const chkTag = s => ({'正常':'<span class="tag ok">正常</span>','查询失败':'<span class="tag danger">查询失败</span>','待同步':'<span class="tag warn">待同步</span>'}[s]||`<span class="tag">${s}</span>`);
+
+/* =====================================================================
+   P1 内部公司管理（平台中心）：主体类型（内部主体/网货）+ 扣款顺序 + 平台付款易宝户开户
+   本次修正：网货主体放开「易宝开户」（原现网提示「内部网货或非签约主体不能办理付款户」）；
+            扣款顺序排序纳入网货主体，并新增后结算主体匹配规则说明。
+   ===================================================================== */
+const INTCOS = [
+  {id:'IC001', co:'太原万联易达供应链管理有限公司霍林郭勒分公司', subj:'太原万联易达供应链管理有限公司霍林郭勒分公司', subjType:'内部主体', dedOrder:'1', cert:'认证通过', yeepaySt:'已开通', yeepayAcct:'AC2110261009140002000751300450000001', energy:'柴油', uscc:'91130629MA0CX7UF0A', created:'2026-08-04 19:40:35', legal:'测试法人',gap:'缺少企业简称；缺少省级行政区划编码；缺少市级行政区划编码；缺少区县级行政区划编码；缺少注册地址；缺少联系人姓名；缺少联系人手机号；缺少联系人邮箱；'},
+  {id:'IC002', co:'山东上禾竹业有限公司', subj:'山东上禾竹业有限公司', subjType:'内部主体', dedOrder:'2', cert:'认证通过', yeepaySt:'办理中', yeepayAcct:'—', energy:'柴油', uscc:'91370110MA7D32BP5K', created:'2026-07-10 09:37:32', legal:'测试法人',gap:'缺少企业简称；缺少省级行政区划编码。'},
+  {id:'IC003', co:'运途通(山东)供应链管理有限公司', subj:'运途通(山东)供应链管理有限公司', subjType:'内部主体', dedOrder:'3', cert:'认证通过', yeepaySt:'已开通', yeepayAcct:'AC2110261009140002000751300450000003', energy:'柴油 / 天然气', uscc:'91370102MA8C15SQ8X', created:'2026-07-10 09:56:35', legal:'测试法人',gap:'资料校验通过。'},
+  {id:'IC004', co:'万联易达物流科技有限公司', subj:'万联易达物流科技有限公司', subjType:'网货', dedOrder:'—', cert:'认证通过', yeepaySt:'已开通', yeepayAcct:'AC2110261009140002000751300450000006', energy:'柴油', uscc:'91130629MA0CX7UF0L', created:'2026-07-29 10:23:53', legal:'测试法人',gap:'资料校验通过。'},
+  {id:'IC005', co:'国硕（西安）供应链有限公司', subj:'国硕（西安）供应链有限公司', subjType:'内部主体', dedOrder:'4', cert:'认证通过', yeepaySt:'未开通', yeepayAcct:'—', energy:'天然气', uscc:'91370101MA8G29FW6E', created:'2026-07-07 10:04:44', legal:'测试法人',gap:'缺少企业简称；缺少省级行政区划编码；缺少市级行政区划编码；缺少区县级行政区划编码；缺少注册地址。'},
+  {id:'IC006', co:'江苏乾鑫物流管理有限公司', subj:'江苏乾鑫物流管理有限公司', subjType:'内部主体', dedOrder:'5', cert:'认证通过', yeepaySt:'已开通', yeepayAcct:'AC2110261009140002000751300450000002', energy:'柴油', uscc:'91370102MA7K94LZ1D', created:'2026-07-09 09:48:49', legal:'测试法人',gap:'资料校验通过。'},
+  {id:'IC007', co:'天津网络货运供应链有限公司', subj:'天津网络货运供应链有限公司', subjType:'网货', dedOrder:'—', cert:'认证通过', yeepaySt:'办理中', yeepayAcct:'—', energy:'柴油', uscc:'91370105MA9L41CX7H', created:'2026-04-23 13:43:11', legal:'测试法人',gap:'缺少企业简称。'},
+  {id:'IC008', co:'淮安万联易达物流科技有限公司', subj:'淮安万联易达物流科技有限公司', subjType:'网货', dedOrder:'—', cert:'认证通过', yeepaySt:'未开通', yeepayAcct:'—', energy:'柴油', uscc:'91320103MA26W80X3B', created:'2026-06-12 15:20:08', legal:'测试法人',gap:'缺少企业简称；缺少联系人手机号。'},
+  {id:'IC009', co:'漯河万联易达物流科技有限公司', subj:'漯河万联易达物流科技有限公司', subjType:'网货', dedOrder:'—', cert:'认证通过', yeepaySt:'未开通', yeepayAcct:'—', energy:'柴油 / 天然气', uscc:'91411103MA9K7Q2D5X', created:'2026-05-30 11:02:44', legal:'测试法人',gap:'缺少企业简称；缺少省级行政区划编码。'},
+  {id:'IC010', co:'沈阳万联供应链服务有限公司', subj:'沈阳万联供应链服务有限公司', subjType:'内部主体', dedOrder:'—', cert:'待认证', yeepaySt:'未开通', yeepayAcct:'—', energy:'柴油', uscc:'91210100MA0P4R9C2K', created:'2026-11-18 10:36:02', legal:'测试法人',gap:'主体未完成认证，请先完成认证后办理开户。'},
+  {id:'IC011', co:'山西万联易达能源有限公司', subj:'山西万联易达能源有限公司', subjType:'内部主体', dedOrder:'—', cert:'认证通过', yeepaySt:'开户失败', yeepayAcct:'—', energy:'天然气', uscc:'91140100MA0H8L2W7A', created:'2026-06-05 14:12:40', legal:'测试法人',gap:'易宝开户审核未通过：受益所有人信息与工商登记不一致，修改资料后可沿原账户重试。'},
+  {id:'IC012', co:'测试代持股管理有限公司', subj:'测试代持股管理有限公司', subjType:'网货', dedOrder:'—', cert:'认证通过', yeepaySt:'未开通', yeepayAcct:'—', energy:'柴油', uscc:'91110108MA01Y9K3XB', created:'2026-03-22 09:15:27', legal:'测试法人',gap:'资料校验通过。'}
+];
+/* 扣款顺序排序演示源数据：仅内部主体参与（网货主体不参与扣款顺序，2026-12-08 用户修正） */
+const DEDUCT_SEED = [
+  {id:'IC001', name:'太原万联易达供应链管理有限公司霍林郭勒分公司', subjType:'内部主体', old:'1'},
+  {id:'IC002', name:'山东上禾竹业有限公司', subjType:'内部主体', old:'2'},
+  {id:'IC003', name:'运途通(山东)供应链管理有限公司', subjType:'内部主体', old:'3'},
+  {id:'IC005', name:'国硕（西安）供应链有限公司', subjType:'内部主体', old:'4'},
+  {id:'IC006', name:'江苏乾鑫物流管理有限公司', subjType:'内部主体', old:'5'}
+];
+const INTCO_COLS = regCols('internalCompany', [
+  {k:'co',   t:'公司名称', w:'250px', td:r=>`<div class="t1">${r.co}</div><div class="t2 mono">ID ${r.id}</div>`},
+  {k:'subj', t:'主体名称', w:'230px', td:r=>r.subj},
+  {k:'subjType', t:'主体类型', w:'96px', help:'subjType', td:r=>subjTypeTag(r.subjType)},
+  {k:'dedOrder', t:'扣款顺序', w:'88px', cls:'num', help:'deductOrder', td:r=>r.dedOrder==='—'?'<span class="mut">—</span>':`<b class="num">${r.dedOrder}</b>`},
+  {k:'cert', t:'认证状态', w:'92px', td:r=>r.cert==='认证通过'?'<span class="tag ok">认证通过</span>':'<span class="tag warn">待认证</span>'},
+  {k:'yeepaySt', t:'易宝开户状态', w:'104px', help:'icYeepaySt', td:r=>icYeepayTag(r.yeepaySt)+(r.yeepayAcct&&r.yeepayAcct!=='—'?`<div class="t2 mono" title="${r.yeepayAcct}">${r.yeepayAcct.slice(0,14)}…</div>`:'')},
+  {k:'energy', t:'能源类型', w:'104px', td:r=>r.energy},
+  {k:'uscc', t:'社会统一信用代码', w:'160px', cls:'mono', td:r=>r.uscc},
+  {k:'created', t:'创建时间', w:'150px', cls:'mono', td:r=>r.created},
+  {k:'ops', t:'操作', w:'250px', cls:'acts acts-wrap', help:'icOps', td:r=>`<span class="btn-group">
+      <button data-toast="演示：进入内部公司修改">修改</button>
+      <button data-toast="演示：进入内部公司审核">审核</button>
+      <button data-drawer="intCo" data-key="${r.id}">详情</button>
+      <button data-toast="演示：注册至集团（集团开户前置）">注册至集团</button>
+      <button data-icyeepay="${r.id}" ${r.yeepaySt==='办理中'?'class="off" title="易宝开户办理中，不可重复提交"':''}>易宝开户</button></span>`}
+]);
+VIEWS.internalCompany = () => `
+  <div class="card">
+    <div class="filters collapsed" id="intCoFilters">
+      ${filterRow([
+        {l:'公司名称',t:'text',p:'请输入公司名称',max:60},
+        {l:'主体名称',t:'text',p:'请输入主体名称',max:60},
+        {l:'主体类型',t:'sel',o:OPT.subjType3,w2:1},
+        {l:'法定代表人',t:'text',p:'请输入法定代表人',max:20,w2:1},
+        {l:'易宝开户状态',t:'sel',o:OPT.icYeepaySt,w2:1}
+      ])}
+    </div>
+    <div class="filter-actions"><button class="btn primary">搜索</button><button class="btn">重置</button><span class="spacer"></span>
+      <button class="btn link" onclick="const f=document.getElementById('intCoFilters');f.classList.toggle('collapsed');this.textContent=f.classList.contains('collapsed')?'展开更多筛选':'收起筛选'">展开更多筛选</button></div>
+  </div>
+  <div class="card">
+    <div class="card-h">
+      <button class="btn sm" data-toast="演示：新增内部公司">新增</button>
+      <button class="btn sm" onclick="openDeductOrder()">扣款顺序</button>
+      <button class="btn sm" data-export-async="internalCompany">导出</button>
+      <span class="spacer"></span></div>
+    <div class="card-b">
+      ${dataTable('internalCompany', INTCOS, '1560px', '暂无内部公司', true)}
+      ${pagerHTML(INTCOS.length)}
+    </div>
+  </div>`;
+
+/* 平台付款户开户抽屉（平台账户办理 · 平台后结算易宝付款账户，两步） */
+let icYeepay = null;
+function openYeepayAccount(id){
+  const r = INTCOS.find(x=>x.id===id); if(!r) return;
+
+  if(r.yeepaySt==='办理中'){ showToast('该主体易宝开户办理中，不可重复提交'); return; }
+  icYeepay = {id, step:1, card:(r.yeepayCards||[{bank:'中国银行',no:'7448********3355',name:r.co}])[0]};
+  renderYeepayDrawer();
+}
+function yeepayStepHead(){
+  return `<div class="yeepay-steps">
+    <div class="ystep ${icYeepay.step===1?'on':''}"><span class="n">1</span><div><b>配置与资料核对</b><i>确认主体、银行卡及开户附件</i></div></div>
+    <div class="ystep ${icYeepay.step===2?'on':''}"><span class="n">2</span><div><b>确认并提交</b><i>核对信息后提交易宝审核</i></div></div>
+  </div>`;
+}
+function yeepayBody1(r){
+  return `${yeepayStepHead()}
+  <div class="card"><div class="card-b">
+    <div class="sec-title">开户主体</div>
+    <dl class="kv">
+      <dt>开户主体</dt><dd>${r.co}<div class="m2 mono">ID：${r.id} · ${subjTypeTag(r.subjType)}</div></dd>
+      <dt>企业状态</dt><dd>${r.cert==='认证通过'?'<span class="tag ok">认证通过</span> 使用公司现有认证资料':'<span class="tag warn">待认证</span> 需先完成主体认证'}</dd>
+      <dt>账户用途</dt><dd><b>平台后结算付款账户</b><div class="m2">按签约主体开通付款户——内部主体（万油通主体）与网货主体均可办理，订单按命中的签约主体付款</div></dd>
+    </dl>
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">开户配置</div>
+    <dl class="kv">
+      <dt>支付通道</dt><dd>易宝支付</dd>
+      <dt>账户名称</dt><dd class="mut">开户成功后由易宝返回</dd>
+      <dt>开户用途</dt><dd>平台后结算付款账户</dd>
+    </dl>
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">开户资料自动校验</div>
+    <div class="pills" style="margin:8px 0"><span class="tag ok">企业认证信息 已读取</span><span class="tag ok">营业执照 已读取</span><span class="tag ok">法人身份信息 已读取</span><span class="tag ok">受益人信息 已读取</span></div>
+    <p class="mut" style="margin:4px 0">以上资料从公司主档读取，无需重复填写。</p>
+    ${r.gap&&r.gap!=='资料校验通过。'?`<div class="banner warn"><div><b>资料待补齐</b><span class="txt">${r.gap}</span></div></div>`:'<div class="banner ok"><div><b>资料校验通过</b><span class="txt">可进入下一步提交易宝审核。</span></div></div>'}
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">绑定对公收款卡</div>
+    <label class="rb" style="display:flex;gap:8px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:8px;margin-top:8px"><input type="radio" name="ypay-card" checked><div><b>${icYeepay.card.bank}</b><div class="m2 mono">${icYeepay.card.no}</div><div class="m2">收款户名：${icYeepay.card.name}</div></div></label>
+    <p class="mut" style="margin:6px 0 0">仅可选择本公司已验证的银行卡；开户后平台付款户余额不足时在此卡对应主体备款。</p>
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">补充开户资料</div>
+    <p style="margin:6px 0 0">2 项必传 · 开户许可证 · 合作协议（PDF/JPG/PNG，单个不超过 5 MB）</p>
+    <div style="display:flex;gap:12px;margin-top:10px">
+      <button class="btn sm" data-toast="演示：上传开户许可证">上传开户许可证</button>
+      <button class="btn sm" data-toast="演示：上传合作协议">上传合作协议</button>
+    </div>
+  </div></div>`;
+}
+function yeepayBody2(r){
+  return `${yeepayStepHead()}
+  <div class="banner warn"><div><b>提交后进入易宝审核</b><span class="txt">开户状态将置为「办理中」，进度按 申请提交 → 易宝审核 → 在线签约 → 开户 四节点展示；三方尚未返回的编号或文件不显示。</span></div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">核对信息</div>
+    <dl class="kv">
+      <dt>开户主体</dt><dd>${r.co}（${subjTypeTag(r.subjType)}）</dd>
+      <dt>账户用途</dt><dd>平台后结算付款账户</dd>
+      <dt>支付通道</dt><dd>易宝支付</dd>
+      <dt>绑定对公收款卡</dt><dd>${icYeepay.card.bank} ${icYeepay.card.no}</dd>
+      <dt>补充开户资料</dt><dd>开户许可证 · 合作协议（各 1 份）</dd>
+    </dl>
+  </div></div>`;
+}
+function renderYeepayDrawer(){
+  const r = INTCOS.find(x=>x.id===icYeepay.id); if(!r) return;
+  document.getElementById('drawerTitle').textContent = '平台账户办理 · 平台后结算易宝付款账户';
+  document.getElementById('drawerBody').classList.add('nonav');
+  document.getElementById('drawerNav').innerHTML = '';
+  document.getElementById('drawerMain').innerHTML = icYeepay.step===1 ? yeepayBody1(r) : yeepayBody2(r);
+  setDrawerFoot('<button type="button" class="btn" onclick="closeYeepayDrawer()">取消</button>'
+    + (icYeepay.step===1
+        ? '<button type="button" class="btn primary" onclick="icYeepayNext()">下一步：确认提交</button>'
+        : '<button type="button" class="btn" onclick="icYeepayBack()">上一步</button><button type="button" class="btn primary" data-confirm="icYeepayOpen" data-key="'+icYeepay.id+'">确认提交</button>'));
+  showDrawer(true);
+}
+function icYeepayNext(){
+  const r = INTCOS.find(x=>x.id===icYeepay.id);
+  if(r.gap && r.gap!=='资料校验通过。' && r.cert==='认证通过' && r.gap.indexOf('主体未完成认证')<0){
+    showToast('存在待补齐资料（'+r.gap.replace(/；$/,'')+'），补齐后才能提交易宝审核'); return;
+  }
+  icYeepay.step = 2; renderYeepayDrawer();
+}
+function icYeepayBack(){ icYeepay.step = 1; renderYeepayDrawer(); }
+function closeYeepayDrawer(){ icYeepay = null; showDrawer(false); }
+
+/* 扣款顺序排序弹层（内部主体 + 网货主体；拖拽以原型上移/下移按钮演示） */
+function openDeductOrder(){
+  window._deductList = DEDUCT_SEED.map(x=>({...x}));
+  const card = document.getElementById('modal').querySelector('.modal-card');
+  card.classList.remove('sm');
+  document.getElementById('modalTitle').textContent = '扣款顺序排序';
+  document.getElementById('modalBody').innerHTML = `
+    <div class="banner warn"><div><b>扣款规则</b><span class="txt">
+      <b>仅内部主体参与扣款顺序；网货主体不参与（网货没有扣款顺序）。</b><br>
+      ①（客户扣款链，既有）若客户签约与网点签约非同一内部主体或签约为同一主体但余额不足，将从网点签约内部主体按此顺序进行扣款；<br>
+      ②（后结算主体匹配，本次新增）订单按「网点公司 × 能源类型」结算方式过滤候选记账账户后，易宝后结算单的内部主体按扣款顺序依次校验<b>与该网点公司有合同</b>与<b>付款户余额</b>，取第一顺位「有合同且余额足额」者付款；<b>全部不足→记账锁定第一顺位主体挂账待付款（等充值后支付）</b>；<b>网货主体不参与扣款顺序</b>——网货订单的付款主体固定为该网货主体，结算主体由其合同与账户命中确定。同一笔只用一个主体、不混用（内部主体命中时付款主体=万油通主体付款户，网货主体命中时付款主体=网货主体付款户）。
+    </span></div></div>
+    <div id="deductList" style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${deductListHTML()}</div>`;
+  document.getElementById('modalFoot').innerHTML = '<button class="btn" data-mclose="1">取消</button><button class="btn primary" data-confirm="deductOrderSave">保存排序</button>';
+  document.getElementById('modal').classList.add('on');
+}
+function deductListHTML(){
+  return window._deductList.map((d,i)=>`
+    <div style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px 12px">
+      <span class="num" style="width:22px;font-weight:700;color:var(--brand-ink)">${i+1}</span>
+      <div style="flex:1"><b>${d.name}</b><div class="m2">主体名称：${d.name} / 原扣款顺序：${d.old}</div></div>
+      ${d.subjType==='网货主体'?'<span class="tag o">网货主体</span>':'<span class="tag b">内部主体</span>'}
+      <span class="btn-group"><button class="btn sm" onclick="deductMove(${i},-1)" ${i===0?'disabled':''}>↑</button><button class="btn sm" onclick="deductMove(${i},1)" ${i===window._deductList.length-1?'disabled':''}>↓</button></span>
+    </div>`).join('');
+}
+function deductMove(i,dir){
+  const l = window._deductList, j = i+dir; if(j<0||j>=l.length) return;
+  [l[i],l[j]] = [l[j],l[i]];
+  document.getElementById('deductList').innerHTML = deductListHTML();
+}
+
+/* =====================================================================
+   P2 三方支付通道账户管理（财务中心 → 支付通道账户）
+   现网已有：平台付款户 / 标准电子卡后结算·共享虚拟户；本次扩值：三方渠道后结算收款户。
+   ===================================================================== */
+const PAYCH_ACCTS = [
+  {id:'AC2110261009140002000751300450000002', owner:'江苏乾鑫物流管理有限公司', ownerKind:'平台账户', ownerType:'内部主体', plat:'易宝', energy:'柴油', purpose:'平台付款户', dType:'D0', balance:80000.00, chk:'正常', openSt:'开户成功', subjId:'IC006', inAcct:'—', created:'2026-10-12 11:20:31', opened:'2026-10-13 09:05:12', opr:'测试-17864653289',
+   timeline:[['申请已提交','三方已受理开户资料','2026-10-12 11:20:31'],['易宝审核','审核通过','2026-10-12 16:40:02'],['在线签约','签约完成','2026-10-13 09:04:55'],['开户','开户成功','2026-10-13 09:05:12']]},
+  {id:'AC2110261009140002000751300450000006', owner:'万联易达物流科技有限公司', ownerKind:'平台账户', ownerType:'网货主体', plat:'易宝', energy:'柴油', purpose:'平台付款户', dType:'D0', balance:20000.00, chk:'正常', openSt:'开户成功', subjId:'IC004', inAcct:'—', created:'2026-11-28 15:02:10', opened:'2026-11-29 10:41:33', opr:'测试-17864653289',
+   timeline:[['申请已提交','三方已受理开户资料','2026-11-28 15:02:10'],['易宝审核','审核通过','2026-11-28 18:22:47'],['在线签约','签约完成','2026-11-29 10:41:20'],['开户','开户成功','2026-11-29 10:41:33']]},
+  {id:'—', owner:'太原万联易达供应链管理有限公司霍林郭勒分公司', ownerKind:'平台账户', ownerType:'内部主体', plat:'易宝', energy:'柴油', purpose:'平台付款户', dType:'D0', balance:0, chk:'待同步', openSt:'待签约', subjId:'IC001', inAcct:'—', created:'2026-12-04 21:07:21', opened:'—', opr:'baijianyu-18801153991',
+   timeline:[['申请已提交','三方已受理开户资料','2026-12-04 21:07:21'],['线上合同签约','等待客户签约','2026-12-04 21:07:34'],['待签约','等待客户签署线上合同','—']]},
+  {id:'—', owner:'山东上禾竹业有限公司', ownerKind:'平台账户', ownerType:'内部主体', plat:'易宝', energy:'柴油', purpose:'平台付款户', dType:'D0', balance:0, chk:'待同步', openSt:'待审核', subjId:'IC002', inAcct:'—', created:'2026-12-06 09:18:44', opened:'—', opr:'测试-17864653289',
+   timeline:[['申请已提交','三方已受理开户资料','2026-12-06 09:18:44'],['易宝审核','审核中','—'],['待审核','等待易宝审核结果','—']]},
+  {id:'—', owner:'山西万联易达能源有限公司', ownerKind:'平台账户', ownerType:'内部主体', plat:'易宝', energy:'天然气', purpose:'平台付款户', dType:'D0', balance:0, chk:'待同步', openSt:'审核失败', subjId:'IC011', inAcct:'—', created:'2026-12-01 10:05:18', opened:'—', opr:'测试-17864653289',
+   timeline:[['申请已提交','三方已受理开户资料','2026-12-01 10:05:18'],['易宝审核','审核失败','2026-12-01 15:44:03'],['审核失败','受益所有人信息与工商登记不一致，修改资料后沿原账户重试','2026-12-01 15:44:03']]},
+  {id:'—', owner:'天津网络货运供应链有限公司', ownerKind:'平台账户', ownerType:'网货主体', plat:'易宝', energy:'柴油', purpose:'平台付款户', dType:'D0', balance:0, chk:'待同步', openSt:'签约中', subjId:'IC007', inAcct:'—', created:'2026-12-05 14:30:09', opened:'—', opr:'测试-17864653289',
+   timeline:[['申请已提交','三方已受理开户资料','2026-12-05 14:30:09'],['易宝审核','审核通过','2026-12-05 17:12:26'],['在线合同签约','客户签署中','2026-12-05 17:13:01'],['签约中','等待签约完成','—']]},
+  {id:'AC2110260923140001000255700410000007', owner:'多主体测试公司', ownerKind:'油站公司账户', ownerType:'网点公司', plat:'易宝', energy:'柴油', purpose:'标准电子卡后结算·共享虚拟户', dType:'D0', balance:5000.00, chk:'正常', openSt:'开户成功', subjId:'—', inAcct:'多主体测试公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', created:'2026-10-15 10:02:41', opened:'2026-10-16 11:18:24', opr:'测试-17864653289',
+   timeline:[['申请已提交','三方已受理开户资料','2026-10-15 10:02:41'],['易宝审核','审核通过','2026-10-15 14:55:31'],['在线签约','签约完成','2026-10-16 11:18:10'],['开户','开户成功','2026-10-16 11:18:24']]},
+  {id:'AC2110260923140001000255700410000011', owner:'辽宁仁翊能源有限公司', ownerKind:'油站公司账户', ownerType:'网点公司', plat:'易宝', energy:'混合能源', purpose:'标准电子卡后结算·共享虚拟户', dType:'D1', balance:3120.50, chk:'查询失败', openSt:'开户成功', subjId:'—', inAcct:'辽宁仁翊能源有限公司 - 混合能源 - 江苏乾鑫物流管理有限公司（后结算）', created:'2026-11-01 15:56:22', opened:'2026-11-01 19:11:40', opr:'测试-17864653289',
+   timeline:[['申请已提交','三方已受理开户资料','2026-11-01 15:56:22'],['易宝审核','审核通过','2026-11-01 17:38:50'],['在线签约','签约完成','2026-11-01 19:11:25'],['开户','开户成功','2026-11-01 19:11:40']]},
+  {id:'—', owner:'沈阳新民石化有限公司', ownerKind:'油站公司账户', ownerType:'网点公司', plat:'易宝', energy:'柴油', purpose:'标准电子卡后结算·共享虚拟户', dType:'D0', balance:0, chk:'待同步', openSt:'签约失败', subjId:'—', inAcct:'—', created:'2026-11-20 09:40:12', opened:'—', opr:'测试-17864653289',
+   timeline:[['申请已提交','三方已受理开户资料','2026-11-20 09:40:12'],['易宝审核','审核通过','2026-11-20 13:22:05'],['在线合同签约','签约失败','2026-11-21 10:15:48'],['签约失败','客户线上签约未完成，可重新获取签约链接','2026-11-21 10:15:48']]},
+  {id:'AC2110261009140002000733300120000003', owner:'万金油能源科技有限公司', ownerKind:'三方渠道账户', ownerType:'三方渠道', plat:'易宝', energy:'柴油', purpose:'三方渠道后结算收款户', dType:'D0', balance:12000.00, chk:'正常', openSt:'开户成功', subjId:'—', inAcct:'三方渠道结算：万金油渠道（万油通按订单付款）', created:'2026-12-02 10:12:36', opened:'2026-12-03 14:08:19', opr:'测试-17864653289',
+   timeline:[['申请已提交','三方已受理开户资料','2026-12-02 10:12:36'],['易宝审核','审核通过','2026-12-02 16:35:12'],['在线签约','签约完成','2026-12-03 14:08:02'],['开户','开户成功','2026-12-03 14:08:19']]},
+  {id:'—', owner:'卡世通能源服务有限公司', ownerKind:'三方渠道账户', ownerType:'三方渠道', plat:'易宝', energy:'柴油 / 天然气', purpose:'三方渠道后结算收款户', dType:'D1', balance:0, chk:'待同步', openSt:'待签约', subjId:'—', inAcct:'三方渠道结算：卡世通渠道（万油通按订单付款）', created:'2026-12-07 11:26:03', opened:'—', opr:'测试-17864653289',
+   timeline:[['申请已提交','三方已受理开户资料','2026-12-07 11:26:03'],['线上合同签约','等待客户签约','2026-12-07 11:26:40'],['待签约','等待客户签署线上合同','—']]},
+  {id:'AC2110261009140002000733300120000005', owner:'国硕（西安）供应链有限公司', ownerKind:'平台账户', ownerType:'内部主体', plat:'易宝', energy:'天然气', purpose:'平台付款户', dType:'D0', balance:15000.00, chk:'待同步', openSt:'开户成功', subjId:'IC005', inAcct:'—', created:'2026-11-25 09:31:55', opened:'2026-11-26 10:22:18', opr:'测试-17864653289',
+   timeline:[['申请已提交','三方已受理开户资料','2026-11-25 09:31:55'],['易宝审核','审核通过','2026-11-25 15:48:27'],['在线签约','签约完成','2026-11-26 10:22:01'],['开户','开户成功','2026-11-26 10:22:18']]},
+  /* 客户账户演示行（账户主体 4 类穷举；示例对齐 UAT 实拍「客户账户 运途通（山东）供应链管理有限公司」） */
+  {id:'—', owner:'运途通(山东)供应链管理有限公司', ownerKind:'客户账户', ownerType:'内部主体', plat:'易宝', energy:'混合能源', purpose:'平台付款户', dType:'D0', balance:0, chk:'待同步', openSt:'待签约', subjId:'IC003', inAcct:'—', created:'2026-12-08 10:26:47', opened:'—', opr:'测试-17864653289',
+   timeline:[['申请已提交','三方已受理开户资料','2026-12-08 10:26:47'],['线上合同签约','等待客户签约','2026-12-08 10:27:02'],['待签约','等待客户签署线上合同','—']]}
+];
+const PAYCH_COLS = regCols('payChannelAccounts', [
+  {k:'id', t:'账户标识', w:'190px', cls:'mono', td:r=>r.id==='—'?'<span class="mut">—</span>':`<span class="mono" title="${r.id}">${r.id.slice(0,16)}…</span>`},
+  {k:'owner', t:'账户主体', w:'240px', td:r=>`<div class="t1">${r.owner}</div><div class="t2">${acctKindTag(r.ownerKind)} ${r.ownerType==='网点公司'||r.ownerType==='三方渠道'?'':subjTypeTag(r.ownerType)}</div>`},
+  {k:'plat', t:'支付通道 / 能源', w:'130px', td:r=>`<span class="tag b">${r.plat}</span> <span class="tag">${r.energy}</span>`},
+  {k:'purpose', t:'账户用途', w:'150px', help:'acctPurpose', td:r=>purposeTag(r.purpose)},
+  {k:'dType', t:'结算方式', w:'90px', help:'settleD', td:r=>r.dType},
+  {k:'balance', t:'账户余额', w:'150px', cls:'num', td:r=>`<b class="num">¥ ${money(r.balance)}</b><div class="t2">${r.ownerKind==='平台账户'?'平台-付款':'三方-记账'}</div>`},
+  {k:'chk', t:'余额核对', w:'92px', help:'balanceChk', td:r=>chkTag(r.chk)},
+  {k:'openSt', t:'开户状态', w:'96px', help:'chOpenSt', td:r=>chOpenTag(r.openSt)},
+  {k:'ops', t:'操作', w:'200px', cls:'acts acts-wrap', help:'paychOps', td:r=>`<span class="btn-group">
+      <button data-drawer="payChAcct" data-key="${r.owner}">详情</button>
+      <button data-toast="演示：已刷新本账户开户结果与余额">立即更新</button>
+      <button data-toast="演示：签约链接已复制">复制链接</button>
+      <button data-toast="演示：新标签页打开签约链接">打开链接</button></span>`}
+]);
+function acctKindTag(k){
+  return {'平台账户':'<span class="tag b">平台账户</span>','客户账户':'<span class="tag">客户账户</span>','油站公司账户':'<span class="tag f">油站公司账户</span>','三方渠道账户':'<span class="tag o">三方渠道账户</span>'}[k]||`<span class="tag">${k}</span>`;
+}
+VIEWS.payChannelAccounts = () => `
+  <div class="card"><div class="card-b" style="display:flex;align-items:center;gap:16px;padding:16px 18px">
+    <div><div style="font-size:15px;font-weight:600">账户归属</div>
+      <div class="mut" style="font-size:12px;margin-top:2px">统一管理客户、油站公司与平台撮合账户</div></div>
+    <span class="spacer"></span>
+    <div class="chips seg" data-chseg="payCh" style="padding:3px">
+      <button class="on">全部账户</button><button>客户账户</button><button>油站账户</button><button>平台账户</button>
+    </div>
+  </div></div>
+  <div class="card">
+    <div class="filters collapsed" id="payChFilters">
+      ${filterRow([
+        {l:'客户或油站公司名称',t:'text',p:'请输入客户或油站公司名称',max:60},
+        {l:'三方平台',t:'sel',o:['易宝'],w2:1},
+        {l:'开户状态',t:'sel',o:OPT.chOpenSt,w2:1},
+        {l:'结算方式',t:'sel',o:['D0','D1'],w2:1},
+        {l:'能源类型',t:'sel',o:OPT.energy6,w2:1},
+        {l:'三方账户ID',t:'text',p:'请输入账户ID',max:40,w2:1},
+        {l:'账户用途',t:'sel',o:OPT.acctPurpose,w2:1}
+      ])}
+    </div>
+    <div class="filter-actions"><button class="btn primary">搜索</button><button class="btn">重置</button><span class="spacer"></span>
+      <button class="btn link" onclick="const f=document.getElementById('payChFilters');f.classList.toggle('collapsed');this.textContent=f.classList.contains('collapsed')?'展开更多筛选':'收起筛选'">展开更多筛选</button></div>
+  </div>
+  <div class="card">
+    <div class="card-h">
+      <button class="btn sm" data-export-async="payChannelAccounts">导出</button>
+      <span class="spacer"></span></div>
+    <div class="card-b">
+      ${dataTable('payChannelAccounts', PAYCH_ACCTS, '1420px', '暂无三方支付通道账户', true)}
+      ${pagerHTML(PAYCH_ACCTS.length)}
+    </div>
+  </div>`;
+
+/* =====================================================================
+   P3 订单管理（订单中心）：现网订单管理 + 本次新增资金状态列/筛选/快捷入口/查询支付结果/立即重付
+   ===================================================================== */
+const MG_ORDERS = [
+  {no:'WYB20261208091832114523', time:'2026-12-08 09:18:32', co:'万联易达物流科技有限公司', coType:'网货', driver:'王家居', plate:'辽AEC509', station:'1113站点', stationCo:'多主体测试公司', channel:'自营站', goods:'0# 轻柴油', qty:7.22, amt:57.78, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'无需付款', book:{subj:'江苏乾鑫物流管理有限公司', mode:'预充值'},
+   fund:null},
+  {no:'WYB20261207164235890217', time:'2026-12-07 16:42:35', co:'蒙晋通达运输有限公司', coType:'自营', driver:'李文静', plate:'晋A8K2M6', station:'太原尖草坪站', stationCo:'太原石化经销有限公司', channel:'自营站', goods:'-10# 柴油', qty:42.60, amt:382.20, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款成功',
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'太原石化经销有限公司', payeeAcct:'AC2110…410000007', bookAcct:'太原石化经销有限公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120716429000312', ser:'YB2026120716430255871', payTime:'2026-12-07 16:43:02', fail:'', failTime:'—', tryCnt:1}},
+  {no:'WYB20261207102045337811', time:'2026-12-07 10:20:45', co:'鲁通冷链物流有限公司', coType:'自营', driver:'张海涛', plate:'鲁A5K821', station:'济南历下高新站', stationCo:'万金油渠道合作站', channel:'三方站 · 万金油', goods:'0# 轻柴油', qty:36.00, amt:324.00, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款成功',
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'三方渠道', payee:'万金油能源科技有限公司', payeeAcct:'AC2110…12000003', bookAcct:'万金油渠道结算台账 - 柴油（按订单付款）', reqNo:'PAY2026120710211200458', ser:'YB2026120710213077124', payTime:'2026-12-07 10:21:30', fail:'', failTime:'—', tryCnt:1}},
+  {no:'WYB20261206185502991446', time:'2026-12-06 18:55:02', co:'万联易达物流科技有限公司', coType:'网货', driver:'刘雨萌', plate:'津C7D0F5', station:'1113站点', stationCo:'多主体测试公司', channel:'自营站', goods:'0# 轻柴油', qty:33.30, amt:266.40, paySt:'已支付', deductSt:'待支付', verifySt:'待核销', fundSt:'待付款',
+   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'—', ser:'—', payTime:'—', fail:'', failTime:'—', tryCnt:0}},
+  {no:'WYB20261206110928776520', time:'2026-12-06 11:09:28', co:'蒙晋通达运输有限公司', coType:'自营', driver:'时永刚', plate:'晋B2H8K9', station:'太原尖草坪站', stationCo:'太原石化经销有限公司', channel:'自营站', goods:'-20# 柴油', qty:46.50, amt:372.00, paySt:'已支付', deductSt:'待支付', verifySt:'待核销', fundSt:'待付款',
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'太原石化经销有限公司', payeeAcct:'AC2110…410000007', bookAcct:'太原石化经销有限公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120611100500721', ser:'—', payTime:'—', fail:'全部有合同内部主体付款户余额不足（第一顺位 ¥236.40 < 应付 ¥372.00），已记账锁定第一顺位主体挂账，等充值后支付', failTime:'2026-12-06 11:10:05', tryCnt:2}},
+  {no:'WYB20261205193047118836', time:'2026-12-05 19:30:47', co:'鲁通冷链物流有限公司', coType:'自营', driver:'郭国庆', plate:'鲁B6N3P8', station:'济南章丘服务区站', stationCo:'万金油渠道合作站', channel:'三方站 · 万金油', goods:'LNG', qty:52.00, amt:358.80, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款成功',
+   fund:{payerSubjType:'万油通主体', payerSubj:'国硕（西安）供应链有限公司', payerAcct:'AC2110…12000005', payeeKind:'三方渠道', payee:'万金油能源科技有限公司', payeeAcct:'AC2110…12000003', bookAcct:'万金油渠道结算台账 - LNG（按订单付款）', reqNo:'PAY2026120519311500863', ser:'YB2026120519313299217', payTime:'2026-12-05 19:31:32', fail:'', failTime:'—', tryCnt:1}},
+  {no:'WYB20261205151820664197', time:'2026-12-05 15:18:20', co:'万联易达物流科技有限公司', coType:'网货', driver:'赵鹏', plate:'津D9R2T7', station:'天津武清京津站', stationCo:'沈阳新民石化有限公司', channel:'自营站', goods:'0# 轻柴油', qty:18.00, amt:144.00, paySt:'已支付', deductSt:'待支付', verifySt:'待核销', fundSt:'待付款',
+   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'沈阳新民石化有限公司', payeeAcct:'—', bookAcct:'沈阳新民石化有限公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'PAY2026120515190200934', ser:'—', payTime:'—', fail:'收款共享户已停用（网点公司开票失败熔断自动下线）', failTime:'2026-12-05 15:19:20', tryCnt:1}},
+  {no:'WYB20261204142218990532', time:'2026-12-04 14:22:18', co:'测试客户2', coType:'自营', driver:'王磊', plate:'京Q5T8W1', station:'北京大兴机场西站', stationCo:'中石化辽宁石油分公司', channel:'自营站', goods:'-10# 柴油', qty:25.70, amt:231.30, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款中',
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'中石化辽宁石油分公司', payeeAcct:'AC2110…410000007', bookAcct:'中石化辽宁石油分公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120414224501087', ser:'—', payTime:'—', fail:'', failTime:'—', tryCnt:1}},
+  {no:'WYB20261204100536774125', time:'2026-12-04 10:05:36', co:'万联易达物流科技有限公司', coType:'网货', driver:'王一狄', plate:'津E3Y6U2', station:'天津武清京津站', stationCo:'多主体测试公司', channel:'自营站', goods:'0# 轻柴油', qty:10.75, amt:86.00, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款中',
+   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'PAY2026120410061201178', ser:'—', payTime:'—', fail:'', failTime:'—', tryCnt:2}},
+  {no:'WYB20261203174752448916', time:'2026-12-03 17:47:52', co:'蒙晋通达运输有限公司', coType:'自营', driver:'李文静', plate:'晋A8K2M6', station:'太原尖草坪站', stationCo:'太原石化经销有限公司', channel:'自营站', goods:'-10# 柴油', qty:30.00, amt:267.00, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'退款中',
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'太原石化经销有限公司', payeeAcct:'AC2110…410000007', bookAcct:'太原石化经销有限公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120317482001290', ser:'YB2026120317482533006', payTime:'2026-12-03 17:48:25', fail:'', failTime:'—', tryCnt:1, refundReq:'RFD2026120318020033172'}},
+  {no:'WYB20261203102241880375', time:'2026-12-03 10:22:41', co:'鲁通冷链物流有限公司', coType:'自营', driver:'张海涛', plate:'鲁A5K821', station:'济南历下高新站', stationCo:'万金油渠道合作站', channel:'三方站 · 万金油', goods:'0# 轻柴油', qty:21.60, amt:194.40, paySt:'已退款', deductSt:'支付成功', verifySt:'无需核销', fundSt:'已退款',
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'三方渠道', payee:'万金油能源科技有限公司', payeeAcct:'AC2110…12000003', bookAcct:'万金油渠道结算台账 - 柴油（按订单付款）', reqNo:'PAY2026120310230501421', ser:'YB2026120310231088462', payTime:'2026-12-03 10:23:10', fail:'', failTime:'—', tryCnt:1, refundReq:'RFD2026120314010455018', refundTime:'2026-12-03 14:05:46'}},
+  {no:'WYB20261202190833226510', time:'2026-12-02 19:08:33', co:'测试客户2', coType:'自营', driver:'王磊', plate:'京Q5T8W1', station:'北京大兴机场西站', stationCo:'中石化辽宁石油分公司', channel:'自营站', goods:'-20# 柴油', qty:38.80, amt:543.20, paySt:'已支付', deductSt:'待支付', verifySt:'待核销', fundSt:'待付款',
+   fund:{payerSubjType:'万油通主体', payerSubj:'太原万联易达供应链管理有限公司霍林郭勒分公司', payerAcct:'AC2110…45000001', payeeKind:'油站公司', payee:'中石化辽宁石油分公司', payeeAcct:'AC2110…410000007', bookAcct:'中石化辽宁石油分公司 - 柴油 - 太原万联易达供应链管理有限公司霍林郭勒分公司（后结算）', reqNo:'—', ser:'—', payTime:'—', fail:'', failTime:'—', tryCnt:0}},
+  {no:'WYB20261202114509663084', time:'2026-12-02 11:45:09', co:'蒙晋通达运输有限公司', coType:'自营', driver:'时永刚', plate:'晋B2H8K9', station:'顺意渠道合作站·沈阳', stationCo:'顺意平台合作站', channel:'三方站 · 顺意', goods:'0# 轻柴油', qty:16.06, amt:128.50, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款中',
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'三方渠道', payee:'顺意平台', payeeAcct:'AC2110…12000009', bookAcct:'顺意渠道结算台账 - 柴油（按订单付款）', reqNo:'PAY2026120211460101553', ser:'—', payTime:'—', fail:'', failTime:'—', tryCnt:1}},
+  {no:'WYB20261201163327550942', time:'2026-12-01 16:33:27', co:'万联易达物流科技有限公司', coType:'网货', driver:'刘雨萌', plate:'津C7D0F5', station:'1113站点', stationCo:'多主体测试公司', channel:'自营站', goods:'0# 轻柴油', qty:67.90, amt:543.20, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款成功',
+   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'PAY2026120116340501690', ser:'YB2026120116342288105', payTime:'2026-12-01 16:34:22', fail:'', failTime:'—', tryCnt:1}}
+];
+/* 合并数据集（2026-12-08 用户裁定：UAT 以超级订单管理为唯一订单列表，不按票/钱拆分）：
+   自营订单（乐企开票域）与全量订单（资金域）归一为同一张「超级订单管理」列表 */
+(function(){
+  const isSanfang = o => (o.channel||'').includes('三方') || /万金油|卡世通|顺意/.test(o.stationCo||'');
+  const mkFund = (o,over)=>({
+    payerSubjType: o.coType==='网货主体'||o.co==='万联易达物流科技有限公司'?'网货主体':'万油通主体',
+    payerSubj: o.coType==='网货主体'||o.co==='万联易达物流科技有限公司'?'万联易达物流科技有限公司':'江苏乾鑫物流管理有限公司',
+    payerAcct: o.coType==='网货主体'||o.co==='万联易达物流科技有限公司'?'AC2110…45000006':'AC2110…45000002',
+    payeeKind: isSanfang(o)?'三方渠道':'油站公司',
+    payee: isSanfang(o)?'万金油能源科技有限公司':o.stationCo,
+    payeeAcct: isSanfang(o)?'AC2110…12000003':'AC2110…410000007',
+    bookAcct: (isSanfang(o)?'三方渠道结算台账':o.stationCo)+' - '+(o.energy||'柴油')+' - '+(o.coType==='网货主体'||o.co==='万联易达物流科技有限公司'?'万联易达物流科技有限公司':'江苏乾鑫物流管理有限公司')+'（后结算）',
+    reqNo:'—', ser:'—', payTime:'—', fail:'', failTime:'—', tryCnt:0, ...(over||{})
+  });
+  /* 自营订单补资金域字段 */
+  SELFORDES.forEach((o,i)=>{
+    if(o.fundSt) return;
+    if(o.paySt==='退款中'){ o.fundSt='退款中'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0001', ser:'YB'+o.no.slice(2,16)+'7001', payTime:o.time, tryCnt:1, refundReq:'RFD'+o.no.slice(2,16)+'0001'}); }
+    else if(o.paySt==='已退款'){ o.fundSt='已退款'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0002', ser:'YB'+o.no.slice(2,16)+'7002', payTime:o.time, tryCnt:1, refundReq:'RFD'+o.no.slice(2,16)+'0002', refundTime:o.time}); }
+    else if(o.paySt==='退款待审核'){ o.fundSt='付款成功'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0003', ser:'YB'+o.no.slice(2,16)+'7003', payTime:o.time, tryCnt:1}); }
+    else if(o.deductSt==='待支付'){ o.fundSt='待付款'; o.fund=mkFund(o); }
+    else if(o.deductSt==='支付成功' && i%2===0){ o.fundSt='付款成功'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0004', ser:'YB'+o.no.slice(2,16)+'7004', payTime:o.time, tryCnt:1}); }
+    else { o.fundSt='无需付款'; o.book={subj:'江苏乾鑫物流管理有限公司', mode:'预充值'}; }
+  });
+  /* 全量订单补开票域字段 */
+  MG_ORDERS.forEach((o,i)=>{
+    if(o.invCh) return;
+    o.energy = /LNG|CNG|天然气/.test(o.goods)?'天然气':'柴油';
+    if(isSanfang(o) || o.energy==='天然气'){ o.invCh='线下'; o.inv = o.paySt==='已退款'?'已撤销':'未开票'; o.invFail=''; }
+    else { o.invCh='乐企'; o.inv = ['未开票','开票成功','开票中'][i%3]; o.invFail=''; }
+  });
+})();
+const MG_ALL = SELFORDES.concat(MG_ORDERS);
+function mgList(){ return MG_ALL; }
+const MG_COLS = regCols('orderMgmt', [
+  {k:'no', t:'订单流水号', w:'165px', td:o=>`<span class="mono">${o.no}</span><div class="t2">${o.time}</div>`},
+  {k:'co', t:'公司信息', w:'150px', td:o=>`<div class="t1">${o.co}</div><div class="t2">${o.coType||''}</div>`},
+  {k:'customer', t:'客户信息', w:'100px', td:o=>`${o.driver}<div class="t2 mono">${o.plate}</div>`},
+  {k:'station', t:'油站信息', w:'150px', td:o=>`<div class="t1">${o.station}</div><div class="t2">${o.stationCo}</div>${o.channel?`<div class="t2">${o.channel}</div>`:''}`},
+  {k:'goods', t:'油品 / 数量', w:'105px', td:o=>`${o.goods}<div class="t2 num">${o.qty.toFixed(2)} ${qtyUnit(o)}</div>`},
+  {k:'amt', t:'实付金额', w:'95px', cls:'num', td:o=>`<b class="num" style="color:var(--oil)">${money(o.amt)}</b>`},
+  {k:'paySt', t:'司机支付状态', w:'96px', td:o=>pill(o.paySt)},
+  {k:'deductSt', t:'油站扣款状态', w:'96px', td:o=>pill(o.deductSt)},
+  {k:'fundSt', t:'资金状态', w:'100px', help:'fundStatus', td:o=>fundTag(o.fundSt)},
+  {k:'verifySt', t:'订单核销状态', w:'96px', td:o=>pill(o.verifySt)},
+  {k:'invCh', t:'开票渠道', w:'84px', help:'invCh', td:o=>invChTag(o)},
+  {k:'inv', t:'开票状态', w:'100px', help:'invStatus', td:o=>pill(o.inv)},
+  {k:'invFail', t:'失败原因', w:'100px', help:'invFail', td:o=>o.invFail?`<span style="color:var(--bad);font-size:12px">${o.invFail}</span>`:'—'},
+  {k:'ops', t:'操作', w:'330px', cls:'acts acts-wrap', help:'mgOrderOps', td:o=>`<span class="btn-group">
+      <button data-sdetail="${o.no}">详情</button>
+      ${['付款中','退款中'].includes(o.fundSt)?`<button data-toast="已查询原付款请求：结果尚未确认，保持「${o.fundSt}」">查询支付结果</button>`:''}
+      ${o.fundSt==='待付款'&&o.fund&&o.fund.fail?`<button class="danger" data-confirm="mgRepay" data-key="${o.no}">立即重付</button>`:''}
+      ${leqiCanInvoice(o)?`<button data-confirm="leqiInvoice" data-key="${o.no}">手动开票</button>`:''}
+      ${leqiCanRed(o)?`<button class="danger" data-confirm="leqiRed" data-key="${o.no}" title="对当前开票成功的蓝票发起冲红">手动红冲</button>`:''}
+      ${((o.invCh||'线下')==='乐企'&&(o.inv==='开票成功'||o.inv==='已红冲')&&!!leqiLatestInv(o.no))?`<button data-leqiinv="${o.no}" title="发票查看下载：该订单全部蓝/红票查看与下载">发票</button>`:''}
+      <button class="${leqiRefundBlocked(o)?'off':''}" data-selfmenu="${o.no}" title="${leqiRefundBlocked(o)?'开票/红冲进行中，暂不可申请退款':''}">操作 ▾</button></span>`}
+]);
+/* 合并列：资金状态（本次新增）＋乐企开票列（自营订单管理既有列并入） */
+function mgFundCardHTML(o){
+  const f = o.fund;
+  if(!f) return '';
+  return `
+      <div class="card"><div class="card-b">
+        <div class="sec-title">资金信息（订单对收款方逐笔付款）</div>
+        <dl class="kv">
+          <dt>资金状态</dt><dd>${fundTag(o.fundSt)}</dd>
+          <dt>付款金额</dt><dd class="num">¥ ${money(o.amt)}</dd>
+          <dt>付款主体类型</dt><dd>${f.payerSubjType==='网货主体'?'<span class="tag o">网货主体</span>':'<span class="tag b">万油通主体</span>'}</dd>
+          <dt>付款合同主体 → 平台易宝户</dt><dd>${f.payerSubj}（${f.payerAcct}）</dd>
+          <dt>收款方类型</dt><dd>${f.payeeKind==='三方渠道'?'<span class="tag o">三方渠道</span>':'<span class="tag f">油站公司</span>'}</dd>
+          <dt>收款方 → 共享易宝户</dt><dd>${f.payee}（${f.payeeAcct}）</dd>
+          <dt>本笔收款记账账户</dt><dd>${f.bookAcct}</dd>
+          <dt>请求号 / 易宝流水</dt><dd class="mono">${f.reqNo} / ${f.ser}</dd>
+          <dt>付款完成时间</dt><dd class="mono">${f.payTime}</dd>
+          ${f.refundReq?`<dt>退款请求号</dt><dd class="mono">${f.refundReq}${f.refundTime?`（完成 ${f.refundTime}）`:''}</dd>`:''}
+          ${f.fail?`<dt>最近失败原因</dt><dd style="color:var(--bad)">${f.fail}<div class="m2">失败时间 ${f.failTime} · 已尝试 ${f.tryCnt} 次${o.fundSt==='待付款'?' · 可「立即重付」':''}</div></dd>`:`<dt>失败原因</dt><dd class="mut">—</dd>`}
+        </dl>
+        ${['待付款','付款中'].includes(o.fundSt)&&!f.fail?'<div class="banner warn"><div><b>处理口径</b><span class="txt">付款结果未知时只查原请求，不创建第二笔付款；余额不足按扣款顺序顺延至「有合同且余额足额」的内部主体，全部不足记账锁定第一顺位主体挂账（等充值后支付）。</span></div></div>':''}
+      </div></div>`;
+}
+VIEWS.orderMgmt = () => `
+  <div class="card">
+    <div class="filters collapsed" id="mgFilters">
+      ${filterRow([
+        {l:'订单序列号',t:'code',p:'ZY / WYB 开头，字母数字',max:32},
+        {l:'所属公司',t:'sel',o:OPT.cust,w2:1},
+        {l:'油站名称',t:'text',p:'油站名称模糊查询',max:30,w2:1},
+        {l:'能源类型',t:'sel',o:OPT.energy,w2:1},
+        {l:'司机支付状态',t:'sel',o:OPT.selfPaySt,w2:1},
+        {l:'油站扣款状态',t:'sel',o:OPT.selfDeductSt,w2:1},
+        {l:'资金状态',t:'sel',o:OPT.fundStatus,w2:1},
+        {l:'开票渠道',t:'sel',o:OPT.invChannel,w2:1},
+        {l:'乐企开票状态',t:'sel',o:OPT.leqiInvSt,w2:1},
+        {l:'开票状态',t:'sel',o:OPT.invFlowSt,w2:1},
+        {l:'订单时间',t:'range',w2:1}
+      ])}
+    </div>
+    <div class="filter-actions"><button class="btn primary">搜索</button><button class="btn">重置</button><span class="spacer"></span>
+      <button class="btn link" onclick="const f=document.getElementById('mgFilters');f.classList.toggle('collapsed');this.textContent=f.classList.contains('collapsed')?'展开更多筛选':'收起筛选'">展开更多筛选</button></div>
+  </div>
+  <div class="card">
+    <div class="card-h">
+      <button class="btn sm" data-toast="演示：订单补录">订单补录</button>
+      <button class="btn sm" onclick="batchDownloadLeqiInvoices()">批量下载发票</button>
+      <button class="btn sm" data-export-async="orderMgmt">导出</button>
+      <span class="spacer"></span></div>
+    <div class="card-b">
+      ${dataTable('orderMgmt', mgList(), '1800px', '暂无订单')}
+      ${pagerHTML(mgList().length)}
+    </div>
+  </div>`;
+/* =====================================================================
+   P4 账户管理（财务中心·油站公司账户）：后结算能源记账账户（网点公司+签约主体+能源维度）
+   ===================================================================== */
+const POSTPAY_ACCTS = [
+  {no:'PA202610150001', co:'多主体测试公司', energy:'柴油', subj:'江苏乾鑫物流管理有限公司', subjType:'万油通主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:3200.00, drawable:2800.00, share:'已绑定', shareAcct:'AC2110…410000007', effTime:'2026-10-15 10:22:31'},
+  {no:'PA202610150002', co:'多主体测试公司', energy:'天然气', subj:'国硕（西安）供应链有限公司', subjType:'万油通主体', st:'启用', dType:'D+1 · 次日结算', wdWay:'自动提现', wdTime:'10:00', innerBal:1150.00, drawable:1150.00, share:'已绑定', shareAcct:'AC2110…410000007', effTime:'2026-10-15 14:08:56'},
+  {no:'PA202611010001', co:'辽宁仁翊能源有限公司', energy:'混合能源', subj:'江苏乾鑫物流管理有限公司', subjType:'万油通主体', st:'启用', dType:'D+1 · 次日结算', wdWay:'手动提现', innerBal:980.50, drawable:980.50, share:'已绑定', shareAcct:'AC2110…410000011', effTime:'2026-11-01 19:30:12'},
+  {no:'PA202611200001', co:'多主体测试公司', energy:'柴油', subj:'万联易达物流科技有限公司', subjType:'网货主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'自动提现', wdTime:'02:00', innerBal:8000.00, drawable:6500.00, share:'已绑定', shareAcct:'AC2110…410000007', effTime:'2026-11-20 11:15:40'},
+  {no:'PA202611200002', co:'太原石化经销有限公司', energy:'柴油', subj:'万联易达物流科技有限公司', subjType:'网货主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:460.00, drawable:460.00, share:'已绑定', shareAcct:'AC2110…410000012', effTime:'2026-11-20 16:42:08'},
+  {no:'PA202611250001', co:'沈阳新民石化有限公司', energy:'柴油', subj:'万联易达物流科技有限公司', subjType:'网货主体', st:'停用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:0.00, drawable:0.00, share:'未绑定', shareAcct:'—', effTime:'2026-11-25 09:40:12'},
+  {no:'PA202611020001', co:'中石化辽宁石油分公司', energy:'柴油', subj:'太原万联易达供应链管理有限公司霍林郭勒分公司', subjType:'万油通主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'自动提现', wdTime:'23:00', innerBal:10500.00, drawable:9000.00, share:'已绑定', shareAcct:'AC2110…410000015', effTime:'2026-11-02 10:05:33'},
+  {no:'PA202611100001', co:'太原石化经销有限公司', energy:'柴油', subj:'太原万联易达供应链管理有限公司霍林郭勒分公司', subjType:'万油通主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:3500.00, drawable:2100.00, share:'已绑定', shareAcct:'AC2110…410000012', effTime:'2026-11-10 15:26:47'},
+  {no:'PA202611150001', co:'辽宁仁翊能源有限公司', energy:'天然气', subj:'国硕（西安）供应链有限公司', subjType:'万油通主体', st:'启用', dType:'D+1 · 次日结算', wdWay:'自动提现', wdTime:'10:00', innerBal:520.00, drawable:520.00, share:'已绑定', shareAcct:'AC2110…410000011', effTime:'2026-11-15 09:18:25'},
+  {no:'PA202612010001', co:'沈阳新民石化有限公司', energy:'柴油', subj:'太原万联易达供应链管理有限公司霍林郭勒分公司', subjType:'万油通主体', st:'停用', dType:'D+1 · 次日结算', wdWay:'手动提现', innerBal:180.00, drawable:0.00, share:'共享户停用', shareAcct:'AC2110…410000016', effTime:'2026-12-01 14:31:19'},
+  {no:'PA202612050001', co:'中石化辽宁石油分公司', energy:'天然气', subj:'万联易达物流科技有限公司', subjType:'网货主体', st:'启用', dType:'D+1 · 次日结算', wdWay:'手动提现', innerBal:0.00, drawable:0.00, share:'已绑定', shareAcct:'AC2110…410000015', effTime:'2026-12-05 17:20:03'},
+  {no:'PA202612070001', co:'太原石化经销有限公司', energy:'天然气', subj:'天津网络货运供应链有限公司', subjType:'网货主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:0.00, drawable:0.00, share:'共享户停用', shareAcct:'—', effTime:'2026-12-07 10:11:52'}
+];
+const POSTPAY_COLS = regCols('postpayEnergyAccounts', [
+  {k:'no', t:'能源账户号', w:'130px', cls:'mono', td:r=>r.no},
+  {k:'co', t:'网点公司', w:'160px', td:r=>r.co},
+  {k:'energy', t:'能源', w:'88px', td:r=>`<span class="tag">${r.energy}</span>`},
+  {k:'subj', t:'签约主体', w:'210px', help:'payerSubj', td:r=>`<div class="t1">${r.subj}</div><div class="t2">${r.subjType==='网货主体'?'<span class="tag o">网货主体</span>':'<span class="tag b">万油通主体</span>'}</div>`},
+  {k:'attr', t:'账户属性', w:'110px', help:'postpayAttr', td:r=>'<span class="tag f">标准电子卡后结算</span>'},
+  {k:'innerBal', t:'内部余额', w:'100px', cls:'num', td:r=>`<b class="num">¥ ${money(r.innerBal)}</b>`},
+  {k:'drawable', t:'可提现', w:'118px', cls:'num', help:'drawableAmt', td:r=>`<span class="num" style="white-space:nowrap">¥ ${money(r.drawable)}</span>`},
+  {k:'dType', t:'结算方式', w:'120px', help:'settleD', td:r=>r.dType},
+  {k:'wdWay', t:'提现方式', w:'96px', help:'wdWay', td:r=>r.wdWay+(r.wdTime?`<div class="t2">${r.wdTime}</div>`:'')},
+  {k:'st', t:'启用状态', w:'112px', td:r=>swTag(r.st==='启用')},
+  {k:'effTime', t:'生效时间', w:'150px', cls:'mono', td:r=>r.effTime},
+  {k:'ops', t:'操作', w:'90px', cls:'acts', td:r=>`<button data-drawer="postpayAcct" data-key="${r.no}">详情</button>`}
+]);
+VIEWS.postpayEnergyAccounts = () => `
+  <div class="card">
+    <div class="filters collapsed" id="postpayAcctFilters">
+      ${filterRow([
+        {l:'网点公司名称',t:'text',p:'请输入油站公司名称',max:60},
+        {l:'能源账户号',t:'code',p:'PA 开头',max:20},
+        {l:'能源',t:'sel',o:OPT.energy6,w2:1},
+        {l:'签约主体',t:'sel',o:['江苏乾鑫物流管理有限公司','国硕（西安）供应链有限公司','太原万联易达供应链管理有限公司霍林郭勒分公司','万联易达物流科技有限公司','天津网络货运供应链有限公司'],w2:1},
+        {l:'账户状态',t:'sel',o:['启用','停用'],w2:1},
+        {l:'结算方式',t:'sel',o:OPT.settleD,w2:1},
+        {l:'提现方式',t:'sel',o:OPT.withdrawWay,w2:1}
+      ])}
+    </div>
+    <div class="filter-actions"><button class="btn primary">搜索</button><button class="btn">重置</button><span class="spacer"></span>
+      <button class="btn link" onclick="const f=document.getElementById('postpayAcctFilters');f.classList.toggle('collapsed');this.textContent=f.classList.contains('collapsed')?'展开更多筛选':'收起筛选'">展开更多筛选</button></div>
+  </div>
+  <div class="card">
+    <div class="card-h">
+      <button class="btn sm" data-export-async="postpayEnergyAccounts">导出</button>
+      <span class="spacer"></span></div>
+    <div class="card-b">
+      ${dataTable('postpayEnergyAccounts', POSTPAY_ACCTS, '1560px', '暂无后结算能源账户', true)}
+      ${pagerHTML(POSTPAY_ACCTS.length)}
+    </div>
+  </div>`;
+
+/* =====================================================================
+   P5 网货订单管理（订单中心）：本次新增 结算方式 / 付款主体 / 结算主体 列与筛选
+   ===================================================================== */
+const WH_ORDERS = [
+  {no:'WYB20261208091832114523', time:'2026-12-08 09:18:32', mainCo:'万联易达物流科技有限公司', subCo:'万联易达天津分公司', driver:'王家居-18510111011', plate:'辽AEC509', card:'系统对接卡', station:'1113站点', channel:'自营 / 自营', goods:'0# 轻柴油', qty:7.22, amt:57.78, paySt:'支付成功', deductSt:'支付成功', verifySt:'无需核销', payMode:'预充值', payerSubj:'万联易达物流科技有限公司', settleSubj:'江苏乾鑫物流管理有限公司', syncPay:'已同步', extNo:'WH20261208091832990001'},
+  {no:'WYB20261208093055116832', time:'2026-12-08 09:30:55', mainCo:'天津网络货运供应链有限公司', subCo:'天津网络货运供应链有限公司', driver:'董衍泽-13920455671', plate:'津A2B7C9', card:'系统对接卡', station:'天津武清京津站', channel:'自营 / 自营', goods:'-10# 柴油', qty:24.50, amt:220.50, paySt:'支付成功', deductSt:'支付成功', verifySt:'无需核销', payMode:'易宝后结算', payerSubj:'天津网络货运供应链有限公司', settleSubj:'天津网络货运供应链有限公司', syncPay:'已同步', extNo:'WH20261208093055990002'},
+  {no:'WYB20261207184022441577', time:'2026-12-07 18:40:22', mainCo:'万联易达物流科技有限公司', subCo:'万联易达天津分公司', driver:'王家居-18510111011', plate:'辽AEC509', card:'系统对接卡', station:'1113站点', channel:'自营 / 自营', goods:'0# 轻柴油', qty:33.30, amt:266.40, paySt:'支付成功', deductSt:'待支付', verifySt:'待核销', payMode:'易宝后结算', payerSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', syncPay:'已同步', extNo:'WH20261207184022990003'},
+  {no:'WYB20261207152648990263', time:'2026-12-07 15:26:48', mainCo:'万联易达物流科技有限公司', subCo:'万联易达天津分公司', driver:'赵鹏-13820449932', plate:'津D9R2T7', card:'系统对接卡', station:'天津武清京津站', channel:'自营 / 自营', goods:'-20# 柴油', qty:18.00, amt:144.00, paySt:'支付成功', deductSt:'待支付', verifySt:'待核销', payMode:'易宝后结算', payerSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', syncPay:'同步失败', extNo:'—'},
+  {no:'WYB20261207091236008451', time:'2026-12-07 09:12:36', mainCo:'天津网络货运供应链有限公司', subCo:'天津网络货运供应链有限公司', driver:'董衍泽-13920455671', plate:'津A2B7C9', card:'系统对接卡', station:'天津武清京津站', channel:'自营 / 自营', goods:'0# 轻柴油', qty:41.20, amt:369.80, paySt:'支付成功', deductSt:'支付成功', verifySt:'无需核销', payMode:'易宝后结算', payerSubj:'天津网络货运供应链有限公司', settleSubj:'江苏乾鑫物流管理有限公司', syncPay:'已同步', extNo:'WH20261207091236990004'},
+  {no:'WYB20261206203841772690', time:'2026-12-06 20:38:41', mainCo:'万联易达物流科技有限公司', subCo:'万联易达天津分公司', driver:'王一狄-18622881123', plate:'津E3Y6U2', card:'系统对接卡', station:'1113站点', channel:'自营 / 自营', goods:'0# 轻柴油', qty:52.40, amt:419.20, paySt:'支付成功', deductSt:'支付成功', verifySt:'无需核销', payMode:'易宝后结算', payerSubj:'万联易达物流科技有限公司', settleSubj:'江苏乾鑫物流管理有限公司', syncPay:'已同步', extNo:'WH20261206203841990005'},
+  {no:'WYB20261206144405882731', time:'2026-12-06 14:44:05', mainCo:'天津网络货运供应链有限公司', subCo:'天津网络货运供应链有限公司', driver:'董衍泽-13920455671', plate:'津A2B7C9', card:'系统对接卡', station:'太原尖草坪站', channel:'自营 / 自营', goods:'-10# 柴油', qty:30.20, amt:271.80, paySt:'支付成功', deductSt:'支付成功', verifySt:'无需核销', payMode:'易宝后结算', payerSubj:'天津网络货运供应链有限公司', settleSubj:'太原万联易达供应链管理有限公司霍林郭勒分公司', syncPay:'已同步', extNo:'WH20261206144405990006'},
+  {no:'WYB20261205172933446128', time:'2026-12-05 17:29:33', mainCo:'万联易达物流科技有限公司', subCo:'万联易达天津分公司', driver:'刘雨萌-13502168841', plate:'津C7D0F5', card:'系统对接卡', station:'顺意渠道合作站·沈阳', channel:'三方 / 顺意', goods:'0# 轻柴油', qty:16.06, amt:128.50, paySt:'支付成功', deductSt:'支付成功', verifySt:'无需核销', payMode:'易宝后结算', payerSubj:'万联易达物流科技有限公司', settleSubj:'江苏乾鑫物流管理有限公司', syncPay:'已同步', extNo:'WH20261205172933990007'},
+  {no:'WYB20261205101527660942', time:'2026-12-05 10:15:27', mainCo:'万联易达物流科技有限公司', subCo:'万联易达天津分公司', driver:'赵鹏-13820449932', plate:'津D9R2T7', card:'系统对接卡', station:'天津武清京津站', channel:'自营 / 自营', goods:'0# 轻柴油', qty:10.75, amt:86.00, paySt:'支付成功', deductSt:'支付成功', verifySt:'无需核销', payMode:'易宝后结算', payerSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', syncPay:'已同步', extNo:'WH20261205101527990008'},
+  {no:'WYB20261204220814117906', time:'2026-12-04 22:08:14', mainCo:'天津网络货运供应链有限公司', subCo:'天津网络货运供应链有限公司', driver:'董衍泽-13920455671', plate:'津A2B7C9', card:'系统对接卡', station:'天津武清京津站', channel:'自营 / 自营', goods:'-10# 柴油', qty:27.40, amt:246.60, paySt:'支付成功', deductSt:'支付成功', verifySt:'无需核销', payMode:'预充值', payerSubj:'天津网络货运供应链有限公司', settleSubj:'国硕（西安）供应链有限公司', syncPay:'已同步', extNo:'WH20261204220814990009'},
+  {no:'WYB20261204165539228417', time:'2026-12-04 16:55:39', mainCo:'万联易达物流科技有限公司', subCo:'万联易达天津分公司', driver:'王家居-18510111011', plate:'辽AEC509', card:'系统对接卡', station:'1113站点', channel:'自营 / 自营', goods:'0# 轻柴油', qty:12.60, amt:100.80, paySt:'支付成功', deductSt:'支付成功', verifySt:'无需核销', payMode:'预充值', payerSubj:'万联易达物流科技有限公司', settleSubj:'江苏乾鑫物流管理有限公司', syncPay:'已同步', extNo:'WH20261204165539990010'},
+  {no:'WYB20261203194107990385', time:'2026-12-03 19:41:07', mainCo:'万联易达物流科技有限公司', subCo:'万联易达天津分公司', driver:'王一狄-18622881123', plate:'津E3Y6U2', card:'系统对接卡', station:'天津武清京津站', channel:'自营 / 自营', goods:'0# 轻柴油', qty:21.60, amt:194.40, paySt:'退款待审核', deductSt:'支付成功', verifySt:'无需核销', payMode:'易宝后结算', payerSubj:'万联易达物流科技有限公司', settleSubj:'万联易达物流科技有限公司', syncPay:'已同步', extNo:'WH20261203194107990011', syncRefund:'退款同步中'}
+];
+const WHORD_COLS = regCols('wanghuoOrders', [
+  {k:'no', t:'订单流水号', w:'165px', td:o=>`<span class="mono">${o.no}</span><div class="t2">${o.time}</div>`},
+  {k:'co', t:'公司信息', w:'190px', td:o=>`<div class="t1">总 ${o.mainCo}</div><div class="t2">分 ${o.subCo}</div>`},
+  {k:'customer', t:'司机信息', w:'150px', td:o=>`${o.driver}<div class="t2 mono">${o.plate} · ${o.card}</div>`},
+  {k:'station', t:'油站信息', w:'150px', td:o=>`<div class="t1">${o.station}</div><div class="t2">${o.channel}</div>`},
+  {k:'goods', t:'油品 / 数量', w:'100px', td:o=>`${o.goods}<div class="t2 num">${o.qty.toFixed(2)} 升</div>`},
+  {k:'amt', t:'订单金额', w:'95px', cls:'num', td:o=>`<b class="num" style="color:var(--oil)">${money(o.amt)}</b>`},
+  {k:'paySt', t:'司机支付状态', w:'96px', td:o=>pill(o.paySt)},
+  {k:'deductSt', t:'油站扣款状态', w:'96px', td:o=>pill(o.deductSt)},
+  {k:'payMode', t:'结算方式', w:'104px', help:'settleMode', td:o=>payModeTag(o.payMode)},
+  {k:'payerSubj', t:'付款主体', w:'190px', help:'payerSubj', td:o=>`<div class="t1">${o.payerSubj}</div><div class="t2">${o.payerSubj===o.mainCo?'<span class="tag o">网货主体（本单固定）</span>':'<span class="tag b">万油通主体</span>'}</div>`},
+  {k:'settleSubj', t:'结算主体', w:'190px', help:'settleSubj', td:o=>`<div class="t1">${o.settleSubj}</div><div class="t2">${o.settleSubj===o.mainCo?'<span class="tag o">网货主体</span>':'<span class="tag b">万油通主体</span>'}</div>`},
+  {k:'verifySt', t:'订单核销状态', w:'96px', td:o=>pill(o.verifySt)},
+  {k:'sync', t:'网货同步', w:'110px', help:'whSync', td:o=>({已同步:'<span class="tag ok">已同步</span>',同步失败:'<span class="tag danger">同步失败</span>'}[o.syncPay]||`<span class="tag">${o.syncPay}</span>`)+((o.syncRefund)?`<div class="t2">${o.syncRefund}</div>`:'')},
+  {k:'ops', t:'操作', w:'130px', cls:'acts acts-wrap', td:o=>`<span class="btn-group">
+      <button data-drawer="whOrder" data-key="${o.no}">详情</button>
+      <button data-toast="演示：支付同步至网货平台【支付通知】">同步</button></span>`}
+]);
+VIEWS.wanghuoOrders = () => `
+  <div class="card">
+    <div class="filters collapsed" id="whFilters">
+      ${filterRow([
+        {l:'订单序列号',t:'code',p:'WYB 开头，字母数字',max:32},
+        {l:'总订单号',t:'text',p:'请输入总订单号',max:32,w2:1},
+        {l:'司机',t:'text',p:'司机姓名 / 手机号',max:30,w2:1},
+        {l:'油站名称',t:'text',p:'油站名称模糊查询',max:30,w2:1},
+        {l:'结算方式',t:'sel',o:OPT.payMode,w2:1},
+        {l:'付款主体',t:'sel',o:['万联易达物流科技有限公司','天津网络货运供应链有限公司'],w2:1},
+        {l:'结算主体',t:'sel',o:['江苏乾鑫物流管理有限公司','太原万联易达供应链管理有限公司霍林郭勒分公司','国硕（西安）供应链有限公司','万联易达物流科技有限公司','天津网络货运供应链有限公司'],w2:1},
+        {l:'司机支付状态',t:'sel',o:OPT.selfPaySt,w2:1},
+        {l:'订单时间',t:'range',w2:1}
+      ])}
+    </div>
+    <div class="filter-actions"><button class="btn primary">搜索</button><button class="btn">重置</button><span class="spacer"></span>
+      <button class="btn link" onclick="const f=document.getElementById('whFilters');f.classList.toggle('collapsed');this.textContent=f.classList.contains('collapsed')?'展开更多筛选':'收起筛选'">展开更多筛选</button></div>
+  </div>
+  <div class="card">
+    <div class="card-h">
+      <button class="btn sm" data-toast="演示：星链批量任务">星链批量任务</button>
+      <button class="btn sm" data-toast="演示：触发「网货结算主体批量推送」，按 314.5 口径重新取值并推送">结算主体任务</button>
+      <button class="btn sm" data-toast="演示：网货直签订单退款">网货直签订单退款</button>
+      <button class="btn sm" data-export-async="wanghuoOrders">导出</button>
+      <span class="spacer"></span></div>
+    <div class="card-b">
+      ${dataTable('wanghuoOrders', WH_ORDERS, '1980px', '暂无网货订单', true)}
+      ${pagerHTML(WH_ORDERS.length)}
+    </div>
+  </div>`;
+
+/* =====================================================================
+   P6 后结算资金概览（财务中心 → 油站公司账户）
+   现网版式 + 本次修正：主体资金表按主体类型（万油通主体 / 网货主体）分组；「转账中」统一为「付款中」。
+   ===================================================================== */
+const FUND_SUBJ_ROWS = [
+  /* 万油通主体行在前、网货主体行在后分组展示（PRD 7.2.5，2026-12-10 审查修正：网货行不得穿插） */
+  {subj:'江苏乾鑫物流管理有限公司', subjId:'1997954070328905728', type:'万油通主体', virtual:80000.00, book:12000.00, pending:372.00, paid:9820.00, wd:800.00, virtTime:'2026-12-08 15:43:34'},
+  {subj:'国硕（西安）供应链有限公司', subjId:'2001447291009284711', type:'万油通主体', virtual:15000.00, book:0, pending:0, paid:4212.00, wd:0, virtTime:'2026-12-08 15:43:35'},
+  {subj:'太原万联易达供应链管理有限公司霍林郭勒分公司', subjId:'2084605414426546176', type:'万油通主体', virtual:0, book:3500.00, pending:543.20, paid:0, wd:0, virtTime:'2026-12-08 15:43:35'},
+  {subj:'山东上禾竹业有限公司', subjId:'2045517090021888321', type:'万油通主体', virtual:null, book:0, pending:0, paid:0, wd:700.00, virtTime:null},
+  {subj:'万联易达物流科技有限公司', subjId:'2082290988520312832', type:'网货主体', virtual:20000.00, book:8000.00, pending:266.40, paid:12683.40, wd:0, virtTime:'2026-12-08 15:43:34'},
+  {subj:'天津网络货运供应链有限公司', subjId:'2098801230455662778', type:'网货主体', virtual:0, book:0, pending:412.50, paid:0, wd:0, virtTime:'2026-12-08 15:43:36'}
+];
+const FUND_DAILY = [
+  {d:'2026-12-08', cnt:2, apply:1500.00, ok:0, doing:1500.00},
+  {d:'2026-12-07', cnt:1, apply:800.00, ok:800.00, doing:0},
+  {d:'2026-12-06', cnt:1, apply:620.00, ok:620.00, doing:0},
+  {d:'2026-12-05', cnt:0, apply:0, ok:0, doing:0}
+];
+function fundCard(title, value, sub, cls){
+  return `<div class="card"><div class="card-b">
+    <div class="mut" style="font-size:12px">${title}</div>
+    <div class="num" style="font-size:24px;font-weight:700;margin:6px 0 2px;${cls?`color:${cls}`:''}">${value}</div>
+    <div class="mut" style="font-size:12px">${sub}</div>
+  </div></div>`;
+}
+VIEWS.postpayFundOverview = () => `
+  <div class="card"><div class="card-b" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <span class="mut">按签约主体查看订单支付、油站记账资金和提现申请；主体类型含万油通主体（内部主体）与网货主体。</span>
+    <span class="spacer"></span>
+    <button class="btn sm" data-toast="演示：已按账户异步刷新实时余额（部分失败不阻断其他账户）">刷新实时余额</button>
+    <button class="btn sm" data-go="payChannelAccounts">查看三方账户</button>
+  </div></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+    ${fundCard('平台主体易宝账户余额（5 个付款户）','待同步','4/5 户查询成功 · 1 户查询失败（山东上禾竹业）· 更新时间 2026-12-08 15:43:33','var(--warn)')}
+    ${fundCard('油站记账账户余额','¥ 23,500.00','3 个后结算账户 · 按账户独立记账 · 不随历史日期变化')}
+    ${fundCard('油站共享易宝账户余额','¥ 5,000.00','所有网点公司在易宝的余额之和（2 个共享户 · 按唯一账户去重）· 更新时间 2026-12-08 15:43:33')}
+    ${fundCard('待完成订单支付','¥ 1,594.10','待付款 4 笔 ¥1,379.60 · 付款中 2 笔 ¥214.50','var(--oil)')}
+    ${fundCard('提现处理中','¥ 1,500.00','2 笔 · 从油站共享易宝账户发起')}
+    ${fundCard('每日提现申请（按发起日）','¥ 1,500.00','今日申请 2 笔 · 成功 ¥0.00 · 处理中 ¥1,500.00')}
+  </div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">订单支付备款参考</div>
+    <p class="mut" style="margin:4px 0 8px">订单完成后由<b>命中的签约主体付款户</b>（万油通主体 / 网货主体）付款至收款共享户；油站提现不再消耗付款户余额。历史成功支付额未扣退款，仅用于人工备款参考。</p>
+    <dl class="kv" style="grid-template-columns:repeat(4,1fr)">
+      <dt>近 7 天订单已支付</dt><dd class="num">¥ 26,715.40</dd>
+      <dt>日均 / 最高日</dt><dd class="num">¥ 3,816.49 / ¥ 8,120.00</dd>
+      <dt>当前待支付订单</dt><dd class="num">4 笔 · ¥ 1,379.60</dd>
+      <dt>当前付款中订单</dt><dd class="num">2 笔 · ¥ 214.50</dd>
+    </dl>
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">主体资金与订单支付（按主体类型分组：万油通主体 / 网货主体）</div>
+    <div class="tablewrap"><table style="min-width:1280px">
+      <thead><tr><th>签约主体 / ID</th><th>主体类型</th><th>总余额</th><th>虚拟账户余额</th><th>油站记账余额</th><th>待完成订单支付</th><th>订单已支付</th><th>提现申请</th></tr></thead>
+      <tbody>${FUND_SUBJ_ROWS.map(r=>{
+        const virt = r.virtual===null?'<span class="tag warn">待同步</span>':`<span class="num">¥ ${money(r.virtual)}</span>`;
+        const total = r.virtual===null?'<span class="tag warn">待同步</span>':`<b class="num">¥ ${money(r.virtual+r.book)}</b>`;
+        const ttag = r.type==='网货主体'?'<span class="tag o">网货主体</span>':'<span class="tag b">万油通主体</span>';
+        return `<tr><td><div class="t1">${r.subj}</div><div class="t2 mono">ID ${r.subjId}</div></td><td>${ttag}</td><td>${total}</td><td>${virt}${r.virtTime?`<div class="t2">同步于 ${r.virtTime}</div>`:'<div class="t2">查询失败，保留上次成功前空值</div>'}</td><td class="num">¥ ${money(r.book)}${r.book?` <span class="mut">（${r.type==='网货主体'?'1':'2'} 个账户）</span>`:''}</td><td class="num">¥ ${money(r.pending)}</td><td class="num">¥ ${money(r.paid)}</td><td class="num">¥ ${money(r.wd)}</td></tr>`;
+      }).join('')}</tbody>
+    </table></div>
+    <p class="mut" style="margin-top:8px">总余额 = 付款户虚拟账户余额 + 归属该主体的油站记账余额；共享易宝户余额仅作通道核对，不并入总余额。任一组成值未知时总余额显示「待同步」。</p>
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">每日提现汇总（按发起时间；提现资金来自油站共享易宝账户）</div>
+    <div class="tablewrap"><table style="min-width:760px">
+      <thead><tr><th>日期</th><th>申请笔数</th><th>申请总额</th><th>提现成功</th><th>仍在处理</th></tr></thead>
+      <tbody>${FUND_DAILY.map(d=>`<tr><td class="mono">${d.d}</td><td class="num">${d.cnt}</td><td class="num">¥ ${money(d.apply)}</td><td class="num">¥ ${money(d.ok)}</td><td class="num">${d.doing?`<b style="color:var(--warn)">¥ ${money(d.doing)}</b>`:'¥ 0.00'}</td></tr>`).join('')}</tbody>
+    </table></div>
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">运营关注</div>
+    <ul class="cf-list" style="margin:8px 0 0">
+      <li>6 笔订单待完成支付，涉及 ¥1,594.10——待付款 4 笔需核对失败原因与备款（含余额不足 1 笔、收款共享户停用 1 笔）；付款中 2 笔等待原请求结果。</li>
+      <li>2 笔提现仍在处理（¥1,500.00），从油站共享易宝账户发起，按能源记账账户逐笔跟踪。</li>
+      <li>平台主体易宝余额有 1 户查询失败（山东上禾竹业）：总额待同步，依赖实时余额的新付款暂停，恢复查询后自动继续。</li>
+    </ul>
+  </div></div>`;
+
+/* =====================================================================
+   详情抽屉（openSimple 新增五类）
+   ===================================================================== */
+window._SIMPLE_EXTRA = {
+intCo: (key)=>{
+  const r = INTCOS.find(x=>x.id===key); if(!r) return '未找到主体';
+  document.getElementById('drawerTitle').textContent='内部公司详情';
+  return `
+  <div class="sumhead"><div class="no">${r.co}</div>
+    <div class="sec">统一信用代码 ${r.uscc} · ${r.created}</div>
+    <div class="pills">${subjTypeTag(r.subjType)}${r.cert==='认证通过'?'<span class="tag ok">认证通过</span>':'<span class="tag warn">待认证</span>'}${icYeepayTag(r.yeepaySt)}<span class="tag">${r.energy}</span></div>
+    <div class="money"><div class="oilv"><div class="l">扣款顺序</div><div class="v num">${r.dedOrder}</div></div>
+      <div><div class="l">易宝账户</div><div class="v mono" style="font-size:13px">${r.yeepayAcct}</div></div></div>
+  </div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">企业主体信息</div>
+    <dl class="kv">
+      <dt>公司名称</dt><dd>${r.co}</dd>
+      <dt>公司 ID</dt><dd class="mono">${r.id}</dd>
+      <dt>主体名称</dt><dd>${r.subj}</dd>
+      <dt>社会统一信用代码</dt><dd class="mono">${r.uscc}</dd>
+      <dt>主体类型</dt><dd>${subjTypeTag(r.subjType)}</dd>
+      <dt>法定代表人</dt><dd>${r.legal}</dd>
+      <dt>能源类型</dt><dd>${r.energy}</dd>
+    </dl>
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">内部公司业务配置</div>
+    <dl class="kv">
+      <dt>主体类型</dt><dd>${subjTypeTag(r.subjType)}<span class="m2">可办理平台后结算付款账户（易宝开户）</span></dd>
+      <dt>易宝开户状态</dt><dd>${icYeepayTag(r.yeepaySt)}</dd>
+      <dt>扣款顺序</dt><dd>${r.dedOrder==='—'?'未参与排序':`第 ${r.dedOrder} 顺位`}</dd>
+      <dt>开票类型</dt><dd>线上开票</dd>
+      <dt>当月可开票额度</dt><dd class="num">¥ 0.00</dd>
+      <dt>审核通过时请求中台集团开户</dt><dd>是</dd>
+    </dl>
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">创建信息</div>
+    <dl class="kv">
+      <dt>创建时间</dt><dd class="mono">${r.created}</dd>
+      <dt>创建来源</dt><dd>EN_OMS_WEB</dd>
+    </dl>
+  </div></div>`;
+},
+payChAcct: (key)=>{
+  const r = PAYCH_ACCTS.find(x=>x.owner===key); if(!r) return '未找到账户';
+  document.getElementById('drawerTitle').textContent='三方支付通道账户详情';
+  return `
+  <div class="sumhead"><div class="no">${r.owner}</div>
+    <div class="sec">内部账户：${r.inAcct==='—'?'-':r.inAcct} · 三方账户ID：${r.id==='—'?'-':r.id}</div>
+    <div class="pills">${acctKindTag(r.ownerKind)}${chOpenTag(r.openSt)}${purposeTag(r.purpose)}<span class="tag b">${r.plat}</span><span class="tag">${r.energy}</span></div>
+    <div class="money"><div class="oilv"><div class="l">账户余额</div><div class="v num">¥ ${money(r.balance)}</div></div>
+      <div><div class="l">余额核对</div><div class="v">${chkTag(r.chk)}</div></div>
+      <div><div class="l">结算方式</div><div class="v">${r.dType}</div></div></div>
+  </div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">易宝开户与审核过程（按业务发生顺序）</div>
+    ${r.timeline.map(t=>`<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line)"><span class="mono mut" style="width:150px">${t[2]}</span><b style="width:110px">${t[0]}</b><span class="mut" style="flex:1">${t[1]}</span></div>`).join('')}
+    ${['待签约','签约中'].includes(r.openSt)?`<div class="banner warn" style="margin-top:10px"><div><b>签约链接</b><span class="txt">第三方已生成开户合同，客户完成线上签署后才会继续返回开户结果。<button class="btn sm" data-toast="演示：新标签页打开">新标签页打开</button> <button class="btn sm" data-toast="演示：链接已复制">复制链接</button> <button class="btn sm" data-toast="演示：二次确认后发送至客户主联系人手机">短信发送</button></span></div></div>`:''}
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">账户基本信息</div>
+    <dl class="kv">
+      <dt>主体名称</dt><dd>${r.owner}</dd>
+      <dt>主体 ID</dt><dd class="mono">${r.subjId}</dd>
+      <dt>账户用途</dt><dd>${purposeTag(r.purpose)}</dd>
+      <dt>能源类型</dt><dd>${r.energy}</dd>
+      <dt>三方平台</dt><dd>${r.plat}</dd>
+      <dt>三方账户ID</dt><dd class="mono">${r.id}</dd>
+      <dt>内部账户</dt><dd>${r.inAcct==='—'?'-':r.inAcct}</dd>
+      <dt>创建时间</dt><dd class="mono">${r.created}</dd>
+      <dt>开户时间</dt><dd class="mono">${r.opened}</dd>
+      <dt>开户操作人</dt><dd>${r.opr}</dd>
+      <dt>当前结果</dt><dd>${chOpenTag(r.openSt)}</dd>
+    </dl>
+  </div></div>`;
+},
+postpayAcct: (key)=>{
+  const r = POSTPAY_ACCTS.find(x=>x.no===key); if(!r) return '未找到账户';
+  document.getElementById('drawerTitle').textContent='后结算能源账户详情';
+  return `
+  <div class="sumhead"><div class="no mono">${r.no}</div>
+    <div class="sec">${r.co} · ${r.energy} · 生效 ${r.effTime}</div>
+    <div class="pills"><span class="tag f">标准电子卡后结算</span>${r.st==='启用'?'<span class="tag ok">启用</span>':'<span class="tag danger">停用</span>'}</div>
+    <div class="money"><div class="oilv"><div class="l">内部余额</div><div class="v num">¥ ${money(r.innerBal)}</div></div>
+      <div><div class="l">可提现</div><div class="v num">¥ ${money(r.drawable)}</div></div>
+      <div><div class="l">结算 / 提现</div><div class="v" style="font-size:13px">${r.dType} · ${r.wdWay}${r.wdTime?` ${r.wdTime}`:''}</div></div></div>
+  </div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">账户身份与合同主体</div>
+    <dl class="kv">
+      <dt>网点公司</dt><dd>${r.co}</dd>
+      <dt>能源</dt><dd>${r.energy}</dd>
+      <dt>签约主体</dt><dd>${r.subj}（${r.subjType==='网货主体'?'<span class="tag o">网货主体</span>':'<span class="tag b">万油通主体</span>'}）</dd>
+      <dt>账户属性</dt><dd>标准电子卡后结算（后付费）——订单完成后由签约主体付款户按单付款</dd>
+    </dl>
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">内部资金</div>
+    <dl class="kv">
+      <dt>内部余额</dt><dd class="num">¥ ${money(r.innerBal)}</dd>
+      <dt>可提现</dt><dd class="num">¥ ${money(r.drawable)}<span class="m2">可提现 = 已到期确认收款 − 已确认退款 − 提现在途占用 − 已成功提现</span></dd>
+    </dl>
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">结算与提现规则</div>
+    <dl class="kv">
+      <dt>结算方式</dt><dd>${r.dType}</dd>
+      <dt>提现方式</dt><dd>${r.wdWay}${r.wdTime?`（自动时间 ${r.wdTime}，北京时间整点）`:''}</dd>
+    </dl>
+  </div></div>`;
+},
+whOrder: (key)=>{
+  const o = WH_ORDERS.find(x=>x.no===key); if(!o) return '未找到订单';
+  document.getElementById('drawerTitle').textContent='网货订单详情';
+  return `
+  <div class="sumhead"><div class="no mono">${o.no}</div>
+    <div class="sec">${o.time} · 总 ${o.mainCo} / 分 ${o.subCo}</div>
+    <div class="pills">${pill(o.paySt)}${pill(o.deductSt)}${pill(o.verifySt)}${payModeTag(o.payMode)}${({已同步:'<span class="tag ok">支付已同步</span>',同步失败:'<span class="tag danger">同步失败</span>'}[o.syncPay]||`<span class="tag">${o.syncPay}</span>`)}</div>
+    <div class="money"><div class="oilv"><div class="l">订单金额</div><div class="v num">¥ ${money(o.amt)}</div></div>
+      <div><div class="l">结算方式</div><div class="v">${o.payMode}</div></div>
+      <div><div class="l">外部单号</div><div class="v mono" style="font-size:13px">${o.extNo}</div></div></div>
+  </div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">客户侧信息</div>
+    <dl class="kv">
+      <dt>下单司机</dt><dd>${o.driver} / ${o.plate}</dd>
+      <dt>卡片类型</dt><dd>${o.card}（网货司机）</dd>
+    </dl>
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">网点侧信息</div>
+    <dl class="kv">
+      <dt>油站</dt><dd>${o.station}（${o.channel}）</dd>
+      <dt>油品 / 数量</dt><dd>${o.goods} ${o.qty.toFixed(2)} 升</dd>
+    </dl>
+  </div></div>
+  <div class="card"><div class="card-b">
+    <div class="sec-title">网货同步信息（付款主体 / 结算主体）</div>
+    <dl class="kv">
+      <dt>付款主体</dt><dd>${o.payerSubj}<span class="m2">该网货主体，固定——订单归属的网货主体</span></dd>
+      <dt>结算主体</dt><dd>${o.settleSubj}<span class="m2">实际扣款主体——按「网点公司×能源」结算方式过滤后按扣款顺位匹配命中；取值口径见 314.5</span></dd>
+      <dt>结算方式</dt><dd>${payModeTag(o.payMode)}<span class="m2">${o.payMode==='易宝后结算'?'订单完成后由结算主体付款户按订单付款（fund_status 流转）':'预充值扣减（按结算金额扣减预付账户）'}</span></dd>
+      <dt>支付同步</dt><dd>${({已同步:'<span class="tag ok">已同步</span>',同步失败:'<span class="tag danger">同步失败（自动退款或人工处理）</span>'}[o.syncPay]||`<span class="tag">${o.syncPay}</span>`)}</dd>
+      ${o.syncRefund?`<dt>退款同步</dt><dd>${o.syncRefund}</dd>`:''}
+      <dt>外部单号</dt><dd class="mono">${o.extNo}</dd>
+    </dl>
+  </div></div>`;
+}
+};
+
+/* ---- 二次确认弹窗与确认动作（后结算域；CONFIRMS/CONFIRM_ACTIONS 均已在本块之前声明） ---- */
+CONFIRMS.icYeepayOpen = id => {
+  const r = INTCOS.find(x=>x.id===id); if(!r) return {title:'确认提交',ok:'确认'};
+  return {title:'确认提交易宝开户',tone:'warn',lead:'提交后开户状态置为「办理中」，进度按 申请提交 → 易宝审核 → 在线签约 → 开户 四节点展示；三方尚未返回的编号或文件不显示。',
+    kv:[['开户主体',r.co+'（'+r.subjType+'）'],['账户用途','平台后结算付款账户'],['支付通道','易宝支付'],['绑定对公收款卡',icYeepay?(icYeepay.card.bank+' '+icYeepay.card.no):'—'],['补充开户资料','开户许可证 · 合作协议（各 1 份）']],
+    ok:'确认提交',okClass:'primary'};
+};
+CONFIRMS.deductOrderSave = () => ({title:'确认保存扣款顺序',tone:'warn',lead:'保存后将按新顺序重置扣款顺序——客户扣款链与后结算主体匹配均按新顺序执行。',
+  list:['在途扣款不受影响；保存后新订单按新顺序匹配。','网货主体不参与扣款顺序；余额不足的顺延与挂账仅在「与网点公司有合同」的内部主体中进行。'],ok:'保存排序',okClass:'primary'});
+CONFIRMS.mgRepay = no => {
+  const o = MG_ALL.find(x=>x.no===no); if(!o||!o.fund) return {title:'确认',ok:'确认'};
+  return {title:'立即重付',tone:'warn',lead:'与定时重付任务共用订单级互斥：确认后若被任务抢占则刷新现有尝试，不发第二笔请求。',
+    kv:[['订单号',o.no],['付款金额','¥ '+money(o.amt)],['付款主体及平台易宝户',o.fund.payerSubj+'（'+o.fund.payerAcct+'）'],['收款方及共享户',o.fund.payee+'（'+o.fund.payeeAcct+'）'],['原失败原因',o.fund.fail||'—'],['已尝试次数',(o.fund.tryCnt||0)+' 次']],
+    list:['重付前校验：订单仍应付、无退款冲突、发生时金额与收付款户未被篡改、账户与合同可用、付款户实时余额足额（挂账单为第一顺位主体付款户）。','余额不足不消耗实际重付次数；本轮不调用易宝，记录原因及下次检查时间；挂账单待第一顺位主体余额足额后支付。','付款结果未知时只查原请求，不得双付。'],
+    ok:'确认重付',okClass:'primary'};
+};
+CONFIRM_ACTIONS.icYeepayOpen = id => {
+  const r = INTCOS.find(x=>x.id===id); if(!r) return;
+  r.yeepaySt = '办理中';
+  r.gap = '开户办理中：申请提交 → 易宝审核 → 在线签约 → 开户。';
+  document.getElementById('modal').classList.remove('on');
+  closeYeepayDrawer();
+  showToast('已提交易宝审核，开户状态置为「办理中」');
+  paint();
+};
+CONFIRM_ACTIONS.deductOrderSave = () => {
+  const l = window._deductList || [];
+  l.forEach((d,i)=>{ const r = INTCOS.find(x=>x.id===d.id); if(r) r.dedOrder = String(i+1); });
+  document.getElementById('modal').classList.remove('on');
+  showToast('扣款顺序已保存，将按新顺序重置扣款顺序');
+  paint();
+};
+CONFIRM_ACTIONS.mgRepay = no => {
+  const o = MG_ALL.find(x=>x.no===no); if(!o||!o.fund) return;
+  o.fundSt = '付款中';
+  o.fund.reqNo = 'PAY'+o.no.slice(3,17)+'9'+String(100+(o.fund.tryCnt||0));
+  o.fund.tryCnt = (o.fund.tryCnt||0)+1;
+  o.fund.fail = ''; o.fund.failTime = '—';
+  document.getElementById('modal').classList.remove('on');
+  showToast('已发起重付：资金状态置为「付款中」，等待易宝回调或定时查询');
+  paint();
+};
+/* ---- 事件委托（后结算域自有 data 属性，独立监听不影响既有委托） ---- */
+document.addEventListener('click', e=>{
+  const tt = e.target.closest('[data-toast]');
+  if(tt){ showToast(tt.dataset.toast); return; }
+  const iy = e.target.closest('[data-icyeepay]');
+  if(iy){ openYeepayAccount(iy.dataset.icyeepay); return; }
+});
 
 
 /* ================= 启动 ================= */
