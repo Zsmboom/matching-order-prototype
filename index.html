@@ -3598,7 +3598,7 @@ function leqiFieldHelp(kind){
   if(kind==='acctKind') return fhCardHTML(
     '<h5>账户主体类型（穷举 3 类）</h5>'
     +tbl(['类型','标签','口径','可对应的账户用途'],[
-      ['平台账户','<span class="tag b">平台账户</span>','平台主体（万油通主体 / 网货主体）开立的平台账户','平台自营付款 / 平台手续费收款'],
+      ['平台账户','<span class="tag b">平台账户</span>','平台主体（主体类型：内部主体、网货）开立的平台账户','平台自营付款 / 平台手续费收款'],
       ['客户账户','<span class="tag">客户账户</span>','客户企业开立的账户','客户撮合付款'],
       ['网点账户','<span class="tag f">网点账户</span>','网点公司（油站公司）与三方渠道开立的账户；<b>原「油站公司账户」更名「网点账户」</b>，原三方渠道账户并入本类','网点自营收款 / 网点撮合收款']
     ])
@@ -3612,7 +3612,7 @@ function leqiFieldHelp(kind){
       ['网点自营收款','<span class="tag f">网点自营收款</span>','网点（油站公司 / 三方渠道）在自营业务下的收款账户','网点账户'],
       ['平台自营付款','<span class="tag b">平台自营付款</span>','平台在自营业务下的付款账户','平台账户']
     ])
-    +'<p><b>与账户主体类型的对应：</b>客户账户＝客户撮合付款；网点账户＝网点自营收款或网点撮合收款；平台账户＝平台自营付款或平台手续费收款。业务取开户入口（自营与撮合分别开户），开户时写入、不随订单变化。</p>'
+    +'<p><b>与账户主体类型的对应：</b>客户账户＝客户撮合付款；网点账户＝网点自营收款或网点撮合收款；平台账户＝平台自营付款或平台手续费收款。业务取开户入口（自营与撮合分别开户），开户时写入、不随订单变化；自营后结算的开户入口在网点公司管理页面。</p>'
     +'<p><b>自营的能源类型：</b>自营业务账户（平台自营付款 / 平台手续费收款 / 网点自营收款）的能源类型统一为「混合能源」——开户即默认开通、可收全部能源类型款项；撮合账户按实际能源类型展示（如柴油；出现多种能源时显示为「混合能源」）。</p>'
     +'<p class="mut">与 PRD 7.2.3 同源。</p>');
   if(kind==='chOpenSt') return fhCardHTML(
@@ -3663,8 +3663,8 @@ function leqiFieldHelp(kind){
   if(kind==='mgOrderOps') return fhCardHTML(
     '<h5>操作出现条件（穷举）</h5>'
     +tbl(['操作','出现条件','说明'],[
-      ['详情','恒显','抽屉含 订单信息 + 资金信息（付款主体/收款方/记账账户/请求号/流水/失败原因与次数）'],
-      ['立即重付','仅 待付款 且 原尝试明确失败未扣款，且订单仍应付、无退款冲突，且本单记录付款户余额足额','点击即校验：余额不足拦截并提示「付款户余额不足，请先充值」，不发起请求、重付次数不增加；确认弹窗核对 订单号/金额/付款主体（本单记录）及平台易宝户/付款户余额/收款方及收款账户/原失败原因/尝试次数；确认后<b>按该记录主体</b>重新发起原付款请求（不再顺位匹配、不换主体），与定时任务共用订单级互斥；其余状态不显示'],
+      ['详情','恒显','抽屉含 订单信息 + 资金信息（付款主体/收款方/记账账户/请求号/流水/失败原因）'],
+      ['立即重付','仅 待付款 且 原尝试明确失败未扣款，且订单仍应付、无退款冲突，且本单记录付款户余额足额','点击即校验：余额不足拦截并提示「付款户余额不足，请先充值」，不发起请求；确认弹窗核对 订单号/金额/付款主体（本单记录）及平台易宝户/付款户余额/收款方及收款账户/原失败原因；确认后<b>按该记录主体</b>重新发起原付款请求（不再顺位匹配、不换主体），与定时任务共用订单级互斥；其余状态不显示'],
       ['批量再次支付（2026-12-10 新增）','勾选「待付款 且 原尝试明确失败未扣款」的行，或「乐企已开票」行（后者仅用于批量下载发票）','卡头按钮：只处理勾选内可重付行、其余跳过并汇总提示；二次确认给笔数/金额合计/校验项；逐笔走单条立即重付逻辑（订单级互斥、余额校验、不双付）']
     ])
     +'<p class="mut">与 PRD 7.2.4 同源。</p>');
@@ -12297,41 +12297,41 @@ VIEWS.payChannelAccounts = () => `
 const MG_ORDERS = [
   /* 2026-12-10 新增：网货主体＋D+1 余额不足——不换主体挂账待付款 */
   {no:'WYB20261209095221118836', time:'2026-12-09 09:52:21', co:'万联易达物流科技有限公司', coType:'网货', driver:'王一狄', plate:'津E3Y6U2', station:'1113站点', stationCo:'多主体测试公司', channel:'自营站', goods:'0# 轻柴油', qty:30.00, amt:300.00, paySt:'已支付', deductSt:'待支付', verifySt:'待核销', fundSt:'待付款',
-   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'—', ser:'—', payTime:'—', fail:'网货主体付款户余额不足（AC2110…45000006 余额 ¥20.00 < 应付 ¥300.00）——D+1 结算不换主体，已记账锁定该网货主体挂账，等充值后自动支付', failTime:'2026-12-09 09:52:40', tryCnt:1, payerBal:20.00}},
+   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'—', ser:'—', payTime:'—', fail:'网货主体付款户余额不足（AC2110…45000006 余额 ¥20.00 < 应付 ¥300.00）——D+1 结算不换主体，已记账锁定该网货主体挂账，等充值后自动支付', failTime:'2026-12-09 09:52:40', payerBal:20.00}},
   /* 2026-12-10 新增：网货主体＋D+0 余额不足——顺延内部主体付款成功 */
   {no:'WYB20261209083015552017', time:'2026-12-09 08:30:15', co:'万联易达物流科技有限公司', coType:'网货', driver:'刘雨萌', plate:'津C7D0F5', station:'太原尖草坪站', stationCo:'太原石化经销有限公司', channel:'自营站', goods:'-10# 柴油', qty:20.00, amt:180.00, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款成功',
-   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'太原石化经销有限公司', payeeAcct:'AC2110…410000007', bookAcct:'太原石化经销有限公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120908304201663', ser:'YB2026120908305588109', payTime:'2026-12-09 08:30:55', fail:'', failTime:'—', tryCnt:1}},
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'太原石化经销有限公司', payeeAcct:'AC2110…410000007', bookAcct:'太原石化经销有限公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120908304201663', ser:'YB2026120908305588109', payTime:'2026-12-09 08:30:55', fail:'', failTime:'—'}},
   {no:'WYB20261208091832114523', time:'2026-12-08 09:18:32', co:'万联易达物流科技有限公司', coType:'网货', driver:'王家居', plate:'辽AEC509', station:'1113站点', stationCo:'多主体测试公司', channel:'自营站', goods:'0# 轻柴油', qty:7.22, amt:57.78, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'无需付款', book:{subj:'江苏乾鑫物流管理有限公司', mode:'预充值'},
    fund:null},
   {no:'WYB20261207164235890217', time:'2026-12-07 16:42:35', co:'蒙晋通达运输有限公司', coType:'自营', driver:'李文静', plate:'晋A8K2M6', station:'太原尖草坪站', stationCo:'太原石化经销有限公司', channel:'自营站', goods:'-10# 柴油', qty:42.60, amt:382.20, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款成功',
-   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'太原石化经销有限公司', payeeAcct:'AC2110…410000007', bookAcct:'太原石化经销有限公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120716429000312', ser:'YB2026120716430255871', payTime:'2026-12-07 16:43:02', fail:'', failTime:'—', tryCnt:1}},
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'太原石化经销有限公司', payeeAcct:'AC2110…410000007', bookAcct:'太原石化经销有限公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120716429000312', ser:'YB2026120716430255871', payTime:'2026-12-07 16:43:02', fail:'', failTime:'—'}},
   {no:'WYB20261207102045337811', time:'2026-12-07 10:20:45', co:'鲁通冷链物流有限公司', coType:'自营', driver:'张海涛', plate:'鲁A5K821', station:'济南历下高新站', stationCo:'万金油渠道合作站', channel:'三方站 · 万金油', goods:'0# 轻柴油', qty:36.00, amt:324.00, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款成功',
-   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'三方渠道', payee:'万金油能源科技有限公司', payeeAcct:'AC2110…12000003', bookAcct:'万金油渠道结算台账 - 柴油（按订单付款）', reqNo:'PAY2026120710211200458', ser:'YB2026120710213077124', payTime:'2026-12-07 10:21:30', fail:'', failTime:'—', tryCnt:1}},
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'三方渠道', payee:'万金油能源科技有限公司', payeeAcct:'AC2110…12000003', bookAcct:'万金油渠道结算台账 - 柴油（按订单付款）', reqNo:'PAY2026120710211200458', ser:'YB2026120710213077124', payTime:'2026-12-07 10:21:30', fail:'', failTime:'—'}},
   /* 2026-12-11 新增：待付款＋失败＋记录主体余额足额——演示「立即重付」按记录主体成功（不再顺位） */
   {no:'WYB20261210141022335561', time:'2026-12-10 14:10:22', co:'万联易达物流科技有限公司', coType:'网货', driver:'赵敏', plate:'津B8N2K4', station:'1113站点', stationCo:'多主体测试公司', channel:'自营站', goods:'0# 轻柴油', qty:26.00, amt:268.00, paySt:'已支付', deductSt:'待支付', verifySt:'待核销', fundSt:'待付款',
-   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'—', ser:'—', payTime:'—', fail:'易宝返回：收款账户状态异常，未扣款（本单记录主体=万联易达物流科技有限公司）', failTime:'2026-12-10 14:10:41', tryCnt:1, payerBal:6000.00}},
+   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'—', ser:'—', payTime:'—', fail:'易宝返回：收款账户状态异常，未扣款（本单记录主体=万联易达物流科技有限公司）', failTime:'2026-12-10 14:10:41', payerBal:6000.00}},
   {no:'WYB20261206185502991446', time:'2026-12-06 18:55:02', co:'万联易达物流科技有限公司', coType:'网货', driver:'刘雨萌', plate:'津C7D0F5', station:'1113站点', stationCo:'多主体测试公司', channel:'自营站', goods:'0# 轻柴油', qty:33.30, amt:266.40, paySt:'已支付', deductSt:'待支付', verifySt:'待核销', fundSt:'待付款',
-   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'—', ser:'—', payTime:'—', fail:'', failTime:'—', tryCnt:0}},
+   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'—', ser:'—', payTime:'—', fail:'', failTime:'—'}},
   {no:'WYB20261206110928776520', time:'2026-12-06 11:09:28', co:'蒙晋通达运输有限公司', coType:'自营', driver:'时永刚', plate:'晋B2H8K9', station:'太原尖草坪站', stationCo:'太原石化经销有限公司', channel:'自营站', goods:'-20# 柴油', qty:46.50, amt:372.00, paySt:'已支付', deductSt:'待支付', verifySt:'待核销', fundSt:'待付款',
-   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'太原石化经销有限公司', payeeAcct:'AC2110…410000007', bookAcct:'太原石化经销有限公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120611100500721', ser:'—', payTime:'—', fail:'全部有合同内部主体付款户余额不足（第一顺位 ¥236.40 < 应付 ¥372.00），已记账锁定第一顺位主体挂账，等充值后支付', failTime:'2026-12-06 11:10:05', tryCnt:2, payerBal:236.40}},
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'太原石化经销有限公司', payeeAcct:'AC2110…410000007', bookAcct:'太原石化经销有限公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120611100500721', ser:'—', payTime:'—', fail:'全部有合同内部主体付款户余额不足（第一顺位 ¥236.40 < 应付 ¥372.00），已记账锁定第一顺位主体挂账，等充值后支付', failTime:'2026-12-06 11:10:05', payerBal:236.40}},
   {no:'WYB20261205193047118836', time:'2026-12-05 19:30:47', co:'鲁通冷链物流有限公司', coType:'自营', driver:'郭国庆', plate:'鲁B6N3P8', station:'济南章丘服务区站', stationCo:'万金油渠道合作站', channel:'三方站 · 万金油', goods:'LNG', qty:52.00, amt:358.80, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款成功',
-   fund:{payerSubjType:'万油通主体', payerSubj:'国硕（西安）供应链有限公司', payerAcct:'AC2110…12000005', payeeKind:'三方渠道', payee:'万金油能源科技有限公司', payeeAcct:'AC2110…12000003', bookAcct:'万金油渠道结算台账 - LNG（按订单付款）', reqNo:'PAY2026120519311500863', ser:'YB2026120519313299217', payTime:'2026-12-05 19:31:32', fail:'', failTime:'—', tryCnt:1}},
+   fund:{payerSubjType:'万油通主体', payerSubj:'国硕（西安）供应链有限公司', payerAcct:'AC2110…12000005', payeeKind:'三方渠道', payee:'万金油能源科技有限公司', payeeAcct:'AC2110…12000003', bookAcct:'万金油渠道结算台账 - LNG（按订单付款）', reqNo:'PAY2026120519311500863', ser:'YB2026120519313299217', payTime:'2026-12-05 19:31:32', fail:'', failTime:'—'}},
   {no:'WYB20261205151820664197', time:'2026-12-05 15:18:20', co:'万联易达物流科技有限公司', coType:'网货', driver:'赵鹏', plate:'津D9R2T7', station:'天津武清京津站', stationCo:'沈阳新民石化有限公司', channel:'自营站', goods:'0# 轻柴油', qty:18.00, amt:144.00, paySt:'已支付', deductSt:'待支付', verifySt:'待核销', fundSt:'待付款',
-   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'沈阳新民石化有限公司', payeeAcct:'—', bookAcct:'沈阳新民石化有限公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'PAY2026120515190200934', ser:'—', payTime:'—', fail:'收款账户已停用（网点公司开票失败熔断自动下线）', failTime:'2026-12-05 15:19:20', tryCnt:1}},
+   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'沈阳新民石化有限公司', payeeAcct:'—', bookAcct:'沈阳新民石化有限公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'PAY2026120515190200934', ser:'—', payTime:'—', fail:'收款账户已停用（网点公司开票失败熔断自动下线）', failTime:'2026-12-05 15:19:20'}},
   {no:'WYB20261204142218990532', time:'2026-12-04 14:22:18', co:'测试客户2', coType:'自营', driver:'王磊', plate:'京Q5T8W1', station:'北京大兴机场西站', stationCo:'中石化辽宁石油分公司', channel:'自营站', goods:'-10# 柴油', qty:25.70, amt:231.30, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款中',
-   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'中石化辽宁石油分公司', payeeAcct:'AC2110…410000007', bookAcct:'中石化辽宁石油分公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120414224501087', ser:'—', payTime:'—', fail:'', failTime:'—', tryCnt:1}},
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'中石化辽宁石油分公司', payeeAcct:'AC2110…410000007', bookAcct:'中石化辽宁石油分公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120414224501087', ser:'—', payTime:'—', fail:'', failTime:'—'}},
   {no:'WYB20261204100536774125', time:'2026-12-04 10:05:36', co:'万联易达物流科技有限公司', coType:'网货', driver:'王一狄', plate:'津E3Y6U2', station:'天津武清京津站', stationCo:'多主体测试公司', channel:'自营站', goods:'0# 轻柴油', qty:10.75, amt:86.00, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款中',
-   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'PAY2026120410061201178', ser:'—', payTime:'—', fail:'', failTime:'—', tryCnt:2}},
+   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'PAY2026120410061201178', ser:'—', payTime:'—', fail:'', failTime:'—'}},
   {no:'WYB20261203174752448916', time:'2026-12-03 17:47:52', co:'蒙晋通达运输有限公司', coType:'自营', driver:'李文静', plate:'晋A8K2M6', station:'太原尖草坪站', stationCo:'太原石化经销有限公司', channel:'自营站', goods:'-10# 柴油', qty:30.00, amt:267.00, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'退款中',
-   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'太原石化经销有限公司', payeeAcct:'AC2110…410000007', bookAcct:'太原石化经销有限公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120317482001290', ser:'YB2026120317482533006', payTime:'2026-12-03 17:48:25', fail:'', failTime:'—', tryCnt:1, refundReq:'RFD2026120318020033172'}},
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'油站公司', payee:'太原石化经销有限公司', payeeAcct:'AC2110…410000007', bookAcct:'太原石化经销有限公司 - 柴油 - 江苏乾鑫物流管理有限公司（后结算）', reqNo:'PAY2026120317482001290', ser:'YB2026120317482533006', payTime:'2026-12-03 17:48:25', fail:'', failTime:'—', refundReq:'RFD2026120318020033172'}},
   {no:'WYB20261203102241880375', time:'2026-12-03 10:22:41', co:'鲁通冷链物流有限公司', coType:'自营', driver:'张海涛', plate:'鲁A5K821', station:'济南历下高新站', stationCo:'万金油渠道合作站', channel:'三方站 · 万金油', goods:'0# 轻柴油', qty:21.60, amt:194.40, paySt:'已退款', deductSt:'支付成功', verifySt:'无需核销', fundSt:'已退款',
-   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'三方渠道', payee:'万金油能源科技有限公司', payeeAcct:'AC2110…12000003', bookAcct:'万金油渠道结算台账 - 柴油（按订单付款）', reqNo:'PAY2026120310230501421', ser:'YB2026120310231088462', payTime:'2026-12-03 10:23:10', fail:'', failTime:'—', tryCnt:1, refundReq:'RFD2026120314010455018', refundTime:'2026-12-03 14:05:46'}},
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'三方渠道', payee:'万金油能源科技有限公司', payeeAcct:'AC2110…12000003', bookAcct:'万金油渠道结算台账 - 柴油（按订单付款）', reqNo:'PAY2026120310230501421', ser:'YB2026120310231088462', payTime:'2026-12-03 10:23:10', fail:'', failTime:'—', refundReq:'RFD2026120314010455018', refundTime:'2026-12-03 14:05:46'}},
   {no:'WYB20261202190833226510', time:'2026-12-02 19:08:33', co:'测试客户2', coType:'自营', driver:'王磊', plate:'京Q5T8W1', station:'北京大兴机场西站', stationCo:'中石化辽宁石油分公司', channel:'自营站', goods:'-20# 柴油', qty:38.80, amt:543.20, paySt:'已支付', deductSt:'待支付', verifySt:'待核销', fundSt:'待付款',
-   fund:{payerSubjType:'万油通主体', payerSubj:'太原万联易达供应链管理有限公司霍林郭勒分公司', payerAcct:'AC2110…45000001', payeeKind:'油站公司', payee:'中石化辽宁石油分公司', payeeAcct:'AC2110…410000007', bookAcct:'中石化辽宁石油分公司 - 柴油 - 太原万联易达供应链管理有限公司霍林郭勒分公司（后结算）', reqNo:'—', ser:'—', payTime:'—', fail:'', failTime:'—', tryCnt:0}},
+   fund:{payerSubjType:'万油通主体', payerSubj:'太原万联易达供应链管理有限公司霍林郭勒分公司', payerAcct:'AC2110…45000001', payeeKind:'油站公司', payee:'中石化辽宁石油分公司', payeeAcct:'AC2110…410000007', bookAcct:'中石化辽宁石油分公司 - 柴油 - 太原万联易达供应链管理有限公司霍林郭勒分公司（后结算）', reqNo:'—', ser:'—', payTime:'—', fail:'', failTime:'—'}},
   {no:'WYB20261202114509663084', time:'2026-12-02 11:45:09', co:'蒙晋通达运输有限公司', coType:'自营', driver:'时永刚', plate:'晋B2H8K9', station:'顺意渠道合作站·沈阳', stationCo:'顺意平台合作站', channel:'三方站 · 顺意', goods:'0# 轻柴油', qty:16.06, amt:128.50, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款中',
-   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'三方渠道', payee:'顺意平台', payeeAcct:'AC2110…12000009', bookAcct:'顺意渠道结算台账 - 柴油（按订单付款）', reqNo:'PAY2026120211460101553', ser:'—', payTime:'—', fail:'', failTime:'—', tryCnt:1}},
+   fund:{payerSubjType:'万油通主体', payerSubj:'江苏乾鑫物流管理有限公司', payerAcct:'AC2110…45000002', payeeKind:'三方渠道', payee:'顺意平台', payeeAcct:'AC2110…12000009', bookAcct:'顺意渠道结算台账 - 柴油（按订单付款）', reqNo:'PAY2026120211460101553', ser:'—', payTime:'—', fail:'', failTime:'—'}},
   {no:'WYB20261201163327550942', time:'2026-12-01 16:33:27', co:'万联易达物流科技有限公司', coType:'网货', driver:'刘雨萌', plate:'津C7D0F5', station:'1113站点', stationCo:'多主体测试公司', channel:'自营站', goods:'0# 轻柴油', qty:67.90, amt:543.20, paySt:'已支付', deductSt:'支付成功', verifySt:'已核销', fundSt:'付款成功',
-   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'PAY2026120116340501690', ser:'YB2026120116342288105', payTime:'2026-12-01 16:34:22', fail:'', failTime:'—', tryCnt:1}},
+   fund:{payerSubjType:'网货主体', payerSubj:'万联易达物流科技有限公司', payerAcct:'AC2110…45000006', payeeKind:'油站公司', payee:'多主体测试公司', payeeAcct:'AC2110…410000007', bookAcct:'多主体测试公司 - 柴油 - 万联易达物流科技有限公司（后结算）', reqNo:'PAY2026120116340501690', ser:'YB2026120116342288105', payTime:'2026-12-01 16:34:22', fail:'', failTime:'—'}},
 ];
 /* 合并数据集（2026-12-08 用户裁定：UAT 以超级订单管理为唯一订单列表，不按票/钱拆分）：
    自营订单（乐企开票域）与全量订单（资金域）归一为同一张「超级订单管理」列表 */
@@ -12345,17 +12345,17 @@ const MG_ORDERS = [
     payee: isSanfang(o)?'万金油能源科技有限公司':o.stationCo,
     payeeAcct: isSanfang(o)?'AC2110…12000003':'AC2110…410000007',
     bookAcct: (isSanfang(o)?'三方渠道结算台账':o.stationCo)+' - '+(o.energy||'柴油')+' - '+(o.coType==='网货主体'||o.co==='万联易达物流科技有限公司'?'万联易达物流科技有限公司':'江苏乾鑫物流管理有限公司')+'（后结算）',
-    reqNo:'—', ser:'—', payTime:'—', fail:'', failTime:'—', tryCnt:0, ...(over||{})
+    reqNo:'—', ser:'—', payTime:'—', fail:'', failTime:'—', ...(over||{})
   });
   /* 自营订单补资金域字段 */
   SELFORDES.forEach((o,i)=>{
     if(o.fundSt) return;
-    if(o.paySt==='退款中'){ o.fundSt='退款中'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0001', ser:'YB'+o.no.slice(2,16)+'7001', payTime:o.time, tryCnt:1, refundReq:'RFD'+o.no.slice(2,16)+'0001'}); }
-    else if(o.paySt==='已退款'){ o.fundSt='已退款'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0002', ser:'YB'+o.no.slice(2,16)+'7002', payTime:o.time, tryCnt:1, refundReq:'RFD'+o.no.slice(2,16)+'0002', refundTime:o.time}); }
-    else if(o.paySt==='退款待审核'){ o.fundSt='付款成功'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0003', ser:'YB'+o.no.slice(2,16)+'7003', payTime:o.time, tryCnt:1}); }
-    else if(o.deductSt==='退款失败'){ o.fundSt='付款成功'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0005', ser:'YB'+o.no.slice(2,16)+'7005', payTime:o.time, tryCnt:1}); }
+    if(o.paySt==='退款中'){ o.fundSt='退款中'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0001', ser:'YB'+o.no.slice(2,16)+'7001', payTime:o.time, refundReq:'RFD'+o.no.slice(2,16)+'0001'}); }
+    else if(o.paySt==='已退款'){ o.fundSt='已退款'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0002', ser:'YB'+o.no.slice(2,16)+'7002', payTime:o.time, refundReq:'RFD'+o.no.slice(2,16)+'0002', refundTime:o.time}); }
+    else if(o.paySt==='退款待审核'){ o.fundSt='付款成功'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0003', ser:'YB'+o.no.slice(2,16)+'7003', payTime:o.time}); }
+    else if(o.deductSt==='退款失败'){ o.fundSt='付款成功'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0005', ser:'YB'+o.no.slice(2,16)+'7005', payTime:o.time}); }
     else if(o.deductSt==='待支付'){ o.fundSt='待付款'; o.fund=mkFund(o); }
-    else if(o.deductSt==='支付成功' && i%2===0){ o.fundSt='付款成功'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0004', ser:'YB'+o.no.slice(2,16)+'7004', payTime:o.time, tryCnt:1}); }
+    else if(o.deductSt==='支付成功' && i%2===0){ o.fundSt='付款成功'; o.fund=mkFund(o,{reqNo:'PAY'+o.no.slice(2,16)+'0004', ser:'YB'+o.no.slice(2,16)+'7004', payTime:o.time}); }
     else { o.fundSt='无需付款'; o.book={subj:'江苏乾鑫物流管理有限公司', mode:'预充值'}; }
   });
   /* 全量订单补开票域字段 */
@@ -12409,7 +12409,7 @@ function mgFundCardHTML(o){
           <dt>请求号 / 易宝流水</dt><dd class="mono">${f.reqNo} / ${f.ser}</dd>
           <dt>付款完成时间</dt><dd class="mono">${f.payTime}</dd>
           ${f.refundReq?`<dt>退款请求号</dt><dd class="mono">${f.refundReq}${f.refundTime?`（完成 ${f.refundTime}）`:''}</dd>`:''}
-          ${f.fail?`<dt>最近失败原因</dt><dd style="color:var(--bad)">${f.fail}<div class="m2">失败时间 ${f.failTime} · 已尝试 ${f.tryCnt} 次${o.fundSt==='待付款'?' · 可「立即重付」':''}</div></dd>`:`<dt>失败原因</dt><dd class="mut">—</dd>`}
+          ${f.fail?`<dt>最近失败原因</dt><dd style="color:var(--bad)">${f.fail}<div class="m2">失败时间 ${f.failTime}${o.fundSt==='待付款'?' · 可「立即重付」':''}</div></dd>`:`<dt>失败原因</dt><dd class="mut">—</dd>`}
         </dl>
         ${['待付款','付款中'].includes(o.fundSt)&&!f.fail?'<div class="banner warn"><div><b>处理口径</b><span class="txt">付款结果未知时只查原请求，不创建第二笔付款；余额不足时先看扣款顺序第一位，不足再按扣款顺位顺延到「有合同且余额足额」的内部主体；内部主体全部不足记扣款顺序第一顺位主体挂账（网货 D+0 订单仍记该网货主体），等充值后支付。</span></div></div>':''}
       </div></div>`;
@@ -12858,13 +12858,13 @@ CONFIRMS.mgBatchRepay = () => {
   const total = payable.reduce((sum,o)=>sum+o.amt,0);
   return {title:'批量再次支付', tone:'warn', lead:`已勾选 ${nos.length} 笔，其中可重付 ${payable.length} 笔（金额合计 ¥${money(total)}）；其余 ${nos.length-payable.length} 笔将跳过（非「待付款且最近一次尝试明确失败」行）。`,
     kv:[['勾选订单', nos.length+' 笔'],['可重付', payable.length+' 笔 · ¥'+money(total)],['将跳过', (nos.length-payable.length)+' 笔']],
-    list:['逐笔校验：订单仍应付、无退款冲突、金额与收付款户未被篡改、付款户实时余额足额（按各单记录的付款主体，不再顺位匹配）；不满足的跳过、本轮不发起请求。','与定时重付任务共用订单级互斥：被任务抢占的跳过、不发第二笔请求。','结果未知只查原请求，不得双付。确认后各行资金状态置「付款中」、重付次数+1。'],
+    list:['逐笔校验：订单仍应付、无退款冲突、金额与收付款户未被篡改、付款户实时余额足额（按各单记录的付款主体，不再顺位匹配）；不满足的跳过、本轮不发起请求。','与定时重付任务共用订单级互斥：被任务抢占的跳过、不发第二笔请求。','结果未知只查原请求，不得双付。确认后各行资金状态置「付款中」。'],
     ok:'确认批量重付', okClass:'primary'};
 };
 CONFIRMS.mgRepay = no => {
   const o = MG_ALL.find(x=>x.no===no); if(!o||!o.fund) return {title:'确认',ok:'确认'};
   return {title:'立即重付',tone:'warn',lead:'按本单记录的付款主体重新发起原付款请求，<b>不再执行顺位匹配</b>（不换主体）；与定时重付任务共用订单级互斥。',
-    kv:[['订单号',o.no],['付款金额','¥ '+money(o.amt)],['付款主体（本单记录）及平台易宝户',o.fund.payerSubj+'（'+o.fund.payerAcct+'）'],['付款户余额',(typeof o.fund.payerBal==='number'?'¥ '+money(o.fund.payerBal):'—')],['收款方及收款账户',o.fund.payee+'（'+o.fund.payeeAcct+'）'],['原失败原因',o.fund.fail||'—'],['已尝试次数',(o.fund.tryCnt||0)+' 次']],
+    kv:[['订单号',o.no],['付款金额','¥ '+money(o.amt)],['付款主体（本单记录）及平台易宝户',o.fund.payerSubj+'（'+o.fund.payerAcct+'）'],['付款户余额',(typeof o.fund.payerBal==='number'?'¥ '+money(o.fund.payerBal):'—')],['收款方及收款账户',o.fund.payee+'（'+o.fund.payeeAcct+'）'],['原失败原因',o.fund.fail||'—']],
     ok:'确认重付',okClass:'primary'};
 };
 CONFIRM_ACTIONS.icYeepayOpen = id => {
@@ -12886,8 +12886,7 @@ CONFIRM_ACTIONS.deductOrderSave = () => {
 CONFIRM_ACTIONS.mgRepay = no => {
   const o = MG_ALL.find(x=>x.no===no); if(!o||!o.fund) return;
   o.fundSt = '付款中';
-  o.fund.reqNo = 'PAY'+o.no.slice(3,17)+'9'+String(100+(o.fund.tryCnt||0));
-  o.fund.tryCnt = (o.fund.tryCnt||0)+1;
+  o.fund.reqNo = 'PAY'+o.no.slice(3,17)+'9'+String(Date.now()).slice(-3);
   o.fund.fail = ''; o.fund.failTime = '—';
   document.getElementById('modal').classList.remove('on');
   showToast('已发起重付：资金状态置为「付款中」，等待易宝回调或定时查询');
@@ -12900,8 +12899,7 @@ CONFIRM_ACTIONS.mgBatchRepay = () => {
     const o = MG_ALL.find(x=>x.no===no);
     if(!o || o.fundSt!=='待付款' || !o.fund || !o.fund.fail){ skip++; return; }
     o.fundSt = '付款中';
-    o.fund.reqNo = 'PAY'+o.no.slice(3,17)+'9'+String(100+(o.fund.tryCnt||0));
-    o.fund.tryCnt = (o.fund.tryCnt||0)+1;
+    o.fund.reqNo = 'PAY'+o.no.slice(3,17)+'9'+String(Date.now()).slice(-3);
     o.fund.fail = ''; o.fund.failTime = '—';
     ok++;
   });
