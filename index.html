@@ -775,6 +775,75 @@ body.chg-surface.live-surface .body{flex:1;min-height:0;padding:0;gap:0;overflow
 .live-list-driverOil .tablewrap td{padding:10px 8px}
 .live-list-driverOil .tablewrap td.num{white-space:nowrap}
 .editbtns{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;display:flex;justify-content:center;gap:10px}
+
+/* 账户管理：后付费配置（UAT 抽屉样式）与转换弹窗展示优化 */
+.pp-root{font-family:inherit;color:#334e68}
+.pp-form-card{background:#fff;border:1px solid #e5ebf3;border-radius:20px;padding:24px 28px}
+.settings-context{padding-bottom:18px;border-bottom:1px solid #e5ebf3}
+.settings-context b{display:block;font-size:16px;color:#284767}
+.settings-context span{display:block;font-size:12px;color:#7b8da2;margin-top:4px;line-height:1.65}
+.settings-intro{margin-top:18px}
+.settings-intro b{display:block;font-size:14px;color:#304c6b}
+.settings-intro span{display:block;font-size:12px;color:#718198;line-height:1.6;margin-top:4px}
+.pp-fixed-settlement{margin:22px 0 16px}
+.pp-section-heading{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:10px}
+.pp-section-heading h3{font-size:13px;color:#355878;margin:0}
+.pp-section-heading h3 em{color:#c55260;font-style:normal}
+.pp-section-heading span{font-size:11px;color:#7b8ca2}
+.pp-fixed-settlement .settlement-note{font-size:11px;color:#7b8ca2;margin:10px 0 0;line-height:1.5}
+.pp-fixed-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pp-fixed-options button{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 16px;border:1px solid #d8e2ef;border-radius:12px;background:#fff;text-align:left;cursor:pointer;color:#3c5978}
+.pp-fixed-options button .pp-fixed-code{width:44px;height:38px;display:grid;place-items:center;border-radius:8px;font-weight:700;font-size:14px;background:#f4f7fb;color:#335476;flex:none}
+.pp-fixed-options button span{flex:1}
+.pp-fixed-options button span b{display:block;font-size:13px;color:#315273}
+.pp-fixed-options button span small{display:block;font-size:11px;color:#7f90a4;margin-top:2px}
+.pp-fixed-options button i{color:#2565c4;font-style:normal;font-weight:700;font-size:14px}
+.pp-fixed-options button.selected{border-color:#3974c9;background:#f1f6ff}
+.pp-fixed-options button.selected .pp-fixed-code{background:#2565c4;color:#fff}
+.pp-setting-row{margin-top:16px}
+.settings-rich-row b{font-size:13px;color:#2b4b6b}
+.settings-rich-row b em{color:#c55260;font-style:normal}
+.settings-rich-row small{display:block;color:#8393a8;font-size:11px;margin-top:4px}
+.settings-segments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:10px}
+.settings-segments button{padding:14px 16px;border:1px solid #d8e2ef;border-radius:12px;background:#fff;text-align:left;cursor:pointer}
+.settings-segments button b{display:block;font-size:13px;color:#334e68}
+.settings-segments button span{display:block;font-size:11px;color:#7d8da2;margin-top:4px}
+.settings-segments button.selected{border-color:#3974c9;background:#f1f6ff}
+.settings-segments button.selected b{color:#205ebc}
+.settings-auto-block{margin-top:14px;padding:16px 18px;background:#f8fbff;border:1px solid #dce8f6;border-radius:12px}
+.settings-auto-block .settings-rich-time{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.settings-auto-block .settings-rich-time b{font-size:13px;color:#334e68}
+.settings-auto-block .settings-rich-time b em{color:#c55260;font-style:normal}
+.settings-auto-block .settings-rich-time small{display:block;color:#7d8da2;font-size:11px;margin-top:2px}
+.time-select-row{display:flex;align-items:center;gap:12px}
+.auto-time-select{width:140px}
+.pp-link-btn{background:none;border:none;color:#2565c4;font-size:12px;cursor:pointer;padding:0}
+.auto-time-hint{margin:8px 0 0;font-size:11px;color:#8295ab;line-height:1.5}
+.pp-time-example{margin-top:12px;padding-top:12px;border-top:1px solid #e7eff8}
+.pp-time-example span{display:block;font-size:11px;color:#7d8ea3}
+.pp-time-example b{display:block;font-size:13px;color:#284767;margin:4px 0}
+.pp-time-example small{display:block;font-size:11px;color:#92a0b3;line-height:1.4}
+.settings-manual-note{margin-top:14px;padding:14px 16px;background:#f8fbff;border:1px solid #dce8f6;border-radius:12px}
+.settings-manual-note b{display:block;font-size:13px;color:#284767}
+.settings-manual-note span{display:block;font-size:11px;color:#7d8ea3;margin-top:4px}
+.pp-rule-preview{margin-top:18px;padding:14px 18px;background:#f6f9fc;border-radius:12px}
+.pp-rule-preview b{display:block;font-size:12px;color:#627d98}
+.pp-rule-preview p{margin:6px 0 0;font-size:12px;color:#334e68;line-height:1.5}
+.acct-stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.acct-stats.batch>div{flex:1 1 calc(50% - 5px);min-width:0}
+.acct-stats>div{flex:1 1 150px;min-width:140px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface-2)}
+.acct-stats .l{font-size:11px;color:var(--muted)}
+.acct-stats .v{font-size:20px;font-weight:650;line-height:1.45;margin-top:2px;font-variant-numeric:tabular-nums}
+.acct-stats .v small{font-size:12px;font-weight:500;color:var(--ink-2);margin-left:2px}
+.acct-stats .d{font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+.acct-scope{font-size:12.5px;line-height:1.75;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:12px}
+.acct-scope b{color:var(--ink)}
+.acct-fail{margin-top:10px;padding:10px 12px;border:1px solid #f0c7ca;background:var(--bad-soft);border-radius:8px;font-size:12px;line-height:1.65;color:var(--ink-2)}
+.acct-fail b{display:block;color:var(--bad);margin-bottom:2px}
+.acct-cfg-fields .settings-intro{margin-top:0}
+.acct-note{font-size:12px;line-height:1.7;color:var(--muted);margin:8px 0 0}
+.modal .btn[disabled],.modal .btn.off{opacity:.45;cursor:not-allowed;filter:grayscale(.15)}
+@media(max-width:640px){.pp-fixed-options,.settings-segments{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="live-alignment.css">
 
@@ -10756,6 +10825,7 @@ function closeLockEditor(force){
 }
 /* ✕ / 遮罩 / Esc 三个通用关闭入口的守卫：只在锁站配置抽屉打开时生效 */
 function requestCloseDrawer(){
+  if(window._postpaidCfg){ closePostpaidCfgDrawer(); return; }
   if(lockState){ closeLockEditor(); return; }
   showDrawer(false);
 }
@@ -12767,70 +12837,166 @@ function acctConvTable(rows, mode){
     <th style="text-align:right;padding:6px 8px">内部余额</th><th style="text-align:right;padding:6px 8px">可提现</th>
     <th style="text-align:left;padding:6px 8px">校验（余额=0）</th></tr></thead><tbody>${rows.map(r=>{
       const ok = Number(r.innerBal)===0 && Number(r.drawable)===0;
-      return `<tr><td style="padding:6px 8px;border-top:1px solid var(--line)">${r.subj}</td><td style="padding:6px 8px;border-top:1px solid var(--line)">${r.energy}</td>
+      return `<tr style="${ok?'':'background:var(--bad-soft)'}"><td style="padding:6px 8px;border-top:1px solid var(--line)">${r.subj}</td><td style="padding:6px 8px;border-top:1px solid var(--line)">${r.energy}</td>
       <td style="padding:6px 8px;border-top:1px solid var(--line);text-align:right">¥ ${money(r.innerBal)}</td>
       <td style="padding:6px 8px;border-top:1px solid var(--line);text-align:right">¥ ${money(r.drawable)}</td>
       <td style="padding:6px 8px;border-top:1px solid var(--line)"><span class="tag ${ok?'ok':'danger'}">${ok?'通过':'不通过：余额未清零'}</span></td></tr>`;
     }).join('')}</tbody></table>`;
 }
+function acctCfgInitial(post){
+  const c0=post[0]||{};
+  const h=String(c0.wdTime||'10:00').split(':')[0];
+  return {settle:c0.dType==='D+1 · 次日结算'?'D+1 · 次日结算':'D+0 · 实时结算',
+          withdraw:c0.wdWay==='自动提现'?'自动提现':'手动提现',
+          hour:Number(h)||10};
+}
+function acctCfgFieldsHTML(s, scope){
+  const isD1=s.settle==='D+1 · 次日结算', isAuto=s.withdraw==='自动提现';
+  const hh=String(s.hour||10).padStart(2,'0')+':00';
+  const settleShort=isD1?'D+1 次日结算':'D+0 实时结算';
+  return `<div class="settings-intro"><b>后结算规则</b><span>本次修改只影响尚未生成结算单的后续资金；易宝 D+0 / D+1 与银行卡在三方虚拟账户中独立维护。</span></div>
+  <div class="pp-fixed-settlement">
+    <div class="pp-section-heading"><h3>结算方式 <em>*</em></h3><span>固定两种方式</span></div>
+    <div class="pp-fixed-options" role="group" aria-label="结算方式">
+      <button type="button" class="${isD1?'':'selected'}" onclick="acctCfgSet('${scope}','settle','D+0 · 实时结算')"><span class="pp-fixed-code">D+0</span><span><b>实时结算</b><small>订单成功后实时记账结算</small></span><i>${isD1?'':'✓'}</i></button>
+      <button type="button" class="${isD1?'selected':''}" onclick="acctCfgSet('${scope}','settle','D+1 · 次日结算')"><span class="pp-fixed-code">D+1</span><span><b>次日结算</b><small>订单资金于次日结算</small></span><i>${isD1?'✓':''}</i></button>
+    </div>
+    <p class="settlement-note">结算与提现时间分别控制：D+0、D+1 均支持手动或自动提现，最早次日 01:00 可发起提现。</p>
+  </div>
+  <div class="pp-setting-row settings-rich-row">
+    <div><b>提现方式 <em>*</em></b><small>D+0、D+1 均可选择</small></div>
+    <div class="settings-segments compact">
+      <button type="button" class="${isAuto?'':'selected'}" onclick="acctCfgSet('${scope}','withdraw','手动提现')"><b>手动提现</b><span>满足时间条件后由网点公司发起</span></button>
+      <button type="button" class="${isAuto?'selected':''}" onclick="acctCfgSet('${scope}','withdraw','自动提现')"><b>自动提现</b><span>系统按计划时间自动发起</span></button>
+    </div>
+  </div>
+  ${isAuto?`<div class="settings-auto-block">
+    <div class="settings-rich-time"><div><b>自动提现时间 <em>*</em></b><small>北京时间，仅支持整点</small></div>
+      <div class="time-select-row"><select class="auto-time-select" aria-label="自动提现时间" onchange="acctCfgSetHour('${scope}',this.value)">${Array.from({length:23},(_,i)=>`<option value="${i+1}" ${i+1===Number(s.hour||10)?'selected':''}>${String(i+1).padStart(2,'0')}:00</option>`).join('')}</select>
+      <button type="button" class="pp-link-btn" onclick="acctCfgResetHour('${scope}')">恢复 10:00</button></div>
+    </div>
+    <p class="auto-time-hint">默认次日 10:00，允许 01:00–23:00 整点；系统会避开 00:00–00:59 的高峰窗口。</p>
+    <div class="pp-time-example"><span>本次自动提现安排</span><b>次日 ${hh}（北京时间）</b><small>D+0、D+1 的自动提现均从次日按设定整点发起。计划发起时间不代表银行到账时间。</small></div>
+  </div>`:`<div class="settings-manual-note"><b>最早可手动提现：次日 01:00（北京时间）</b><span>手动提现也必须满足次日 01:00 的时间门槛。</span></div>`}
+  <div class="pp-rule-preview"><b>生效后的资金路径</b><p>订单成功记账 → ${settleShort} → ${isAuto?'次日 '+hh+' 自动发起':'次日 01:00 起手动申请'} → 易宝虚拟账户出款</p></div>`;
+}
+function acctCfgSet(scope,k,v){
+  const s=scope==='cfg'?window._postpaidCfg:window._acctConv; if(!s) return;
+  s[k]=v; if(k==='withdraw'&&v==='自动提现'&&!s.hour) s.hour=10;
+  if(scope==='cfg') postpaidCfgRender(); else renderAcctConvModal();
+}
+function acctCfgSetHour(scope,v){
+  const s=scope==='cfg'?window._postpaidCfg:window._acctConv; if(!s) return;
+  s.hour=Number(v)||10;
+  if(scope==='cfg') postpaidCfgRender(); else renderAcctConvModal();
+}
+function acctCfgResetHour(scope){
+  const s=scope==='cfg'?window._postpaidCfg:window._acctConv; if(!s) return;
+  s.hour=10;
+  if(scope==='cfg') postpaidCfgRender(); else renderAcctConvModal();
+}
+
+/* —— 后付费配置：右侧抽屉，内容/文案按 UAT「修改后结算账户设置」—— */
+function postpaidCfgBody(s){
+  const post=s.post||[];
+  const subjs=[...new Set(post.map(r=>r.subj))];
+  return `<div class="pp-root"><div class="unified-settings-card postpaid-settings-rich pp-form-card">
+    <div class="settings-context">
+      <b>${s.co} · 后付费配置</b>
+      <span>网点公司维度统一设置 · 适用标准电子卡后结算账户 ${post.length} 个（涉及签约主体 ${subjs.length} 家）</span>
+      <span>签约公司：${subjs.join('、')||'—'}</span>
+    </div>
+    ${acctCfgFieldsHTML(s,'cfg')}
+  </div></div>`;
+}
+function postpaidCfgRender(){
+  const s=window._postpaidCfg; if(!s) return;
+  const main=document.getElementById('drawerMain'); const st=main.scrollTop;
+  main.innerHTML=postpaidCfgBody(s);
+  main.scrollTop=st;
+}
+function openPostpaidConfigDrawer(co){
+  const post=acctCoRows(co).filter(r=>r.attr==='标准电子卡后结算账户');
+  if(!post.length){ showToast('该网点公司暂无标准电子卡后结算账户'); return; }
+  window._postpaidCfg=Object.assign({co,post}, acctCfgInitial(post));
+  document.getElementById('drawerTitle').textContent='修改后结算账户设置';
+  document.getElementById('drawerNav').innerHTML='';
+  document.getElementById('drawerBody').classList.add('nonav');
+  document.getElementById('drawerMain').scrollTop=0;
+  postpaidCfgRender();
+  setDrawerFoot('<button type="button" class="btn primary" onclick="savePostpaidCfg()">确认保存</button><button type="button" class="btn" onclick="closePostpaidCfgDrawer()">取消</button>');
+  showDrawer(true);
+}
+function savePostpaidCfg(){
+  const s=window._postpaidCfg; if(!s) return;
+  const t=s.withdraw==='自动提现'?String(s.hour).padStart(2,'0')+':00':null;
+  s.post.forEach(r=>{ r.dType=s.settle; r.wdWay=s.withdraw; if(t) r.wdTime=t; else delete r.wdTime; });
+  closePostpaidCfgDrawer();
+  showToast(`已保存后付费配置：${s.co} 下 ${s.post.length} 个后结算账户统一为 ${s.settle} · ${s.withdraw}${t?' '+t:''}`);
+  paint();
+}
+function closePostpaidCfgDrawer(){
+  window._postpaidCfg=null;
+  resetDrawerFoot();
+  showDrawer(false);
+}
+
 function openAcctConv(mode, co){
+  if(mode==='config'){ openPostpaidConfigDrawer(co); return; }
   const rows=acctCoRows(co);
+  const post=rows.filter(r=>r.attr==='标准电子卡后结算账户');
+  window._acctConv=Object.assign({mode,co}, acctCfgInitial(post));
+  document.getElementById('modal').scrollTop=0;
+  renderAcctConvModal();
+  document.getElementById('modal').classList.add('on');
+}
+function renderAcctConvModal(){
+  const s=window._acctConv; if(!s) return;
+  const rows=acctCoRows(s.co);
   const pre=rows.filter(r=>r.attr==='标准电子卡预付账户');
   const post=rows.filter(r=>r.attr==='标准电子卡后结算账户');
   const mk=rows.filter(r=>r.attr==='撮合账户');
-  window._acctConv={mode,co};
   const card=document.getElementById('modal').querySelector('.modal-card');
   card.classList.remove('sm');
+  const mt=document.getElementById('modal'); const st=mt.scrollTop;
   let title='', body='', foot='';
-  if(mode==='postpay'){
+  if(s.mode==='postpay'){
     title='转为后付费';
     const bad=pre.filter(r=>Number(r.innerBal)!==0 || Number(r.drawable)!==0);
-    body = `<div class="banner warn"><div><b>转换范围：网点公司「${co}」</b><span class="txt">转为后付费以网点公司为维度：把该公司下<b>全部【标准电子卡预付账户】</b>（跨所有签约主体合同与能源类型）转为【标准电子卡后结算账户】，并对该公司下全部后结算账户统一设置后付费配置；撮合账户不变。<b>转为后结算后，该公司下全部后结算账户共用同一个「收款账户」（后结算收款账户与网点公司一对一，只有一个，不会新增第二个）。</b></span></div></div>
-      <dl class="kv" style="margin-top:10px">
-        <dt>转为后结算的预付账户</dt><dd><b>${pre.length}</b> 个（涉及签约主体 ${new Set(pre.map(r=>r.subj)).size} 家）</dd>
-        <dt>同步应用统一配置的既有后结算账户</dt><dd><b>${post.length}</b> 个</dd>
-        <dt>不参与转换</dt><dd>撮合账户 ${mk.length} 个（保持不变）</dd>
-      </dl>
-      <div class="sec-title" style="margin-top:14px">校验：该公司下全部预付账户余额=0</div>
-      ${acctConvTable(pre,'postpay')}
-      ${bad.length?`<div class="banner bad" style="margin-top:10px"><div><b>校验不通过，整单拦截</b><span class="txt">以下 ${bad.length} 个预付账户余额未清零，未做任何转换：<br>${bad.map(r=>`· ${r.subj} / ${r.energy}：内部余额 ¥${money(r.innerBal)}`).join('<br>')}<br>请先清空余额后再发起转为后付费。</span></div></div>`
-      :`<div class="sec-title" style="margin-top:14px">后付费配置（网点公司维度统一设置）</div>
-      <dl class="kv">
-        <dt>结算方式 *</dt><dd><label><input type="radio" name="acSettle" value="D+0 · 实时结算" checked> D+0 · 实时结算</label>&nbsp;&nbsp;<label><input type="radio" name="acSettle" value="D+1 · 次日结算"> D+1 · 次日结算</label></dd>
-        <dt>提现方式 *</dt><dd><label><input type="radio" name="acWd" value="手动提现" checked onchange="document.getElementById('acWdTimeWrap').style.display=this.value==='自动提现'?'':'none'"> 手动提现</label>&nbsp;&nbsp;<label><input type="radio" name="acWd" value="自动提现" onchange="document.getElementById('acWdTimeWrap').style.display=this.value==='自动提现'?'':'none'"> 自动提现</label>
-          <span id="acWdTimeWrap" style="display:none;margin-left:10px">自动提现时间 <select id="acWdTime">${Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')+':00').map(t=>`<option ${t==='10:00'?'selected':''}>${t}</option>`).join('')}</select></dd>
-      </dl>
-      <p class="mut" style="font-size:12px;margin-top:8px">确认后：${pre.length} 个预付账户转为标准电子卡后结算账户，${post.length} 个既有后结算账户同步为以上统一配置；该公司下所有后结算账户此次共用这一配置（修改入口：行操作「后付费配置」），并共用同一个收款账户 ${POSTPAY_RCV[co]||'—'}（与网点公司一对一）。自动提现时间限北京时间 01:00–23:00 整点。</p>`}
-      `;
+    body = `<div class="acct-stats">
+      <div><div class="l">转为后结算的预付账户</div><div class="v num">${pre.length}<small>个</small></div><div class="d">涉及签约主体 ${new Set(pre.map(r=>r.subj)).size} 家</div></div>
+      <div><div class="l">同步统一配置的既有后结算账户</div><div class="v num">${post.length}<small>个</small></div><div class="d">该公司下全部后结算账户共用同一配置</div></div>
+      <div><div class="l">不参与转换的撮合账户</div><div class="v num">${mk.length}<small>个</small></div><div class="d">保持不变</div></div>
+    </div>
+    <div class="acct-scope"><b>转换范围：</b>网点公司「${s.co}」下全部<b>标准电子卡预付账户</b>（跨签约主体、跨能源类型）→ <b>标准电子卡后结算账户</b>；既有后结算账户同步统一配置；撮合账户不变。<br><b>收款账户：</b>该公司下全部后结算账户共用同一个收款账户 <span class="mono">${POSTPAY_RCV[s.co]||'—'}</span>（与网点公司一对一）。</div>
+    <div class="sec-title">余额校验：全部预付账户（内部余额 / 可提现）均为 0</div>
+    ${acctConvTable(pre,'postpay')}
+    ${bad.length?`<div class="acct-fail"><b>校验不通过，整单拦截</b><span>${bad.length} 个预付账户余额未清零，未做任何转换；请先清空余额后再发起转为后付费。</span></div>`
+    :`<div class="sec-title" style="margin-top:16px">后付费配置（网点公司维度统一设置）</div>
+      <div class="acct-cfg-fields">${acctCfgFieldsHTML(s,'conv')}</div>
+      <p class="acct-note">确认后：${pre.length} 个预付账户转为标准电子卡后结算账户，${post.length} 个既有后结算账户同步为以上统一配置；修改入口：行操作「后付费配置」。</p>`}`;
     foot = `<button class="btn" data-mclose="1">取消</button>${bad.length?'<button class="btn primary off" disabled>确认转为后付费</button>':'<button class="btn primary" onclick="confirmAcctConv()">确认转为后付费</button>'}`;
-  } else if(mode==='config'){
-    title='后付费配置';
-    const c0=post[0]||{};
-    body = `<div class="banner warn"><div><b>后付费配置以网点公司为维度统一设置：网点公司「${co}」</b><span class="txt">保存后该公司下全部后结算账户（<b>${post.length}</b> 个）同步生效；预付账户与撮合账户不受影响。</span></div></div>
-      <dl class="kv" style="margin-top:12px">
-        <dt>结算方式 *</dt><dd><label><input type="radio" name="acSettle" value="D+0 · 实时结算" ${c0.dType==='D+1 · 次日结算'?'':'checked'}> D+0 · 实时结算</label>&nbsp;&nbsp;<label><input type="radio" name="acSettle" value="D+1 · 次日结算" ${c0.dType==='D+1 · 次日结算'?'checked':''}> D+1 · 次日结算</label></dd>
-        <dt>提现方式 *</dt><dd><label><input type="radio" name="acWd" value="手动提现" ${c0.wdWay==='自动提现'?'':'checked'} onchange="document.getElementById('acWdTimeWrap').style.display=this.value==='自动提现'?'':'none'"> 手动提现</label>&nbsp;&nbsp;<label><input type="radio" name="acWd" value="自动提现" ${c0.wdWay==='自动提现'?'checked':''} onchange="document.getElementById('acWdTimeWrap').style.display=this.value==='自动提现'?'':'none'"> 自动提现</label>
-          <span id="acWdTimeWrap" style="display:${c0.wdWay==='自动提现'?'':'none'};margin-left:10px">自动提现时间 <select id="acWdTime">${Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')+':00').map(t=>`<option ${t===(c0.wdTime||'10:00')?'selected':''}>${t}</option>`).join('')}</select></dd>
-      </dl>
-      <p class="mut" style="font-size:12px;margin-top:8px">自动提现时间限北京时间 01:00–23:00 整点。修改后该公司下全部后结算账户的「结算时效」「提现方式」列同步变化。</p>`;
-    foot = `<button class="btn" data-mclose="1">取消</button><button class="btn primary" onclick="confirmAcctConv()">保存配置</button>`;
   } else {
     title='转为预付费';
     const bad=post.filter(r=>Number(r.innerBal)!==0 || Number(r.drawable)!==0);
-    body = `<div class="banner warn"><div><b>回退范围：网点公司「${co}」</b><span class="txt">把该公司下<b>全部【标准电子卡后结算账户】</b>转为【标准电子卡预付账户】；已是预付的账户不动，撮合账户不变。回退后该公司「后付费统一配置」失效——结算时效、提现方式清为「—」，恢复为各预付账户单独维护。</span></div></div>
-      <div class="sec-title" style="margin-top:14px">校验：该公司下全部后结算账户余额=0</div>
-      ${acctConvTable(post,'prepay')}
-      ${bad.length?`<div class="banner bad" style="margin-top:10px"><div><b>校验不通过，整单拦截</b><span class="txt">以下 ${bad.length} 个后结算账户余额未清零，未做任何转换：<br>${bad.map(r=>`· ${r.subj} / ${r.energy}：内部余额 ¥${money(r.innerBal)}，可提现 ¥${money(r.drawable)}`).join('<br>')}<br>请先清空余额后再发起转为预付费。</span></div></div>`
-      :`<p class="mut" style="font-size:12px;margin-top:8px">确认后：${post.length} 个后结算账户转为标准电子卡预付账户，账户号 / 签约主体 / 能源类型不变；后付费统一配置失效（结算时效、提现方式清为「—」），恢复逐账户单独维护。</p>`}`;
+    body = `<div class="acct-stats">
+      <div><div class="l">回退的后结算账户</div><div class="v num">${post.length}<small>个</small></div><div class="d">涉及签约主体 ${new Set(post.map(r=>r.subj)).size} 家</div></div>
+      <div><div class="l">回退后账户类型</div><div class="v" style="font-size:16px">标准电子卡预付账户</div><div class="d">账户号 / 签约主体 / 能源类型不变</div></div>
+      <div><div class="l">回退后统一配置</div><div class="v" style="font-size:16px">失效</div><div class="d">结算时效 / 提现方式清「—」，恢复逐账户维护</div></div>
+    </div>
+    <div class="acct-scope"><b>回退范围：</b>网点公司「${s.co}」下全部<b>标准电子卡后结算账户</b> → <b>标准电子卡预付账户</b>；已是预付的账户不动，撮合账户不变。</div>
+    <div class="sec-title">余额校验：该公司下全部后结算账户余额=0</div>
+    ${acctConvTable(post,'prepay')}
+    ${bad.length?`<div class="acct-fail"><b>校验不通过，整单拦截</b><span>${bad.length} 个后结算账户余额未清零，未做任何转换；请先清空余额后再发起转为预付费。</span></div>`:`<p class="acct-note">确认后：${post.length} 个后结算账户转为标准电子卡预付账户；后付费统一配置失效（结算时效、提现方式清「—」），恢复逐账户单独维护。</p>`}`;
     foot = `<button class="btn" data-mclose="1">取消</button>${bad.length?'<button class="btn primary off" disabled>确认转为预付费</button>':'<button class="btn primary" onclick="confirmAcctConv()">确认转为预付费</button>'}`;
   }
   document.getElementById('modalTitle').textContent=title;
   document.getElementById('modalBody').innerHTML=body;
   document.getElementById('modalFoot').innerHTML=foot;
-  document.getElementById('modal').classList.add('on');
+  mt.scrollTop=st;
 }
 function confirmAcctConv(){
-  const {mode,co}=window._acctConv||{}; if(!mode) return;
+  const s=window._acctConv||{}; const {mode,co}=s; if(!mode) return;
   const rows=acctCoRows(co);
   const pre=rows.filter(r=>r.attr==='标准电子卡预付账户'), post=rows.filter(r=>r.attr==='标准电子卡后结算账户');
   if(mode==='prepay'){
@@ -12839,13 +13005,11 @@ function confirmAcctConv(){
     post.forEach(r=>{ r.attr='标准电子卡预付账户'; r.dType='—'; r.wdWay='—'; delete r.wdTime; });
     document.getElementById('modal').classList.remove('on');
     showToast(`已转为预付费：${post.length} 个后结算账户转为预付账户，后付费统一配置已失效，恢复逐账户维护`);
-    paint(); return;
+    window._acctConv=null; paint(); return;
   }
-  const sd=document.querySelector('#modalBody input[name="acSettle"]:checked');
-  const wd=document.querySelector('#modalBody input[name="acWd"]:checked');
-  if(!sd||!wd){ showToast('请选择结算方式与提现方式'); return; }
-  const d=sd.value, w=wd.value;
-  const t=w==='自动提现' ? (document.getElementById('acWdTime')?.value||'10:00') : null;
+  const d=s.settle, w=s.withdraw;
+  if(!d||!w){ showToast('请选择结算方式与提现方式'); return; }
+  const t=w==='自动提现' ? String(s.hour||10).padStart(2,'0')+':00' : null;
   if(mode==='postpay'){
     const bad=pre.filter(r=>Number(r.innerBal)!==0 || Number(r.drawable)!==0);
     if(bad.length){ showToast('校验不通过：存在余额未清零的预付账户'); return; }
@@ -12853,13 +13017,7 @@ function confirmAcctConv(){
     post.forEach(r=>{ r.dType=d; r.wdWay=w; if(t) r.wdTime=t; else delete r.wdTime; });
     document.getElementById('modal').classList.remove('on');
     showToast(`已转为后付费：${pre.length} 个预付账户转为后结算账户，${post.length} 个既有后结算账户同步统一配置（${d} · ${w}${t?' '+t:''}）`);
-    paint(); return;
-  }
-  if(mode==='config'){
-    post.forEach(r=>{ r.dType=d; r.wdWay=w; if(t) r.wdTime=t; else delete r.wdTime; });
-    document.getElementById('modal').classList.remove('on');
-    showToast(`已保存后付费配置：${co} 下 ${post.length} 个后结算账户统一为 ${d} · ${w}${t?' '+t:''}`);
-    paint();
+    window._acctConv=null; paint(); return;
   }
 }
 
@@ -12884,10 +13042,16 @@ CONFIRMS.mgBatchRepay = () => {
   const rows = nos.map(no=>MG_ALL.find(x=>x.no===no)).filter(Boolean);
   const payable = rows.filter(o=>o.fundSt==='待付款' && o.fund && o.fund.fail);
   const total = payable.reduce((sum,o)=>sum+o.amt,0);
-  return {title:'批量再次支付', tone:'warn', lead:`已勾选 ${nos.length} 笔，其中可重付 ${payable.length} 笔（金额合计 ¥${money(total)}）；其余 ${nos.length-payable.length} 笔将跳过（非「待付款且最近一次尝试明确失败」行）。`,
-    kv:[['勾选订单', nos.length+' 笔'],['可重付', payable.length+' 笔 · ¥'+money(total)],['将跳过', (nos.length-payable.length)+' 笔']],
-    list:['逐笔校验：订单仍应付、无退款冲突、金额与收付款户未被篡改、付款户实时余额足额（按各单记录的付款主体，不再顺位匹配）；不满足的跳过、本轮不发起请求。','与定时重付任务共用订单级互斥：被任务抢占的跳过、不发第二笔请求。','结果未知只查原请求，不得双付。确认后各行资金状态置「付款中」。'],
-    ok:'确认批量重付', okClass:'primary'};
+  const skipped = nos.length - payable.length;
+  return {title:'批量再次支付', ok:'确认批量重付', okClass:'primary',
+    body:`<div class="acct-stats batch">
+      <div><div class="l">已勾选</div><div class="v num">${nos.length}<small>笔</small></div></div>
+      <div><div class="l">可重付</div><div class="v num" style="color:var(--brand-ink)">${payable.length}<small>笔</small></div></div>
+      <div><div class="l">金额合计</div><div class="v num" style="color:var(--oil)">¥ ${money(total)}</div></div>
+      <div><div class="l">将跳过</div><div class="v num"${skipped?' style="color:var(--warn)"':''}>${skipped}<small>笔</small></div></div>
+    </div>
+    <div class="acct-scope"><b>逐笔校验</b><br>订单仍应付 · 无退款冲突、金额与收付款户未被篡改 · 账户可用、付款户实时余额足额（按各单记录的付款主体，不再顺位匹配）· 与定时重付任务订单级互斥</div>
+    <p class="acct-note"><b>执行口径：</b>不满足的跳过、本轮不发起请求；结果未知只查原请求、不得双付；确认后可重付行资金状态置「付款中」。</p>`};
 };
 CONFIRMS.mgRepay = no => {
   const o = MG_ALL.find(x=>x.no===no); if(!o||!o.fund) return {title:'确认',ok:'确认'};
