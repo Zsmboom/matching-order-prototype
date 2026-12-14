@@ -840,6 +840,13 @@ body.chg-surface.live-surface .body{flex:1;min-height:0;padding:0;gap:0;overflow
 .acct-scope b{color:var(--ink)}
 .acct-fail{margin-top:10px;padding:10px 12px;border:1px solid #f0c7ca;background:var(--bad-soft);border-radius:8px;font-size:12px;line-height:1.65;color:var(--ink-2)}
 .acct-fail b{display:block;color:var(--bad);margin-bottom:2px}
+.acct-groups{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.acct-group{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.acct-group-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.acct-group-h .name{font-size:13px;font-weight:600;color:var(--ink)}
+.acct-group-h .acct{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.acct-group-m{display:flex;gap:18px;margin-top:8px;font-size:12px;color:var(--muted)}
+.acct-group-m b{color:var(--ink);font-weight:600}
 .acct-cfg-fields .settings-intro{margin-top:0}
 .acct-note{font-size:12px;line-height:1.7;color:var(--muted);margin:8px 0 0}
 .modal .btn[disabled],.modal .btn.off{opacity:.45;cursor:not-allowed;filter:grayscale(.15)}
@@ -13034,23 +13041,39 @@ CONFIRMS.deductOrderSave = () => ({title:'确认保存扣款顺序',tone:'warn',
 function openBatchRepay(){
   const nos = [...document.querySelectorAll('.row-check:checked')].map(c=>c.dataset.no).filter(Boolean);
   if(!nos.length){ showToast('请先勾选需要重付的订单（仅「待付款且明确失败」行可勾选）'); return; }
+  const payable = nos.map(no=>MG_ALL.find(x=>x.no===no)).filter(o=>o && o.fundSt==='待付款' && o.fund && o.fund.fail);
+  if(!payable.length){ showToast('勾选的订单中没有可重付订单（仅「待付款且最近一次尝试明确失败未扣款」可再次支付）'); return; }
+  window._mgBatchNos = payable.map(o=>o.no);
   openConfirm('mgBatchRepay');
 }
 CONFIRMS.mgBatchRepay = () => {
-  const nos = [...document.querySelectorAll('.row-check:checked')].map(c=>c.dataset.no).filter(Boolean);
-  window._mgBatchNos = nos;
+  const nos = window._mgBatchNos || [];
   const rows = nos.map(no=>MG_ALL.find(x=>x.no===no)).filter(Boolean);
   const payable = rows.filter(o=>o.fundSt==='待付款' && o.fund && o.fund.fail);
   const total = payable.reduce((sum,o)=>sum+o.amt,0);
-  const skipped = nos.length - payable.length;
+  const groups = [];
+  payable.forEach(o=>{
+    const k = (o.fund.payerSubj||'')+'\u0001'+(o.fund.payerAcct||'');
+    let g = groups.find(x=>x.k===k);
+    if(!g){
+      g = {k, subj:o.fund.payerSubj||'—', acct:o.fund.payerAcct||'—',
+           type:o.fund.payerSubjType||(o.coType==='网货主体'?'网货主体':'万油通主体'), n:0, amt:0};
+      groups.push(g);
+    }
+    g.n++; g.amt += o.amt;
+  });
   return {title:'批量再次支付', ok:'确认批量重付', okClass:'primary',
-    body:`<div class="acct-stats batch">
-      <div><div class="l">已勾选</div><div class="v num">${nos.length}<small>笔</small></div></div>
-      <div><div class="l">可重付</div><div class="v num" style="color:var(--brand-ink)">${payable.length}<small>笔</small></div></div>
+    body:`<div class="acct-stats">
+      <div><div class="l">可重付订单</div><div class="v num">${payable.length}<small>笔</small></div></div>
       <div><div class="l">金额合计</div><div class="v num" style="color:var(--oil)">¥ ${money(total)}</div></div>
-      <div><div class="l">将跳过</div><div class="v num"${skipped?' style="color:var(--warn)"':''}>${skipped}<small>笔</small></div></div>
+      <div><div class="l">支付方账户</div><div class="v num">${groups.length}<small>个</small></div></div>
     </div>
-    <div class="acct-scope"><b>逐笔校验</b><br>订单仍应付 · 无退款冲突、金额与收付款户未被篡改 · 账户可用、付款户实时余额足额（按各单记录的付款主体，不再顺位匹配）· 与定时重付任务订单级互斥</div>
+    <div class="sec-title" style="margin-top:14px">按支付方账户汇总</div>
+    <div class="acct-groups">${groups.map(g=>`<div class="acct-group">
+      <div class="acct-group-h">${g.type==='网货主体'?'<span class="tag o">网货主体</span>':'<span class="tag b">万油通主体</span>'}<span class="name">${g.subj}</span><span class="acct mono">${g.acct}</span></div>
+      <div class="acct-group-m"><span>可重付 <b>${g.n}</b> 笔</span><span>金额合计 <b>¥ ${money(g.amt)}</b></span></div>
+    </div>`).join('')}</div>
+    <div class="acct-scope" style="margin-top:12px"><b>逐笔校验</b><br>订单仍应付 · 无退款冲突、金额与收付款户未被篡改 · 账户可用、付款户实时余额足额（按各单记录的付款主体，不再顺位匹配）· 与定时重付任务订单级互斥</div>
     <p class="acct-note"><b>执行口径：</b>不满足的跳过、本轮不发起请求；结果未知只查原请求、不得双付；确认后可重付行资金状态置「付款中」。</p>`};
 };
 CONFIRMS.mgRepay = no => {
@@ -13097,7 +13120,7 @@ CONFIRM_ACTIONS.mgBatchRepay = () => {
   });
   document.querySelectorAll('.row-check:checked').forEach(c=>c.checked=false);
   document.getElementById('modal').classList.remove('on');
-  showToast(`批量再次支付：成功发起 ${ok} 笔（资金状态置「付款中」）；跳过 ${skip} 笔（非可重付行）`);
+  showToast(`批量再次支付：成功发起 ${ok} 笔（资金状态置「付款中」）`+(skip?`；跳过 ${skip} 笔（非可重付行）`:''));
   paint();
 };
 /* ---- 事件委托（后结算域自有 data 属性，独立监听不影响既有委托） ---- */
