@@ -2394,6 +2394,7 @@ document.addEventListener('click', e=>{
   const cd = e.target.closest('[data-cdetail]'); if(cd){ openCOrder(cd.dataset.cdetail); return; }
   const ci = e.target.closest('[data-capply-detail]'); if(ci){ openCInvApply(ci.dataset.capplyDetail); return; }
   const t = e.target.closest('[data-drawer]');   if(t){ openSimple(t.dataset.drawer, t.dataset.key); return; }
+  const acx = e.target.closest('[data-acctconv]'); if(acx){ openAcctConv(acx.dataset.acctconv, acx.dataset.key); return; }
   const m = e.target.closest('[data-modal]');    if(m){ if(m.classList.contains('off')) return;
                                                         if(m.dataset.wdAcct) window._wdAcct = m.dataset.wdAcct;
                                                         openModal(m.dataset.modal); return; }
@@ -12458,20 +12459,25 @@ const POSTPAY_ACCTS = [
   /* 2026-12-11 用户定：本页账户属性三值穷举（撮合 / 标准电子卡预付 / 标准电子卡后结算）——补撮合与预付账户演示 */
   {no:'PA202610200001', co:'多主体测试公司', energy:'柴油', subj:'江苏乾鑫物流管理有限公司', subjType:'万油通主体', attr:'撮合账户', st:'启用', dType:'—', wdWay:'—', innerBal:15600.00, drawable:15600.00, effTime:'2026-10-20 09:12:03'},
   {no:'PA202611120001', co:'辽宁仁翊能源有限公司', energy:'混合能源', subj:'万联易达物流科技有限公司', subjType:'网货主体', attr:'撮合账户', st:'启用', dType:'—', wdWay:'—', innerBal:420.80, drawable:420.80, effTime:'2026-11-12 16:40:28'},
-  {no:'PA202610180001', co:'多主体测试公司', energy:'柴油', subj:'国硕（西安）供应链有限公司', subjType:'万油通主体', attr:'标准电子卡预付账户', st:'启用', dType:'—', wdWay:'—', innerBal:2300.00, drawable:2300.00, effTime:'2026-10-18 11:05:47'},
+  {no:'PA202610180001', co:'多主体测试公司', energy:'柴油', subj:'国硕（西安）供应链有限公司', subjType:'万油通主体', attr:'标准电子卡预付账户', st:'启用', dType:'—', wdWay:'—', innerBal:0.00, drawable:0.00, effTime:'2026-10-18 11:05:47'},
+  {no:'PA202611180001', co:'多主体测试公司', energy:'天然气', subj:'万联易达物流科技有限公司', subjType:'网货主体', attr:'标准电子卡预付账户', st:'启用', dType:'—', wdWay:'—', innerBal:0.00, drawable:0.00, effTime:'2026-11-18 10:20:07'},
+  {no:'PA202611180002', co:'多主体测试公司', energy:'混合能源', subj:'江苏乾鑫物流管理有限公司', subjType:'万油通主体', attr:'标准电子卡预付账户', st:'启用', dType:'—', wdWay:'—', innerBal:0.00, drawable:0.00, effTime:'2026-11-18 10:24:31'},
   {no:'PA202612030001', co:'太原石化经销有限公司', energy:'天然气', subj:'天津网络货运供应链有限公司', subjType:'网货主体', attr:'标准电子卡预付账户', st:'停用', dType:'—', wdWay:'—', innerBal:0.00, drawable:0.00, effTime:'2026-12-03 09:33:15'},
+  {no:'PA202611100002', co:'太原石化经销有限公司', energy:'柴油', subj:'太原万联易达供应链管理有限公司霍林郭勒分公司', subjType:'万油通主体', attr:'标准电子卡预付账户', st:'启用', dType:'—', wdWay:'—', innerBal:460.00, drawable:460.00, effTime:'2026-11-10 15:20:02'},
   {no:'PA202610150001', co:'多主体测试公司', energy:'柴油', subj:'江苏乾鑫物流管理有限公司', subjType:'万油通主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:3200.00, drawable:2800.00, share:'已绑定', shareAcct:'AC2110…410000007', effTime:'2026-10-15 10:22:31', attr:'标准电子卡后结算账户'},
-  {no:'PA202610150002', co:'多主体测试公司', energy:'天然气', subj:'国硕（西安）供应链有限公司', subjType:'万油通主体', st:'启用', dType:'D+1 · 次日结算', wdWay:'自动提现', wdTime:'10:00', innerBal:1150.00, drawable:1150.00, share:'已绑定', shareAcct:'AC2110…410000007', effTime:'2026-10-15 14:08:56', attr:'标准电子卡后结算账户'},
+  {no:'PA202610150002', co:'多主体测试公司', energy:'天然气', subj:'国硕（西安）供应链有限公司', subjType:'万油通主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:1150.00, drawable:1150.00, share:'已绑定', shareAcct:'AC2110…410000007', effTime:'2026-10-15 14:08:56', attr:'标准电子卡后结算账户'},
   {no:'PA202611010001', co:'辽宁仁翊能源有限公司', energy:'混合能源', subj:'江苏乾鑫物流管理有限公司', subjType:'万油通主体', st:'启用', dType:'D+1 · 次日结算', wdWay:'手动提现', innerBal:980.50, drawable:980.50, share:'已绑定', shareAcct:'AC2110…410000011', effTime:'2026-11-01 19:30:12', attr:'标准电子卡后结算账户'},
-  {no:'PA202611200001', co:'多主体测试公司', energy:'柴油', subj:'万联易达物流科技有限公司', subjType:'网货主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'自动提现', wdTime:'02:00', innerBal:8000.00, drawable:6500.00, share:'已绑定', shareAcct:'AC2110…410000007', effTime:'2026-11-20 11:15:40', attr:'标准电子卡后结算账户'},
+  {no:'PA202611200001', co:'多主体测试公司', energy:'柴油', subj:'万联易达物流科技有限公司', subjType:'网货主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:8000.00, drawable:6500.00, share:'已绑定', shareAcct:'AC2110…410000007', effTime:'2026-11-20 11:15:40', attr:'标准电子卡后结算账户'},
   {no:'PA202611200002', co:'太原石化经销有限公司', energy:'柴油', subj:'万联易达物流科技有限公司', subjType:'网货主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:460.00, drawable:460.00, share:'已绑定', shareAcct:'AC2110…410000012', effTime:'2026-11-20 16:42:08', attr:'标准电子卡后结算账户'},
   {no:'PA202611250001', co:'沈阳新民石化有限公司', energy:'柴油', subj:'万联易达物流科技有限公司', subjType:'网货主体', st:'停用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:0.00, drawable:0.00, share:'未绑定', shareAcct:'—', effTime:'2026-11-25 09:40:12', attr:'标准电子卡后结算账户'},
   {no:'PA202611020001', co:'中石化辽宁石油分公司', energy:'柴油', subj:'太原万联易达供应链管理有限公司霍林郭勒分公司', subjType:'万油通主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'自动提现', wdTime:'23:00', innerBal:10500.00, drawable:9000.00, share:'已绑定', shareAcct:'AC2110…410000015', effTime:'2026-11-02 10:05:33', attr:'标准电子卡后结算账户'},
   {no:'PA202611100001', co:'太原石化经销有限公司', energy:'柴油', subj:'太原万联易达供应链管理有限公司霍林郭勒分公司', subjType:'万油通主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:3500.00, drawable:2100.00, share:'已绑定', shareAcct:'AC2110…410000012', effTime:'2026-11-10 15:26:47', attr:'标准电子卡后结算账户'},
-  {no:'PA202611150001', co:'辽宁仁翊能源有限公司', energy:'天然气', subj:'国硕（西安）供应链有限公司', subjType:'万油通主体', st:'启用', dType:'D+1 · 次日结算', wdWay:'自动提现', wdTime:'10:00', innerBal:520.00, drawable:520.00, share:'已绑定', shareAcct:'AC2110…410000011', effTime:'2026-11-15 09:18:25', attr:'标准电子卡后结算账户'},
-  {no:'PA202612010001', co:'沈阳新民石化有限公司', energy:'柴油', subj:'太原万联易达供应链管理有限公司霍林郭勒分公司', subjType:'万油通主体', st:'停用', dType:'D+1 · 次日结算', wdWay:'手动提现', innerBal:180.00, drawable:0.00, share:'收款账户停用', shareAcct:'AC2110…410000016', effTime:'2026-12-01 14:31:19', attr:'标准电子卡后结算账户'},
-  {no:'PA202612050001', co:'中石化辽宁石油分公司', energy:'天然气', subj:'万联易达物流科技有限公司', subjType:'网货主体', st:'启用', dType:'D+1 · 次日结算', wdWay:'手动提现', innerBal:0.00, drawable:0.00, share:'已绑定', shareAcct:'AC2110…410000015', effTime:'2026-12-05 17:20:03', attr:'标准电子卡后结算账户'},
+  {no:'PA202611150001', co:'辽宁仁翊能源有限公司', energy:'天然气', subj:'国硕（西安）供应链有限公司', subjType:'万油通主体', st:'启用', dType:'D+1 · 次日结算', wdWay:'手动提现', innerBal:520.00, drawable:520.00, share:'已绑定', shareAcct:'AC2110…410000011', effTime:'2026-11-15 09:18:25', attr:'标准电子卡后结算账户'},
+  {no:'PA202612010001', co:'沈阳新民石化有限公司', energy:'柴油', subj:'太原万联易达供应链管理有限公司霍林郭勒分公司', subjType:'万油通主体', st:'停用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:180.00, drawable:0.00, share:'收款账户停用', shareAcct:'AC2110…410000016', effTime:'2026-12-01 14:31:19', attr:'标准电子卡后结算账户'},
+  {no:'PA202612050001', co:'中石化辽宁石油分公司', energy:'天然气', subj:'万联易达物流科技有限公司', subjType:'网货主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'自动提现', wdTime:'23:00', innerBal:0.00, drawable:0.00, share:'已绑定', shareAcct:'AC2110…410000015', effTime:'2026-12-05 17:20:03', attr:'标准电子卡后结算账户'},
   {no:'PA202612070001', co:'太原石化经销有限公司', energy:'天然气', subj:'天津网络货运供应链有限公司', subjType:'网货主体', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:0.00, drawable:0.00, share:'收款账户停用', shareAcct:'—', effTime:'2026-12-07 10:11:52', attr:'标准电子卡后结算账户'},
+  {no:'PA202612100001', co:'测试网点公司-电子卡', energy:'柴油', subj:'国硕（西安）供应链有限公司', subjType:'万油通主体', attr:'标准电子卡后结算账户', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:0.00, drawable:0.00, effTime:'2026-12-10 09:12:08'},
+  {no:'PA202612100002', co:'测试网点公司-电子卡', energy:'天然气', subj:'万联易达物流科技有限公司', subjType:'网货主体', attr:'标准电子卡后结算账户', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:0.00, drawable:0.00, effTime:'2026-12-10 09:12:08'}
 ];
 const POSTPAY_COLS = regCols('postpayEnergyAccounts', [
   {k:'no', t:'能源账户号', w:'130px', cls:'mono', td:r=>r.no},
@@ -12485,7 +12491,7 @@ const POSTPAY_COLS = regCols('postpayEnergyAccounts', [
   {k:'wdWay', t:'提现方式', w:'96px', help:'wdWay', td:r=>r.wdWay+(r.wdTime?`<div class="t2">${r.wdTime}</div>`:'')},
   {k:'st', t:'启用状态', w:'112px', td:r=>swTag(r.st==='启用')},
   {k:'effTime', t:'生效时间', w:'150px', cls:'mono', td:r=>r.effTime},
-  {k:'ops', t:'操作', w:'90px', cls:'acts', td:r=>`<button data-drawer="postpayAcct" data-key="${r.no}">详情</button>`}
+  {k:'ops', t:'操作', w:'200px', cls:'acts acts-wrap', td:r=>{ const pre=r.attr==='标准电子卡预付账户', post=r.attr==='标准电子卡后结算账户'; return `<span class="btn-group"><button data-drawer="postpayAcct" data-key="${r.no}">详情</button>${pre?`<button data-acctconv="postpay" data-key="${r.co}">转为后付费</button>`:''}${post?`<button data-acctconv="config" data-key="${r.co}">后付费配置</button><button data-acctconv="prepay" data-key="${r.co}">转为预付费</button>`:''}</span>`; }}
 ]);
 VIEWS.postpayEnergyAccounts = () => `
   <div class="card">
@@ -12709,6 +12715,114 @@ postpayAcct: (key)=>{
   </div></div>`;
 },
 };
+
+/* ============ 账户管理 · 转为后付费 / 后付费配置 / 转为预付费（2026-12-14 新增） ============
+   规则：以网点公司为维度——转为后付费＝把该公司下全部【标准电子卡预付账户】转为【标准电子卡后结算账户】，
+   并对该公司下全部后结算账户统一设置后付费配置；校验该公司下全部预付账户余额=0，任一不满足整单拦截并列明细。
+   转为预付费＝同口径校验该公司下全部后结算账户余额=0 后整体回退为预付账户，后付费统一配置失效（恢复逐账户）。 */
+function acctCoRows(co){ return POSTPAY_ACCTS.filter(r=>r.co===co); }
+function acctConvTable(rows, mode){
+  const col = mode==='prepay' ? '可提现' : '';
+  return `<table style="width:100%;border-collapse:collapse;font-size:12px;margin-top:8px"><thead><tr>
+    <th style="text-align:left;padding:6px 8px">签约主体</th><th style="text-align:left;padding:6px 8px">能源</th>
+    <th style="text-align:right;padding:6px 8px">内部余额</th><th style="text-align:right;padding:6px 8px">可提现</th>
+    <th style="text-align:left;padding:6px 8px">校验（余额=0）</th></tr></thead><tbody>${rows.map(r=>{
+      const ok = Number(r.innerBal)===0 && Number(r.drawable)===0;
+      return `<tr><td style="padding:6px 8px;border-top:1px solid var(--line)">${r.subj}</td><td style="padding:6px 8px;border-top:1px solid var(--line)">${r.energy}</td>
+      <td style="padding:6px 8px;border-top:1px solid var(--line);text-align:right">¥ ${money(r.innerBal)}</td>
+      <td style="padding:6px 8px;border-top:1px solid var(--line);text-align:right">¥ ${money(r.drawable)}</td>
+      <td style="padding:6px 8px;border-top:1px solid var(--line)"><span class="tag ${ok?'ok':'danger'}">${ok?'通过':'不通过：余额未清零'}</span></td></tr>`;
+    }).join('')}</tbody></table>`;
+}
+function openAcctConv(mode, co){
+  const rows=acctCoRows(co);
+  const pre=rows.filter(r=>r.attr==='标准电子卡预付账户');
+  const post=rows.filter(r=>r.attr==='标准电子卡后结算账户');
+  const mk=rows.filter(r=>r.attr==='撮合账户');
+  window._acctConv={mode,co};
+  const card=document.getElementById('modal').querySelector('.modal-card');
+  card.classList.remove('sm');
+  let title='', body='', foot='';
+  if(mode==='postpay'){
+    title='转为后付费';
+    const bad=pre.filter(r=>Number(r.innerBal)!==0 || Number(r.drawable)!==0);
+    body = `<div class="banner warn"><div><b>转换范围：网点公司「${co}」</b><span class="txt">转为后付费以网点公司为维度：把该公司下<b>全部【标准电子卡预付账户】</b>（跨所有签约主体合同与能源类型）转为【标准电子卡后结算账户】，并对该公司下全部后结算账户统一设置后付费配置；撮合账户不变。</span></div></div>
+      <dl class="kv" style="margin-top:10px">
+        <dt>转为后结算的预付账户</dt><dd><b>${pre.length}</b> 个（涉及签约主体 ${new Set(pre.map(r=>r.subj)).size} 家）</dd>
+        <dt>同步应用统一配置的既有后结算账户</dt><dd><b>${post.length}</b> 个</dd>
+        <dt>不参与转换</dt><dd>撮合账户 ${mk.length} 个（保持不变）</dd>
+      </dl>
+      <div class="sec-title" style="margin-top:14px">校验：该公司下全部预付账户余额=0</div>
+      ${acctConvTable(pre,'postpay')}
+      ${bad.length?`<div class="banner bad" style="margin-top:10px"><div><b>校验不通过，整单拦截</b><span class="txt">以下 ${bad.length} 个预付账户余额未清零，未做任何转换：<br>${bad.map(r=>`· ${r.subj} / ${r.energy}：内部余额 ¥${money(r.innerBal)}`).join('<br>')}<br>请先清空余额后再发起转为后付费。</span></div></div>`
+      :`<div class="sec-title" style="margin-top:14px">后付费配置（网点公司维度统一设置）</div>
+      <dl class="kv">
+        <dt>结算方式 *</dt><dd><label><input type="radio" name="acSettle" value="D+0 · 实时结算" checked> D+0 · 实时结算</label>&nbsp;&nbsp;<label><input type="radio" name="acSettle" value="D+1 · 次日结算"> D+1 · 次日结算</label></dd>
+        <dt>提现方式 *</dt><dd><label><input type="radio" name="acWd" value="手动提现" checked onchange="document.getElementById('acWdTimeWrap').style.display=this.value==='自动提现'?'':'none'"> 手动提现</label>&nbsp;&nbsp;<label><input type="radio" name="acWd" value="自动提现" onchange="document.getElementById('acWdTimeWrap').style.display=this.value==='自动提现'?'':'none'"> 自动提现</label>
+          <span id="acWdTimeWrap" style="display:none;margin-left:10px">自动提现时间 <select id="acWdTime">${Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')+':00').map(t=>`<option ${t==='10:00'?'selected':''}>${t}</option>`).join('')}</select></dd>
+      </dl>
+      <p class="mut" style="font-size:12px;margin-top:8px">确认后：${pre.length} 个预付账户转为标准电子卡后结算账户，${post.length} 个既有后结算账户同步为以上统一配置；该公司下所有后结算账户此后共用这一配置（修改入口：行操作「后付费配置」）。自动提现时间限北京时间 01:00–23:00 整点。</p>`}
+      `;
+    foot = `<button class="btn" data-mclose="1">取消</button>${bad.length?'<button class="btn primary off" disabled>确认转为后付费</button>':'<button class="btn primary" onclick="confirmAcctConv()">确认转为后付费</button>'}`;
+  } else if(mode==='config'){
+    title='后付费配置';
+    const c0=post[0]||{};
+    body = `<div class="banner warn"><div><b>后付费配置以网点公司为维度统一设置：网点公司「${co}」</b><span class="txt">保存后该公司下全部后结算账户（<b>${post.length}</b> 个）同步生效；预付账户与撮合账户不受影响。</span></div></div>
+      <dl class="kv" style="margin-top:12px">
+        <dt>结算方式 *</dt><dd><label><input type="radio" name="acSettle" value="D+0 · 实时结算" ${c0.dType==='D+1 · 次日结算'?'':'checked'}> D+0 · 实时结算</label>&nbsp;&nbsp;<label><input type="radio" name="acSettle" value="D+1 · 次日结算" ${c0.dType==='D+1 · 次日结算'?'checked':''}> D+1 · 次日结算</label></dd>
+        <dt>提现方式 *</dt><dd><label><input type="radio" name="acWd" value="手动提现" ${c0.wdWay==='自动提现'?'':'checked'} onchange="document.getElementById('acWdTimeWrap').style.display=this.value==='自动提现'?'':'none'"> 手动提现</label>&nbsp;&nbsp;<label><input type="radio" name="acWd" value="自动提现" ${c0.wdWay==='自动提现'?'checked':''} onchange="document.getElementById('acWdTimeWrap').style.display=this.value==='自动提现'?'':'none'"> 自动提现</label>
+          <span id="acWdTimeWrap" style="display:${c0.wdWay==='自动提现'?'':'none'};margin-left:10px">自动提现时间 <select id="acWdTime">${Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')+':00').map(t=>`<option ${t===(c0.wdTime||'10:00')?'selected':''}>${t}</option>`).join('')}</select></dd>
+      </dl>
+      <p class="mut" style="font-size:12px;margin-top:8px">自动提现时间限北京时间 01:00–23:00 整点。修改后该公司下全部后结算账户的「结算时效」「提现方式」列同步变化。</p>`;
+    foot = `<button class="btn" data-mclose="1">取消</button><button class="btn primary" onclick="confirmAcctConv()">保存配置</button>`;
+  } else {
+    title='转为预付费';
+    const bad=post.filter(r=>Number(r.innerBal)!==0 || Number(r.drawable)!==0);
+    body = `<div class="banner warn"><div><b>回退范围：网点公司「${co}」</b><span class="txt">把该公司下<b>全部【标准电子卡后结算账户】</b>转为【标准电子卡预付账户】；已是预付的账户不动，撮合账户不变。回退后该公司「后付费统一配置」失效——结算时效、提现方式清为「—」，恢复为各预付账户单独维护。</span></div></div>
+      <div class="sec-title" style="margin-top:14px">校验：该公司下全部后结算账户余额=0</div>
+      ${acctConvTable(post,'prepay')}
+      ${bad.length?`<div class="banner bad" style="margin-top:10px"><div><b>校验不通过，整单拦截</b><span class="txt">以下 ${bad.length} 个后结算账户余额未清零，未做任何转换：<br>${bad.map(r=>`· ${r.subj} / ${r.energy}：内部余额 ¥${money(r.innerBal)}，可提现 ¥${money(r.drawable)}`).join('<br>')}<br>请先清空余额后再发起转为预付费。</span></div></div>`
+      :`<p class="mut" style="font-size:12px;margin-top:8px">确认后：${post.length} 个后结算账户转为标准电子卡预付账户，账户号 / 签约主体 / 能源类型不变；后付费统一配置失效（结算时效、提现方式清为「—」），恢复逐账户单独维护。</p>`}`;
+    foot = `<button class="btn" data-mclose="1">取消</button>${bad.length?'<button class="btn primary off" disabled>确认转为预付费</button>':'<button class="btn primary" onclick="confirmAcctConv()">确认转为预付费</button>'}`;
+  }
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalBody').innerHTML=body;
+  document.getElementById('modalFoot').innerHTML=foot;
+  document.getElementById('modal').classList.add('on');
+}
+function confirmAcctConv(){
+  const {mode,co}=window._acctConv||{}; if(!mode) return;
+  const rows=acctCoRows(co);
+  const pre=rows.filter(r=>r.attr==='标准电子卡预付账户'), post=rows.filter(r=>r.attr==='标准电子卡后结算账户');
+  if(mode==='prepay'){
+    const bad=post.filter(r=>Number(r.innerBal)!==0 || Number(r.drawable)!==0);
+    if(bad.length){ showToast('校验不通过：存在余额未清零的后结算账户'); return; }
+    post.forEach(r=>{ r.attr='标准电子卡预付账户'; r.dType='—'; r.wdWay='—'; delete r.wdTime; });
+    document.getElementById('modal').classList.remove('on');
+    showToast(`已转为预付费：${post.length} 个后结算账户转为预付账户，后付费统一配置已失效，恢复逐账户维护`);
+    paint(); return;
+  }
+  const sd=document.querySelector('#modalBody input[name="acSettle"]:checked');
+  const wd=document.querySelector('#modalBody input[name="acWd"]:checked');
+  if(!sd||!wd){ showToast('请选择结算方式与提现方式'); return; }
+  const d=sd.value, w=wd.value;
+  const t=w==='自动提现' ? (document.getElementById('acWdTime')?.value||'10:00') : null;
+  if(mode==='postpay'){
+    const bad=pre.filter(r=>Number(r.innerBal)!==0 || Number(r.drawable)!==0);
+    if(bad.length){ showToast('校验不通过：存在余额未清零的预付账户'); return; }
+    pre.forEach(r=>{ r.attr='标准电子卡后结算账户'; r.dType=d; r.wdWay=w; if(t) r.wdTime=t; else delete r.wdTime; });
+    post.forEach(r=>{ r.dType=d; r.wdWay=w; if(t) r.wdTime=t; else delete r.wdTime; });
+    document.getElementById('modal').classList.remove('on');
+    showToast(`已转为后付费：${pre.length} 个预付账户转为后结算账户，${post.length} 个既有后结算账户同步统一配置（${d} · ${w}${t?' '+t:''}）`);
+    paint(); return;
+  }
+  if(mode==='config'){
+    post.forEach(r=>{ r.dType=d; r.wdWay=w; if(t) r.wdTime=t; else delete r.wdTime; });
+    document.getElementById('modal').classList.remove('on');
+    showToast(`已保存后付费配置：${co} 下 ${post.length} 个后结算账户统一为 ${d} · ${w}${t?' '+t:''}`);
+    paint();
+  }
+}
 
 /* ---- 二次确认弹窗与确认动作（后结算域；CONFIRMS/CONFIRM_ACTIONS 均已在本块之前声明） ---- */
 CONFIRMS.icYeepayOpen = id => {
