@@ -3711,6 +3711,13 @@ function leqiFieldHelp(kind){
       ['易宝开户','申请易宝开户时作为参数传给易宝（易宝侧该字段非必填）']
     ])
     +'<p class="mut">与 PRD 7.2.1（内部公司管理）/ 7.2.2（网点公司管理）同源。</p>');
+  if(kind==='rcvAcct') return fhCardHTML(
+    '<h5>收款账户（与网点公司一对一）</h5>'
+    +tbl(['适用行','展示','口径'],[
+      ['标准电子卡后结算账户','后结算收款账户号（同公司各行相同）','一个网点公司只有 1 个后结算收款账户（网点公司开户的「油站后结算收款户」）——同网点公司下全部后结算账户共用这一个收款账户，跨签约主体、跨能源复用；不会有第二个收款账户'],
+      ['标准电子卡预付账户 / 撮合账户','—','无收款账户；转为后付费后该公司各行显示同一个收款账户']
+    ])
+    +'<p class="mut">与 PRD 7.2.8 同源。</p>');
   if(kind==='postpayAttr') return fhCardHTML(
     '<h5>账户属性（穷举 3 值；本页按三类同表展示，可按属性筛选）</h5>'
     +tbl(['取值（acct_attr）','列表标签','说明'],[
@@ -12479,12 +12486,16 @@ const POSTPAY_ACCTS = [
   {no:'PA202612100001', co:'测试网点公司-电子卡', energy:'柴油', subj:'国硕（西安）供应链有限公司', subjType:'万油通主体', attr:'标准电子卡后结算账户', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:0.00, drawable:0.00, effTime:'2026-12-10 09:12:08'},
   {no:'PA202612100002', co:'测试网点公司-电子卡', energy:'天然气', subj:'万联易达物流科技有限公司', subjType:'网货主体', attr:'标准电子卡后结算账户', st:'启用', dType:'D+0 · 实时结算', wdWay:'手动提现', innerBal:0.00, drawable:0.00, effTime:'2026-12-10 09:12:08'}
 ];
+/* 后结算收款账户：与网点公司一对一（一个网点公司 1 个「油站后结算收款户」，同公司全部后结算账户共用；跨签约主体、跨能源复用） */
+const POSTPAY_RCV = {'多主体测试公司':'AC2110…410000007','辽宁仁翊能源有限公司':'AC2110…410000011','太原石化经销有限公司':'AC2110…410000012','中石化辽宁石油分公司':'AC2110…410000015','沈阳新民石化有限公司':'AC2110…410000016','测试网点公司-电子卡':'AC2110…410000021'};
+const rcvAcctOf = r => r.attr==='标准电子卡后结算账户' ? (POSTPAY_RCV[r.co]||r.shareAcct||'—') : '—';
 const POSTPAY_COLS = regCols('postpayEnergyAccounts', [
   {k:'no', t:'能源账户号', w:'130px', cls:'mono', td:r=>r.no},
   {k:'co', t:'网点公司', w:'160px', td:r=>r.co},
   {k:'energy', t:'能源', w:'88px', td:r=>`<span class="tag">${r.energy}</span>`},
   {k:'subj', t:'签约主体', w:'210px', help:'payerSubj', td:r=>`<div class="t1">${r.subj}</div><div class="t2">${r.subjType==='网货主体'?'<span class="tag o">网货主体</span>':'<span class="tag b">万油通主体</span>'}</div>`},
   {k:'attr', t:'账户属性', w:'132px', help:'postpayAttr', td:r=>acctAttrTag(r.attr)},
+  {k:'rcvAcct', t:'收款账户', w:'150px', help:'rcvAcct', td:r=>{ const v=rcvAcctOf(r); return v==='—'?'<span class="mut">—</span>':`<span class="mono" title="${v}">${v}</span>`; }},
   {k:'innerBal', t:'内部余额', w:'100px', cls:'num', td:r=>`<b class="num">¥ ${money(r.innerBal)}</b>`},
   {k:'drawable', t:'可提现', w:'118px', cls:'num', help:'drawableAmt', td:r=>`<span class="num" style="white-space:nowrap">¥ ${money(r.drawable)}</span>`},
   {k:'dType', t:'结算时效', w:'120px', help:'settleD', td:r=>r.dType},
@@ -12746,7 +12757,7 @@ function openAcctConv(mode, co){
   if(mode==='postpay'){
     title='转为后付费';
     const bad=pre.filter(r=>Number(r.innerBal)!==0 || Number(r.drawable)!==0);
-    body = `<div class="banner warn"><div><b>转换范围：网点公司「${co}」</b><span class="txt">转为后付费以网点公司为维度：把该公司下<b>全部【标准电子卡预付账户】</b>（跨所有签约主体合同与能源类型）转为【标准电子卡后结算账户】，并对该公司下全部后结算账户统一设置后付费配置；撮合账户不变。</span></div></div>
+    body = `<div class="banner warn"><div><b>转换范围：网点公司「${co}」</b><span class="txt">转为后付费以网点公司为维度：把该公司下<b>全部【标准电子卡预付账户】</b>（跨所有签约主体合同与能源类型）转为【标准电子卡后结算账户】，并对该公司下全部后结算账户统一设置后付费配置；撮合账户不变。<b>转为后结算后，该公司下全部后结算账户共用同一个「收款账户」（后结算收款账户与网点公司一对一，只有一个，不会新增第二个）。</b></span></div></div>
       <dl class="kv" style="margin-top:10px">
         <dt>转为后结算的预付账户</dt><dd><b>${pre.length}</b> 个（涉及签约主体 ${new Set(pre.map(r=>r.subj)).size} 家）</dd>
         <dt>同步应用统一配置的既有后结算账户</dt><dd><b>${post.length}</b> 个</dd>
@@ -12761,7 +12772,7 @@ function openAcctConv(mode, co){
         <dt>提现方式 *</dt><dd><label><input type="radio" name="acWd" value="手动提现" checked onchange="document.getElementById('acWdTimeWrap').style.display=this.value==='自动提现'?'':'none'"> 手动提现</label>&nbsp;&nbsp;<label><input type="radio" name="acWd" value="自动提现" onchange="document.getElementById('acWdTimeWrap').style.display=this.value==='自动提现'?'':'none'"> 自动提现</label>
           <span id="acWdTimeWrap" style="display:none;margin-left:10px">自动提现时间 <select id="acWdTime">${Array.from({length:23},(_,i)=>String(i+1).padStart(2,'0')+':00').map(t=>`<option ${t==='10:00'?'selected':''}>${t}</option>`).join('')}</select></dd>
       </dl>
-      <p class="mut" style="font-size:12px;margin-top:8px">确认后：${pre.length} 个预付账户转为标准电子卡后结算账户，${post.length} 个既有后结算账户同步为以上统一配置；该公司下所有后结算账户此后共用这一配置（修改入口：行操作「后付费配置」）。自动提现时间限北京时间 01:00–23:00 整点。</p>`}
+      <p class="mut" style="font-size:12px;margin-top:8px">确认后：${pre.length} 个预付账户转为标准电子卡后结算账户，${post.length} 个既有后结算账户同步为以上统一配置；该公司下所有后结算账户此次共用这一配置（修改入口：行操作「后付费配置」），并共用同一个收款账户 ${POSTPAY_RCV[co]||'—'}（与网点公司一对一）。自动提现时间限北京时间 01:00–23:00 整点。</p>`}
       `;
     foot = `<button class="btn" data-mclose="1">取消</button>${bad.length?'<button class="btn primary off" disabled>确认转为后付费</button>':'<button class="btn primary" onclick="confirmAcctConv()">确认转为后付费</button>'}`;
   } else if(mode==='config'){
