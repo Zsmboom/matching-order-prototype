@@ -3466,8 +3466,8 @@ function leqiFieldHelp(kind){
     +tbl(['操作','出现条件','说明'],[
       ['详情','全部行','打开退款单详情（子订单明细 / 退款信息 / 资金退回 / 退款处理进度）'],
       ['审核','仅「待审核」行','审核通过走乐企红冲前置（按退款类型）；审核驳回即终止'],
-      ['再次退款（列表）','仅「审核通过 且 后结算退款失败」行','重新发送退款通知；其他状态不展示'],
-      ['再次退款（详情底部）','仅「审核通过 且 后结算退款失败」行','按失败原因分流处置后人工重发；不重复发送网货受理通知']
+      ['再次退款（列表）','仅「审核通过 且 后结算退款失败」行（客户退款不展示）','按失败原因分流处置后重新发起退款；其他状态不展示'],
+      ['再次退款（详情底部）','同上','按失败原因分流处置后人工重发；仅网货订单且含客户侧退款的后结算退款，网货侧维持「退款中」且不重复发送受理通知']
     ])
     +'<p class="mut">与 PRD 7.2.6（自营订单退款）同源。</p>');
   const dot=c=>'<span class="fh-dot'+(c?' '+c:'')+'"></span>';
@@ -3693,14 +3693,15 @@ function leqiFieldHelp(kind){
     +'<p><b>混合并存：</b>同一网点公司×能源下不存在两种方式混抢（按能源分流）；「先预付后后付」不做新配置项，顺位即优先级。</p>'
     +'<p class="mut">与 PRD 7.2.9（订单结算方式判定与结算主体匹配）同源。</p>');
   if(kind==='selfRefFund') return fhCardHTML(
-    '<h5>后结算退款（取关联订单「油站扣款状态」映射，穷举 4 值）</h5>'
+    '<h5>后结算退款（取关联订单「油站扣款状态」映射，穷举 5 值）</h5>'
     +tbl(['取值','页面展示内容（示例）','出现条件'],[
+      ['无需发起','<span class="tag">无需发起</span>','关联订单结算方式=电子卡预充值（预充值退款不走后结算付款链路）'],
       ['未发起','<span class="tag">未发起</span>','退款单待审核 / 审核驳回——尚未受理'],
       ['退款中','<span class="tag f">退款中</span>','审核通过已受理、易宝反向请求未确认终态（含结果未知）'],
       ['已退款','<span class="tag ok">已退款</span>','后结算退款明确成功、关联订单扣款状态=已退款'],
       ['退款失败','<span class="tag danger">退款失败</span>','易宝明确失败未扣款——按失败原因分流处置后人工「再次退款」']
     ])
-    +'<p><b>与订单侧「油站扣款状态」同源映射、不新增字段</b>；列表列与详情「资金退回（易宝）」块共用本口径。</p>'
+    +'<p><b>展示场景：</b>仅油站退款、整体退款的详情「资金退回（易宝）」块展示本字段（取自关联订单「油站扣款状态」映射）；客户退款只展示客户侧退款状态（司机支付状态），不展示本字段。列表「后结算退款」列沿用订单映射。</p>'
     +'<p class="mut">与 PRD 7.2.6（自营订单退款）同源。</p>');
   if(kind==='servicePhone') return fhCardHTML(
     '<h5>客服电话（内部公司必填 / 网点公司非必填）</h5>'
@@ -4473,7 +4474,7 @@ const SELFRF_COLS = regCols('selfRefund', [
   {k:'reason',t:'退款原因',   td:r=>r.reason},
   {k:'audit', t:'审核状态',   w:'104px', help:'selfRefAudit', td:r=>pill(r.audit)},
   {k:'ybRefund', t:'后结算退款', w:'110px', help:'selfRefFund', td:r=>refundFundTag(r)},
-  {k:'ops',   t:'操作',       w:'230px', cls:'acts acts-wrap', help:'selfRefOps', td:r=>{ const o = MG_ALL.find(x=>x.no===r.order); const ybFail = r.audit==='审核通过' && o && o.deductSt==='退款失败'; return `<span class="btn-group"><button class="${r.audit==='待审核'?'danger':'off'}" data-selfaudit="${r.id}">审核</button><button data-srefdetail="${r.id}">详情</button>${ybFail?`<button data-selfretry="${r.id}">再次退款</button>`:''}</span>`; }}
+  {k:'ops',   t:'操作',       w:'230px', cls:'acts acts-wrap', help:'selfRefOps', td:r=>{ const o = MG_ALL.find(x=>x.no===r.order); const ybFail = r.audit==='审核通过' && r.type!=='客户退款' && o && o.deductSt==='退款失败'; return `<span class="btn-group"><button class="${r.audit==='待审核'?'danger':'off'}" data-selfaudit="${r.id}">审核</button><button data-srefdetail="${r.id}">详情</button>${ybFail?`<button data-selfretry="${r.id}">再次退款</button>`:''}</span>`; }}
 ]);
 VIEWS.selfRefund = () => {
   return `
@@ -7784,10 +7785,11 @@ const CONFIRMS = {
   selfRefundRetry: id => {
     const r = SELF_REFUNDS.find(x=>x.id===id); if(!r) return {title:'再次退款',ok:'确认'};
     const o = MG_ALL.find(x=>x.no===r.order) || {};
+    const showNetSync = orderSettleType(o)==='后结算' && (o.coType==='网货主体'||o.co==='万联易达物流科技有限公司') && r.type!=='油站退款';
     return {title:'再次退款', tone:'warn',
-      lead:'失败单需按失败原因分流处置后再次退款——账户类先补足余额/修正户状态、渠道瞬时类确认原请求未扣款后可重发、其他人工核实。本次再次退款<b>不重复发送网货受理通知</b>。',
+      lead:'失败单需按失败原因分流处置后再次退款——账户类先补足余额/修正户状态、渠道瞬时类确认原请求未扣款后可重发、其他人工核实。'+(showNetSync?'本次再次退款<b>不重复发送网货受理通知</b>。':''),
       kv:[['退款单号', r.id],['关联订单', r.order],['退款类型', r.type],['易宝失败原因', r.failNote || o.refundFail || '资金转账失败'],['确认后','订单扣款状态=退款中、资金状态=-2 退款中；审核状态保持「审核通过」']],
-      list:['再次退款后由易宝重新执行原路退回；结果未知只查原请求、不得重复发起。','网货侧维持「退款中」（不重复发送受理通知）；进度可在「退款处理进度」查看。'],
+      list:['再次退款后由易宝重新执行原路退回；结果未知只查原请求、不得重复发起。'].concat(showNetSync?['网货侧维持「退款中」（不重复发送受理通知）；进度可在「退款处理进度」查看。']:['进度可在「退款处理进度」查看。']),
       ok:'确认再次退款', okClass:'primary'};
   },
 
@@ -8543,8 +8545,9 @@ const CONFIRM_ACTIONS = {
     if(o){ o.paySt='退款中'; o.deductSt='退款中'; o.fundSt='退款中'; if(o.fund) o.fund.refundReq = o.fund.refundReq || ('RFD'+o.no.slice(2,16)+'0009'); }
     r.retryAt = leqiNow().slice(0,16);
     r.failNote = '';
+    const showNetSync = !!(o && orderSettleType(o)==='后结算' && (o.coType==='网货主体'||o.co==='万联易达物流科技有限公司') && r.type!=='油站退款');
     document.getElementById('modal').classList.remove('on');
-    showToast('再次退款已发起：订单扣款状态=退款中、资金状态=-2 退款中；已通知网货「退款中」（不重复发送受理通知）');
+    showToast('再次退款已发起：订单扣款状态=退款中、资金状态=-2 退款中'+(showNetSync?'；网货侧维持「退款中」（不重复发送受理通知）':''));
     paint(); if(document.getElementById('drawer').classList.contains('on')) openSimple('selfRefund', r.id);
   },
   lockRuleDelete: key => {
@@ -9855,14 +9858,29 @@ function openSimple(kind,key,tabIndex=0){
       const r = SELF_REFUNDS.find(x=>x.id===key);
       /* 订单在自营域（SELFORDES）或超级订单管理合并域（MG_ALL）中查找——2026-12-10 审查修复：超级订单管理发起的退款单（WYB 单）此前降级显示 */
       const o = SELFORDES.find(x=>x.no===r.order) || MG_ALL.find(x=>x.no===r.order) || {};
-      const done = r.audit==='审核通过' && o.deductSt==='已退款';
-      const failed = o.deductSt==='退款失败';          /* 资金结果看订单油站扣款状态 */
-      const refunding = o.deductSt==='退款中';
+      const isWhOrder = o.coType==='网货主体'||o.co==='万联易达物流科技有限公司';
+      const isPostpay = orderSettleType(o)==='后结算';
+      const hasCustSide = r.type!=='油站退款';      /* 客户退款 / 整体退款：含客户侧 */
+      const hasStaSide = r.type!=='客户退款';       /* 油站退款 / 整体退款：含油站侧 */
+      const showNetSync = isPostpay && isWhOrder && hasCustSide;
+      const custDone = r.audit==='审核通过' && o.paySt==='已退款';
+      const staDone = r.audit==='审核通过' && o.deductSt==='已退款';
+      const done = r.type==='客户退款' ? custDone : r.type==='油站退款' ? staDone : (custDone && staDone);
+      const refunding = r.type==='客户退款' ? o.paySt==='退款中' : r.type==='油站退款' ? o.deductSt==='退款中' : (o.paySt==='退款中' || o.deductSt==='退款中');
+      const failed = r.type!=='客户退款' && o.deductSt==='退款失败';   /* 退款失败态只在油站扣款侧 */
       const rejected = r.audit==='审核驳回';
       const pr = zyPricing(o);
       const invs = leqiInvOfOrder(r.order); const logs = leqiLogsOfOrder(r.order);
       const blue = invs.find(i=>i.type==='蓝票'); const red = invs.find(i=>i.type==='红票');
       const needRed = r.type!=='客户退款';
+      const netSyncText = done?'已通知网货：退款成功（结果后补）':refunding?(r.retryAt?'网货侧维持「退款中」（再次退款不重复发送受理通知）':'已通知网货：退款中（受理即通知）'):failed?'已通知网货：退款中（失败不发通知，维持退款中）':'—';
+      const fundMsg = done
+        ? (r.type==='客户退款' ? '客户侧退款已原路退回，司机支付状态=已退款' : '资金已原路退回，订单扣款状态=已退款，资金状态=-1；冲减能源记账一次') + (showNetSync ? '；已向网货补发「退款成功」' : '')
+        : refunding
+          ? (r.type==='客户退款' ? '客户侧退款处理中，司机支付状态=退款中' : '退款处理中，订单扣款状态=退款中，资金状态=-2') + (showNetSync ? '；已通知网货「退款中」（受理即通知）' : '')
+          : failed
+            ? '资金转账失败，订单扣款状态=退款失败、资金状态回到 1 付款成功——不自动重试，按失败原因分流后由运营「重新发起退款」' + (showNetSync ? '；网货侧维持「退款中」' : '')
+            : '';
       document.getElementById('drawerTitle').textContent='订单退款详情';
       return `
       <div class="sumhead"><div class="no mono">${r.id}</div>
@@ -9909,12 +9927,12 @@ function openSimple(kind,key,tabIndex=0){
       <div class="card"><div class="card-b">
         <div class="sec-title">资金退回（易宝）</div>
         <dl class="kv" style="margin-top:8px">
-          <dt>后结算退款</dt><dd>${refundFundTag(r)}<span class="m2">取关联订单「油站扣款状态」映射：未发起（待审核/驳回）/退款中/已退款/退款失败</span></dd>
-          <dt>订单油站扣款状态</dt><dd>${o.deductSt?pill(o.deductSt):'—'}</dd>
-          <dt>网货同步</dt><dd>${done?'已通知网货：退款成功（结果后补）':refunding?(r.retryAt?'网货侧维持「退款中」（再次退款不重复发送受理通知）':'已通知网货：退款中（受理即通知）'):failed?'已通知网货：退款中（失败不发通知，维持退款中）':'—'}</dd>
+          ${hasCustSide?`<dt>客户侧退款状态</dt><dd>${o.paySt?pill(o.paySt):'—'}</dd>`:''}
+          ${hasStaSide?`<dt>后结算退款</dt><dd>${refundFundTag(r)}</dd>`:''}
+          ${showNetSync?`<dt>网货同步</dt><dd>${netSyncText}</dd>`:''}
           ${failed?`<dt>失败原因</dt><dd style="color:var(--bad)">${r.failNote||o.refundFail||'资金转账失败'}</dd>
           <dt>失败分流</dt><dd>①账户类（付款户余额不足/户不可用）先补足余额或修正户状态；②渠道类瞬时失败（超时/通道繁忙）确认原请求未扣款后重发；③其他需人工核实资金侧问题</dd>
-          <dt>后续路径</dt><dd><b>不自动重试</b>，运营在退款单底部点「再次退款」（再次退款不重复通知网货）</dd>`:''}
+          <dt>后续路径</dt><dd><b>不自动重试</b>，运营在退款单底部点「再次退款」${showNetSync?'（再次退款不重复通知网货）':''}</dd>`:''}
         </dl>
       </div></div>
       <div class="card"><div class="card-b">
@@ -9944,10 +9962,7 @@ function openSimple(kind,key,tabIndex=0){
               :'';
             return `<div class="it"><div class="dot ${redFail?'bad':(redDone||redDoing?'':'pend')}"${redFail?' style="background:var(--bad)"':''}></div><div><div class="h">红冲原蓝票（乐企）${zyRefundNodeHelp('red',r,o)}</div>${m?`<div class="m">${m}</div>`:''}</div></div>`;})():''}
           <div class="it"><div class="dot ${done?'':'pend'}${failed?' bad':''}"></div><div><div class="h">资金退回（${r.type}）${zyRefundNodeHelp('fund',r,o)}</div>
-            ${done?'<div class="m">资金已原路退回，订单扣款状态=已退款，资金状态=-1；冲减能源记账一次；已向网货补发「退款成功」</div>'
-              :refunding?'<div class="m">退款处理中，订单扣款状态=退款中，资金状态=-2；已通知网货「退款中」（受理即通知）</div>'
-              :failed?'<div class="m">资金转账失败，订单扣款状态=退款失败、资金状态回到 1 付款成功——不自动重试，按失败原因分流后由运营「重新发起退款」；网货侧维持「退款中」</div>'
-              :''}</div></div>
+            ${fundMsg?`<div class="m">${fundMsg}</div>`:''}</div></div>
         </div>
       </div></div>
       ${(r.audit==='待审核')?`<div class="card"><div class="card-b" style="display:flex;justify-content:flex-end;gap:10px">
