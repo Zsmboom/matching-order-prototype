@@ -534,6 +534,24 @@
 
 - **未决事项**：无（需求编号 340.5 已填、云效链接记「无」）。
 
+### 3.36 星链上报字段取值更新（2026-12-15，原型＋PRD）
+
+- **解决什么问题**：同一笔油气能源订单由万油通与网货（4PL）分别向三方税务平台（星链）上报，税务局核对通过后办理抵扣；万油通上报的商品编号取 gasNum 去掉井号后的值，4PL 按商品名称加工商品编号，商品名称差异大时两边编号不一致，导致上报抵扣失败。本需求让 4PL 上报的商品编号与万油通同源（都取 gasNum 去 #），并回刷 4PL 历史油气订单的 gas_num、重报未成功订单。
+- **适用场景**：万油通→4PL 油气能源订单（柴油、天然气）同步与 4PL 星链上报；4PL 在「能源订单详情」查看商品编号（gasNum 原值）。第三方渠道订单以订单上已存 gasNum 原值为准，不做映射。
+- **方案要点**：
+  - 万油通订单表已有 gasNum（不改表）；万油通→4PL 订单同步报文新增 gasNum（字符串，原值带 # 不做加工）；4PL 能源订单表 energy_order 新增 gas_num varchar(64) NOT NULL（表名为建议名，以研发库表为准）。
+  - 4PL 星链上报（仅油气订单）：商品编号＝gas_num 去掉全部半角 #（不 trim、不转大小写、不做其他加工）；其他上报字段不变；仅改商品编号一个字段；充电订单不涉及。
+  - 4PL 能源订单详情（4PL 端）：按现网 4PL 能源管理平台页面结构补建原型页——「加注信息」区「加注品类」后新增「商品编号」＝gasNum 原值（带 # 原样展示）；配字段级说明弹层（点击说明点弹出、点浮层以外关闭），说明字段来源与上报去 # 口径。既有 4PL 页面（充电订单等）不改。
+  - 历史数据：4PL 历史油气订单全部按线下提供的映射表（万油通基础商品管理 商品名称→商品编码）回刷 gas_num（全部可精确匹配）；回刷后未上报成功/核对失败的订单由现有星链上报重试/补偿机制重新上报（不新增触发），已成功的不重报；万油通侧已有 gasNum 不需回刷。
+  - 原型承载：4PL 端补建「能源订单管理」列表（12 条演示数据，支付状态 5 值 / 核销状态 4 值全覆盖，含无司机定位、无关联运单空态；仅用于进入详情的原型入口、PRD 不涉及）→「查看详情」进入「能源订单详情」（顺序对齐现网：顶部能源订单号 + 支付/核销状态 → 加注信息 → 加注位置信息 → 关联运单信息 → 返回）。
+- **业务流程**：万油通订单（gasNum 已有）→ 订单同步报文新增 gasNum → 4PL 能源订单 gas_num 落库 → 4PL 星链上报取 gas_num 去全部 # 作为商品编号 → 星链上报/核对/抵扣；历史：4PL 历史油气订单按映射表回刷 gas_num → 未上报成功/核对失败的由现有重试/补偿重报。
+- **改动概要**：
+  - index.html：PAGES 增 energyOrders（能源订单管理）/ energyOrderDetail（能源订单详情，不进菜单）；PLAT4_PAGES 增两页；PLAT4_TAB_PAGES 增 energyOrders；PLAT4_NAV 能源对接管理组在 chargeOrders 后插入 energyOrders。
+  - live-alignment.js：新增 LIVE.energyOrders（12 条演示数据）、LIVE_FILTERS.energyOrders；liveRows 的 name 映射加 energyOrders；新增 openEnergyOrder、eoPayBadge、eoWriteBadge、eoHeadBar、eoMapBlock、VIEWS.energyOrders、VIEWS.energyOrderDetail；leqiFieldHelp 新分支 egGasNum（商品编号字段说明）。
+  - PRD《星链上报字段取值更新》首次发布（V1.0）；无删除。
+- **关键裁定**：①详情页展示值＝gasNum 原值（带 #），不展示加工后的上报值；②加工只去全部半角 #，不做 trim、大小写等；③gasNum 不存在为空（非空字段），不设空值兜底；④第三方渠道订单沿用既有逻辑：订单上已存 gasNum 的取订单值同步，不做映射；⑤历史回刷只涉及 4PL 历史数据（万油通侧已有 gasNum），全部用线下提供的映射表映射，未成功/核对失败的靠现有重试/补偿重报、不新增触发；⑥范围仅油气订单、仅改商品编号一个字段；⑦展示落点以现网 4PL 能源订单详情为准，原型补建该页。
+- **未决事项**：无。
+
 ## 4. 全局口径速查（跨需求既定口径）
 
 | 日期 | 口径 | 原因/背景 |
@@ -628,6 +646,8 @@
 | 2026-12-11 | 标准电子卡后结算 4 点调整：①**D1+网货不换主体**——易宝后结算命中主体=网货主体且结算方式 D+1 时余额不足挂账该网货主体待付款（不换主体、不顺延，充值后自动支付/立即重付）；D+0 不足顺延内部主体、内部全部不足挂账固定网货主体；内部主体命中照旧顺延；②客服电话：内部公司必填/网点公司非必填，只在详情+新增修改表单维护、易宝开户随资料传参（易宝侧非必填），格式数字/空格/连字符 7–20 位；③订单管理恢复独立菜单（自营订单，与超级订单管理并行），两页加「结算方式」列（后结算/电子卡预充值）+筛选，wanghuoOrders 文案统一；④超级订单管理批量再次支付（勾选池=可重付∪乐企已开票并集，按钮级过滤，逐笔立即重付+汇总）。PRD：wiki `PLXtw2puIiRlb2kGUQDc7PMHnIg`（7.2.4 订单管理新增，7.2.5–7.2.8 顺延） | 网货 D1 订单占用内部主体资金不合业务预期；D0 资金要求紧允许兜底顺延；订单列表缺结算方式标识无法区分两类订单；批量重付提升运营效率 |
 | 2026-12-14 | 付款记录只记「是否成功」+「失败原因」：不记重付次数 / 下次重付时间；后结算付款请求表 result（1 成功 / 2 明确失败未扣款 / 3 结果未知）+ fail_reason + finish_time（结果确认时间）保留，删除 try_seq（尝试序号）；订单详情 / 立即重付核对 / 批量再次支付确认不展示已尝试次数，重付动作不再「重付次数 +1 / 不消耗重付次数」 | 用户 2026-12-14 定：不需要记次数与下次重付时间 |
 
+| 2026-12-15 | 星链上报商品编号同源：4PL 星链上报油气订单的商品编号＝订单 gas_num 去掉全部半角 #（不 trim、不转大小写、不做其他加工）；gasNum 由万油通→4PL 订单同步新增下发（万油通订单已有，第三方渠道订单取订单上 gasNum 原值、不做映射）；4PL 能源订单表 energy_order 新增 gas_num varchar(64) NOT NULL（原值带 # 落库，不另存加工结果）；4PL 历史油气订单 gas_num 全部按线下映射表（基础商品管理 商品名称→商品编码）回刷，未上报成功/核对失败由现有重试/补偿重报、不新增触发；4PL 能源订单详情「加注信息」在「加注品类」后新增「商品编号」展示 gasNum 原值（带 #）＋字段级说明弹层；范围仅油气订单、仅改商品编号一个字段 | 两端口径同源，税务局核对通过才能抵扣；历史回刷与重报修复存量失败单 |
+
 ## 5. 原型结构要点
 
 - `index.html` 单文件（约 10700 行），JS 模板字符串渲染；页面注册在 `PAGES`（含 `side`/`grp` 字段），视图函数为 `VIEWS.<页面ID>`，支持 `#页面ID` 深链直达。
@@ -642,11 +662,13 @@
 - 前端避坑（已沉淀为口径）：滚动 flex 容器子项加 `flex:none`；金额输入用 `text + inputmode=decimal` + `lockParseReduce()` 清洗，不用 `type=number`。
 - git 仓库但改动长期不提交；审查改动先看 `git diff`。
 
-- 4PL 端（用电业务）代码同样在 `live-alignment.js`：页面在 `PAGES` 里带 `side:'4PL端'`，平台集合 `PLAT4_PAGES`、页签 `PLAT4_TAB_PAGES`、菜单 `PLAT4_NAV`（单一分组「能源对接管理」，下挂 7 个页面）；`go()` 按 `PLAT4_PAGES` 切 `live-surface` 与平台品牌；演示数据为 `LIVE.chargeOrders`/`driverWaybills`/`oilRules`/`wljRules`/`ownerRebates`/`oilLogs`/`elecLogs` 等。
+- 4PL 端（用电业务）代码同样在 `live-alignment.js`：页面在 `PAGES` 里带 `side:'4PL端'`，平台集合 `PLAT4_PAGES`、页签 `PLAT4_TAB_PAGES`、菜单 `PLAT4_NAV`（单一分组「能源对接管理」，下挂 8 个页面）；`go()` 按 `PLAT4_PAGES` 切 `live-surface` 与平台品牌；演示数据为 `LIVE.chargeOrders`/`driverWaybills`/`oilRules`/`wljRules`/`ownerRebates`/`oilLogs`/`elecLogs` 等。
 - 4PL 编辑页统一走 `liveFi/liveUnit`（字段名行＋控件行＋灰色提示行）；货主能源返利编辑页为「多网货主体块 × 多占比区间」（`rb-block` / `formgrid rb-range`），支持加/删块与区间、返利规则切换字段名。
 - 能源变更日志是合并页：`driverLogPage` 内部合并 `LIVE.oilLogs` + `LIVE.elecLogs` 并按 `liveQuery` 过滤；「电变更日志」页面已下线（`PAGES`/`PLAT4_PAGES`/`VIEWS` 均已移除）。
 - 司机能源管理一司机一行、11 列（油气 3 + 电 4 + 操作）：表宽 1320 + `.live-list-driverOil` 紧凑样式让全部业务列同屏；`energyTag()` 统一能源类型标签（油气橙 / 电绿）。
 - 4PL 充电订单（`chargeOrders` / `chargeOrderDetail`）：订单状态接万油通 **7 值**（10/20/30/40/50/60/90），`cgStatusBadge` 7 值配色；列表 **27 列 + 操作（28 列）**——第 2 列「总订单号」（`mainNo`）、能源订单号＝子订单号（`总订单号-序号`）、站点名称不再下挂枪桩副行、「创建时间」取 `createTime`、万联价 `toFixed(4)`；筛选项 13 项按列表表头顺序（`LIVE_FILTERS.chargeOrders`）；`LIVE.chargeOrders` 末尾有一段一次性归一化 IIFE（状态映射、按 `ckcNo` 合并总订单号并重编子订单号、结算主体映射为 `CG_OPERATOR_SUBJ` 对应的运营商认证主体），再逐行调用 `cgPeriods()` 派生时段明细与金额；详情页「充电位置信息」由 `cgMapBlock()` 渲染为对齐油气加注位置信息的字段组（司机仅姓名/车牌号＋车辆定位含「暂无位置信息」/充电站位置/`cgOcrImg()` OCR 图片缩略图＋`liveModal('cgOcrPic')` 大图/拍照位置/拍照时间，无地图与定位时间·方式·距离），「停止原因」直接渲染同步字段 `stopReason`（万油通原值、空显「—」）；时段明细仅 已结束 / 待支付 / 已完成 可见，7 列（时段/万联电价/万联服务费价/电量/电费/服务费/小计），时段值不带尖峰平谷（`cgRange()` 生成区间、`cgPeriods()` 派生单价与金额，三条勾稽：时段小计合计＝订单金额、实付＝万联价×度数、补贴＝订单金额−实付）；字段说明 `cgStatus` / `cgWlj` / `cgPeriodWl` / `cgSubsidy` / `cgPayAmt` 等卡片与 PRD 枚举表同源。
+- 4PL 能源订单（`energyOrders` / `energyOrderDetail`，2026-12-15 新增）：列表 12 条演示数据（`LIVE.energyOrders`，支付状态 5 值 + 核销状态 4 值全覆盖，含无司机定位/无关联运单空态），列表 14 列（操作列为「查看详情」）；详情顺序对齐现网 4PL 能源管理平台（顶部能源订单号 + 支付/核销状态 → 加注信息 → 加注位置信息 → 关联运单信息 → 返回），「加注信息」的「加注品类」后为「商品编号」＝gasNum 原值 + `leqiFieldHelp('egGasNum')` 字段说明；`energyOrderDetail` 为跳转页不进菜单；`VIEWS.energyOrders` / `VIEWS.energyOrderDetail`、`openEnergyOrder`、`eoPayBadge` / `eoWriteBadge` / `eoHeadBar` / `eoMapBlock` 在 `live-alignment.js` 末尾（`go(current)` 之前）；`PLAT4_PAGES` / `PLAT4_TAB_PAGES` / `PLAT4_NAV` 已加 `energyOrders`（菜单顺序在充电订单管理之后）。
+
 - 充电业务（14 页）在 `PAGES` 里带 `side:'运营平台'`、`grp:'充电业务'`，菜单为 `LIVE_NAV` 最后一组；两份来源文件的契约：`CHG_PAGE_KEY`（本原型 id → `charging.html` 内部 page key，12 页）＋ `EVO_PAGE_KEY`（本原型 id → `charge-ev.html` hash 路由，2 页），合并在 `CHG_ALL_PAGES`（顺序＝菜单与页签顺序，声明必须在 `LIVE_NAV` 之前）；页面主体由 `live-alignment.js` 末尾 `CHG_PAGES.forEach` / `EVO_PAGES.forEach` 注册的 `VIEWS` 渲染 iframe（`charging.html?embed=1&page=<key>`、`charge-ev.html?embed=1&page=<路由>`），两处都复用 `.chg-wrap` / `.chg-frame`；`body.chg-surface` 仅在充电业务页面挂载（内容区去内边距、iframe 铺满，头部标题与页签保留）。
 - 充电订单管理 / 充电对账单：独立文件 `charge-ev.html`（源文件 V1.3 ＋ 嵌入模式），自带 hash 路由（`#/evOrder/list` / `#/evOrder/bill`）、自己的筛选/表格/抽屉/弹层引擎与演示数据（`EV_ORDERS` 48 条、`EV_BILLS` 预置 2 条）；嵌入模式＝根节点加 `embed-mode` 隐藏 `.side-nav` / `.top-header`、`?page=` 转 hash 直达，另含一条嵌入模式专用的 `.filter-note` 换行样式；业务逻辑、数据、渲染一行未改。
 
@@ -707,6 +729,7 @@
 | oil_order_postpay_request（后结算付款请求表，新增） | order_no / request_no / payee_type / result / fail_reason / finish_time | varchar(32) / varchar(64) / tinyint / tinyint / varchar(255) / datetime | 是 / 是 / 是 / 是 / 否 / 否 | — / — / — / — / NULL / NULL | payee_type：**1 油站后结算收款户 / 2 三方渠道后结算收款户**；result：**1 成功 / 2 明确失败未扣款 / 3 结果未知** | 后结算（2026-12-08；2026-12-14 删 try_seq、不记重付次数 / 下次重付时间） | 只记付款结果（是否成功）+ 失败原因 + 结果确认时间；request_no 唯一索引（幂等键）；索引 (order_no) |
 | oil_postpay_energy_account（能源记账账户表，新增） | site_company_id+subject_id+energy / subject_type / acct_attr / settle_type / withdraw_way / share_bind_status（acct_attr 2⇄3 可互转；settle_type/withdraw_way/auto_withdraw_time 网点公司维度统一） | bigint 组合 / tinyint / tinyint / tinyint / tinyint / tinyint | 是 | — / — / 2 / 1 / 1 / 3 | subject_type：**1 万油通主体（内部主体） / 2 网货主体**；acct_attr：**1 撮合 / 2 标准电子卡预付 / 3 标准电子卡后结算（账户管理页三类同表展示，本需求新增 3；非后结算账户的结算时效/提现方式显示「—」）**；settle_type：**1 D+0 / 2 D+1**；withdraw_way：**1 手动 / 2 自动**；share_bind_status：**1 已绑定 / 2 共享户停用 / 3 未绑定** | 后结算（2026-12-08） | 「网点公司×签约主体×能源」维度唯一；可提现=已到期确认收款−已确认退款−提现在途占用−已成功提现 |
 | oil_payment_channel_account（三方支付通道账户表，改造） | owner_type（改造）/ account_purpose（枚举扩为 5 值） | tinyint | 是 | — | owner_type：**1 平台账户 / 2 客户账户 / 3 网点账户**（原 4 三方渠道账户 废弃）；account_purpose：**1 客户撮合付款 / 2 网点撮合收款 / 3 平台手续费收款 / 4 网点自营收款 / 5 平台自营付款**（2026-12-14 定；**不新增 biz_type**，业务类字段当日废弃） | 后结算（2026-12-08 建、2026-12-14 改口径） | 三方支付通道账户管理列表「账户用途」列与筛选；账户主体类型与用途对应：客户账户→客户撮合付款；网点账户→网点自营收款 / 网点撮合收款；平台账户→平台自营付款 / 平台手续费收款 |
+| energy_order（4PL 能源订单表） | gas_num（新增） | varchar(64) | 是 | 无 | — | 星链上报字段取值更新（2026-12-15） | 万油通→4PL 订单同步新增 gasNum 的落库字段：订单商品编号原值（带 # 原样存，不做加工）；4PL 星链上报时实时去掉全部半角 # 作为上报商品编号，不另存加工结果；4PL 历史油气订单按线下映射表（基础商品管理 商品名称→商品编码）回刷。万油通 oil_order_info 已有 gasNum，不改表；表名 energy_order 为建议名，以研发库表为准。 |
 
 285.4（分油扣司机购买保费）无新增/修改落库字段：分油计算时实时读取网货运单/运费明细的保险信息（保费金额、保险购买方），不落分油计算基数快照。
 

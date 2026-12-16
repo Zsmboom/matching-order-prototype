@@ -2237,6 +2237,8 @@ const PAGES = [
   /* ---- 4PL 端 · 网货运营平台（用电业务，逐模块补全） ---- */
   {id:'chargeOrders', name:'充电订单管理', sub:'云快充充电子订单 · 全生命周期同步展示', side:'4PL端', grp:'充电订单'},
   {id:'chargeOrderDetail', name:'充电订单详情', sub:'列表详情跳转页 · 不进菜单', side:'4PL端', grp:'充电订单'},
+  {id:'energyOrders', name:'能源订单管理', sub:'油气能源订单 · 列表 / 查看详情', side:'4PL端', grp:'能源订单'},
+  {id:'energyOrderDetail', name:'能源订单详情', sub:'列表详情跳转页 · 不进菜单', side:'4PL端', grp:'能源订单'},
   {id:'driverOil', name:'司机能源管理', sub:'司机 × 能源类型 · 额度回收与变更日志', side:'4PL端', grp:'司机能源'},
   {id:'oilAccount', name:'能源账户管理', sub:'网货主体账户 · 油气 / 电各一行', side:'4PL端', grp:'司机能源'},
   {id:'driverOilLog', name:'能源变更日志', sub:'司机能源额度变更明细跳转页 · 不进菜单', side:'4PL端', grp:'司机能源'},
@@ -2324,11 +2326,11 @@ const PLAT_META = {
   '4PL端' :{brand:'4PL 运营平台', home:'chargeOrders'},
 };
 /* 4PL 端页面集合与菜单分组（后续模块在 PLAT4_PAGES / PLAT4_NAV 中追加） */
-const PLAT4_PAGES = ['chargeOrders','chargeOrderDetail','driverOil','oilAccount','driverOilLog','driverWaybills','energyWaybillDetail','oilRules','wljRules','ownerRebates','oilRuleEdit','wljRuleEdit','ownerRebateEdit'];   /* 4PL 端页面集合（含详情跳转页） */
+const PLAT4_PAGES = ['chargeOrders','chargeOrderDetail','energyOrders','energyOrderDetail','driverOil','oilAccount','driverOilLog','driverWaybills','energyWaybillDetail','oilRules','wljRules','ownerRebates','oilRuleEdit','wljRuleEdit','ownerRebateEdit'];   /* 4PL 端页面集合（含详情跳转页） */
 const PLAT4_EDIT_TO_LIST = {oilRuleEdit:'oilRules',wljRuleEdit:'wljRules',ownerRebateEdit:'ownerRebates'};   /* 编辑页归属的列表页（导航/页签高亮） */
-const PLAT4_TAB_PAGES = ['chargeOrders','driverOil','oilAccount','driverWaybills','oilRules','wljRules','ownerRebates'];   /* 顶部页签只列业务列表页，详情/日志跳转页不进页签 */
+const PLAT4_TAB_PAGES = ['chargeOrders','energyOrders','driverOil','oilAccount','driverWaybills','oilRules','wljRules','ownerRebates'];   /* 顶部页签只列业务列表页，详情/日志跳转页不进页签 */
 const PLAT4_NAV = [
-  ['能源对接管理','⚡',['chargeOrders','driverOil','oilAccount','driverWaybills','oilRules','wljRules','ownerRebates']],
+  ['能源对接管理','⚡',['chargeOrders','energyOrders','driverOil','oilAccount','driverWaybills','oilRules','wljRules','ownerRebates']],
 ];
 const siteLast = {};
 const navOpen = new Set();

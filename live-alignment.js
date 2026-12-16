@@ -82,6 +82,8 @@ const LIVE_FILTERS = {
   withdrawRecord:[['提现单号','no','text','输入提现单号'],['网点公司','company','select',['示例能源有限公司']],['账户名称','accountName','text','输入账户名称'],['账号','account','text','输入账号'],['能源类型','energy','select',['柴油','天然气','尿素']],['提现状态','status','select',['提现成功','提现失败','处理中']],['提现时间','time','range','']],
   /* 4PL 端 · 充电订单管理（筛选项顺序＝列表表头顺序：能源订单号 → 总订单号 → 云快充订单号 → 关联运单号 → 司机姓名 → 手机号 → 车牌号 → 订单状态 → 创建时间 → 网货主体 → 结算主体 → 运单异常 → 是否追回） */
   chargeOrders:[['能源订单号','no','text','输入子订单号'],['总订单号','mainNo','text','输入总订单号'],['云快充订单号','ckcNo','text','输入云快充订单号'],['关联运单号','waybill','text','输入运单号'],['司机姓名','driver','text','输入司机姓名'],['手机号','phone','text','输入手机号'],['车牌号','plate','text','输入车牌号'],['订单状态','status','select',['启动中','充电中','停止中','已结束','待支付','已完成','未知']],['创建时间','createTime','range',''],['网货主体','whSubj','select',['万联易达物流科技有限公司','鲁通冷链物流有限公司']],['结算主体','settleSubj','select',Object.values(CG_OPERATOR_SUBJ)],['运单异常','waybillAbn','select',['无异常','取消运单','终止结算']],['是否追回','recover','select',['未追回','已追回','恢复正常支付']]],
+  /* 4PL 端 · 能源订单管理（油气）：筛选只用于原型进入详情，PRD 不涉及 */
+  energyOrders:[['能源订单号','oilOrderId','text','输入能源订单号'],['司机姓名','driverName','text','输入司机姓名'],['车牌号','plateNo','text','输入车牌号'],['能源类型','energyType','select',['柴油','天然气']],['加注品类','goodsName','select',['0#柴油','-10#柴油','-20#柴油','-35#柴油','0#B5柴油','LNG']],['支付状态','paymentStatus','select',['已取消','退款待审核','已退款','待支付','支付成功']],['核销状态','writeOffStatus','select',['核销失败','待核销','核销成功','无需核销']],['网货主体','networkMainBodyName','select',['万联易达物流科技有限公司','鲁通冷链物流有限公司']]],
   /* 4PL 端 · 司机能源管理 / 能源账户管理 / 变更日志 */
   driverOil:[['司机姓名','name','text','输入司机姓名'],['司机手机号','phone','text','输入手机号']],
   oilAccount:[['网货主体名称','subj','text','输入主体名称'],['能源类型','etype','select',['油气','电']]],
@@ -206,7 +208,7 @@ function liveSearch(page){
 }
 function liveReset(page){delete liveQuery[page];paint();}
 function liveRows(page){
-  const name={orders:'orders',fee:'fees',refund:'refunds',energyInvApply:'energyInvoices',feeInvApply:'feeInvoices',serviceFee:'feeFlows',withdrawRecord:'withdrawals',chargeOrders:'chargeOrders',driverOil:'driverOil',oilAccount:'oilAccounts',driverOilLog:'oilLogs',driverWaybills:'driverWaybills',oilRules:'oilRules',wljRules:'wljRules',ownerRebates:'ownerRebates'}[page];
+  const name={orders:'orders',fee:'fees',refund:'refunds',energyInvApply:'energyInvoices',feeInvApply:'feeInvoices',serviceFee:'feeFlows',withdrawRecord:'withdrawals',chargeOrders:'chargeOrders',energyOrders:'energyOrders',driverOil:'driverOil',oilAccount:'oilAccounts',driverOilLog:'oilLogs',driverWaybills:'driverWaybills',oilRules:'oilRules',wljRules:'wljRules',ownerRebates:'ownerRebates'}[page];
   const q=liveQuery[page]||{};
   return LIVE[name].filter(r=>Object.entries(q).every(([key,value])=>{
     if(Array.isArray(value)){
@@ -1506,6 +1508,16 @@ leqiFieldHelp = function(kind){
   if(kind==='cgPhone') return fhCardHTML(
     '<h5>手机号展示口径</h5>'
     +'<p>列表脱敏展示（138****4021）；详情抽屉展示完整手机号。与司机能源管理展示一致。</p>');
+  if(kind==='egGasNum') return fhCardHTML(
+    '<h5>商品编号（gasNum 原值）</h5>'
+    +'<p>展示万油通订单同步的 <b>gasNum 原值</b>，带 # 原样展示、<b>不做去 # 加工</b>（示例：0#柴油）。</p>'
+    +tbl(['项','口径'],[
+      ['字段来源','万油通订单同步报文 gasNum → 4PL 能源订单 gas_num（原值快照，非空）'],
+      ['上报取值','4PL 向星链上报时，以本值为输入<b>去掉全部半角 #</b> 作为上报「商品编号」（示例：0#柴油 → 0柴油）；不 trim、不转大小写、不做其他加工'],
+      ['适用范围','油气能源订单（柴油、天然气）；第三方渠道订单取订单上的 gasNum 原值，不做映射'],
+      ['展示口径','详情页只展示 gasNum 原值；加工后的上报商品编号不在本页展示']
+    ])
+    +'<p class="mut">与 PRD 7.2.1 同源。</p>');
   return _cgFh(kind);
 };
 
@@ -1986,6 +1998,125 @@ EVO_PAGES.forEach(id=>{
   const evoName = PAGES.find(p=>p.id===id).name;
   VIEWS[id] = () => `<div class="chg-wrap"><iframe class="chg-frame" src="charge-ev.html?embed=1&page=${encodeURIComponent(EVO_PAGE_KEY[id])}" title="${evoName}" loading="eager"></iframe></div>`;
 });
+
+/* ===== 4PL 端 · 能源订单管理 / 能源订单详情（2026-12-15，星链上报商品编号口径）=====
+   页面结构对齐现网 4PL 能源管理平台（/app-oil/taxdocking/energyOrderManagementDetail）：
+   顶部 能源订单号 + 支付状态 / 核销状态 → 加注信息 → 加注位置信息 → 关联运单信息 → 返回。
+   本需求唯一新增元素：加注信息「加注品类」后「商品编号」＝万油通订单同步的 gasNum 原值（带 # 原样展示，不去 #）；
+   4PL 向星链上报时对 gasNum 去掉全部半角 # 作为上报商品编号（不另存加工结果）。
+   演示数据 12 条：支付状态 5 值 / 核销状态 4 值全覆盖；含无司机定位（暂无位置信息）、无关联运单（空表）两个边界。 */
+LIVE.energyOrders = [
+ {oilOrderId:'WYB20261215134728544161', driverName:'王建国', driverMobile:'13804024021', plateNo:'辽A·D81K2', oilQuantity:120, energyType:'柴油', goodsName:'0#柴油', gasNum:'0#柴油', orderAmount:895.20, subsPric:7.06, enterpriseUnitPrice:7.16, oilEngineUnitPrice:7.46, driverPaidAmt:847.20, plfSubsAmt:48.00, oilGunNo:'6', orderCreateTime:'2026-12-15 13:47:28', oilSiteName:'沈阳浑南加油站', oilSiteAddress:'辽宁省沈阳市浑南区智慧大街88号', networkMainBodyName:'万联易达物流科技有限公司', settCompanyName:'沈阳浑南石油销售有限公司', paymentStatus:'支付成功', writeOffStatus:'核销成功', driverLocAddr:'沈阳市浑南区智慧大街90号', waybillId:'W20261215000081', customerName:'沈阳长鑫冷链物流有限公司', waybillGoodsName:'冷链食品', settlementWeight:32.5, startAddr:'沈阳市浑南区', endAddr:'天津市武清区', loadTime:'2026-12-15 08:40:00', unloadTime:'—', payableAmt:3950.00},
+ {oilOrderId:'WYB20261214161207735002', driverName:'刘志强', driverMobile:'13904118834', plateNo:'辽A·F52R9', oilQuantity:80, energyType:'柴油', goodsName:'-10#柴油', gasNum:'-10#柴油', orderAmount:612.80, subsPric:7.26, enterpriseUnitPrice:7.36, oilEngineUnitPrice:7.66, driverPaidAmt:580.80, plfSubsAmt:32.00, oilGunNo:'4', orderCreateTime:'2026-12-14 16:12:07', oilSiteName:'天津武清京津加油站', oilSiteAddress:'天津市武清区京津公路128号', networkMainBodyName:'万联易达物流科技有限公司', settCompanyName:'天津武清能源有限公司', paymentStatus:'支付成功', writeOffStatus:'待核销', driverLocAddr:'天津市武清区京津公路126号', waybillId:'W20261214000072', customerName:'沈阳鲜达供应链有限公司', waybillGoodsName:'生鲜果蔬', settlementWeight:28.0, startAddr:'沈阳市沈北新区', endAddr:'北京市大兴区', loadTime:'2026-12-14 10:15:00', unloadTime:'—', payableAmt:3400.00},
+ {oilOrderId:'WYB20261214093241628003', driverName:'赵德海', driverMobile:'13704112260', plateNo:'辽B·G19P6', oilQuantity:100, energyType:'柴油', goodsName:'-20#柴油', gasNum:'-20#柴油', orderAmount:786.00, subsPric:7.46, enterpriseUnitPrice:7.56, oilEngineUnitPrice:7.86, driverPaidAmt:746.00, plfSubsAmt:40.00, oilGunNo:'2', orderCreateTime:'2026-12-14 09:32:41', oilSiteName:'大连金州加油站', oilSiteAddress:'辽宁省大连市金州区金马路56号', networkMainBodyName:'万联易达物流科技有限公司', settCompanyName:'大连金州石油有限公司', paymentStatus:'支付成功', writeOffStatus:'核销失败', driverLocAddr:'大连市金州区金马路54号', waybillId:'W20261214000061', customerName:'铁岭恒通货运有限公司', waybillGoodsName:'建材', settlementWeight:40.0, startAddr:'铁岭市银州区', endAddr:'大连市金州区', loadTime:'2026-12-14 05:30:00', unloadTime:'—', payableAmt:4200.00},
+ {oilOrderId:'WYB20261213182015319004', driverName:'孙国庆', driverMobile:'13604107712', plateNo:'辽A·H73T4', oilQuantity:60, energyType:'柴油', goodsName:'0#B5柴油', gasNum:'0#B5柴油', orderAmount:441.60, subsPric:6.96, enterpriseUnitPrice:7.06, oilEngineUnitPrice:7.36, driverPaidAmt:417.60, plfSubsAmt:24.00, oilGunNo:'8', orderCreateTime:'2026-12-13 18:20:15', oilSiteName:'沈阳浑南加油站', oilSiteAddress:'辽宁省沈阳市浑南区智慧大街88号', networkMainBodyName:'万联易达物流科技有限公司', settCompanyName:'沈阳浑南石油销售有限公司', paymentStatus:'支付成功', writeOffStatus:'无需核销', driverLocAddr:'', waybillId:'', customerName:'', waybillGoodsName:'', settlementWeight:0, startAddr:'', endAddr:'', loadTime:'', unloadTime:'', payableAmt:0},
+ {oilOrderId:'WYB20261213100852614005', driverName:'李长顺', driverMobile:'13504103391', plateNo:'辽C·J26M8', oilQuantity:150, energyType:'柴油', goodsName:'-35#柴油', gasNum:'-35#柴油', orderAmount:1209.00, subsPric:7.66, enterpriseUnitPrice:7.76, oilEngineUnitPrice:8.06, driverPaidAmt:1149.00, plfSubsAmt:60.00, oilGunNo:'1', orderCreateTime:'2026-12-13 10:08:52', oilSiteName:'鞍山铁西加油站', oilSiteAddress:'辽宁省鞍山市铁西区兴盛路22号', networkMainBodyName:'万联易达物流科技有限公司', settCompanyName:'鞍山铁西能源有限公司', paymentStatus:'待支付', writeOffStatus:'待核销', driverLocAddr:'鞍山市铁西区兴盛路20号', waybillId:'W20261213000055', customerName:'营口港丰物流有限公司', waybillGoodsName:'钢材', settlementWeight:36.0, startAddr:'营口市鲅鱼圈区', endAddr:'鞍山市铁西区', loadTime:'2026-12-13 06:10:00', unloadTime:'—', payableAmt:4100.00},
+ {oilOrderId:'WYB20261212154403455006', driverName:'周永康', driverMobile:'13304119903', plateNo:'辽A·K84V3', oilQuantity:90, energyType:'柴油', goodsName:'0#柴油', gasNum:'0#柴油', orderAmount:671.40, subsPric:7.06, enterpriseUnitPrice:7.16, oilEngineUnitPrice:7.46, driverPaidAmt:635.40, plfSubsAmt:36.00, oilGunNo:'5', orderCreateTime:'2026-12-12 15:44:03', oilSiteName:'天津武清京津加油站', oilSiteAddress:'天津市武清区京津公路128号', networkMainBodyName:'万联易达物流科技有限公司', settCompanyName:'天津武清能源有限公司', paymentStatus:'待支付', writeOffStatus:'无需核销', driverLocAddr:'天津市武清区京津公路126号', waybillId:'W20261212000047', customerName:'本溪北台钢材物流园', waybillGoodsName:'钢材', settlementWeight:38.5, startAddr:'本溪市平山区', endAddr:'天津市武清区', loadTime:'2026-12-12 10:30:00', unloadTime:'—', payableAmt:4300.00},
+ {oilOrderId:'WYB20261212082630626007', driverName:'吴建军', driverMobile:'13204114468', plateNo:'辽B·M92Q7', oilQuantity:110, energyType:'柴油', goodsName:'-10#柴油', gasNum:'-10#柴油', orderAmount:842.60, subsPric:7.26, enterpriseUnitPrice:7.36, oilEngineUnitPrice:7.66, driverPaidAmt:798.60, plfSubsAmt:44.00, oilGunNo:'3', orderCreateTime:'2026-12-12 08:26:30', oilSiteName:'大连金州加油站', oilSiteAddress:'辽宁省大连市金州区金马路56号', networkMainBodyName:'万联易达物流科技有限公司', settCompanyName:'大连金州石油有限公司', paymentStatus:'已取消', writeOffStatus:'无需核销', driverLocAddr:'大连市金州区金马路54号', waybillId:'W20261212000036', customerName:'盘锦禹王粮油物流部', waybillGoodsName:'粮油', settlementWeight:30.0, startAddr:'盘锦市兴隆台区', endAddr:'大连市金州区', loadTime:'2026-12-12 04:20:00', unloadTime:'—', payableAmt:3250.00},
+ {oilOrderId:'WYB20261211190511394008', driverName:'郑卫东', driverMobile:'13104116642', plateNo:'辽A·N48S1', oilQuantity:70, energyType:'柴油', goodsName:'0#柴油', gasNum:'0#柴油', orderAmount:522.20, subsPric:7.06, enterpriseUnitPrice:7.16, oilEngineUnitPrice:7.46, driverPaidAmt:494.20, plfSubsAmt:28.00, oilGunNo:'7', orderCreateTime:'2026-12-11 19:05:11', oilSiteName:'鞍山铁西加油站', oilSiteAddress:'辽宁省鞍山市铁西区兴盛路22号', networkMainBodyName:'万联易达物流科技有限公司', settCompanyName:'鞍山铁西能源有限公司', paymentStatus:'已退款', writeOffStatus:'无需核销', driverLocAddr:'鞍山市铁西区兴盛路20号', waybillId:'W20261211000028', customerName:'抚顺同益商贸物流中心', waybillGoodsName:'日用百货', settlementWeight:25.0, startAddr:'抚顺市新抚区', endAddr:'鞍山市铁西区', loadTime:'2026-12-11 14:00:00', unloadTime:'—', payableAmt:2800.00},
+ {oilOrderId:'WYB20261211113822649009', driverName:'冯玉梅', driverMobile:'13004102285', plateNo:'辽C·P63U9', oilQuantity:130, energyType:'柴油', goodsName:'-20#柴油', gasNum:'-20#柴油', orderAmount:1021.80, subsPric:7.46, enterpriseUnitPrice:7.56, oilEngineUnitPrice:7.86, driverPaidAmt:969.80, plfSubsAmt:52.00, oilGunNo:'4', orderCreateTime:'2026-12-11 11:38:22', oilSiteName:'长春宽城加油站', oilSiteAddress:'吉林省长春市宽城区凯旋路18号', networkMainBodyName:'万联易达物流科技有限公司', settCompanyName:'长春宽城石油有限公司', paymentStatus:'退款待审核', writeOffStatus:'核销成功', driverLocAddr:'长春市宽城区凯旋路16号', waybillId:'W20261211000019', customerName:'沈阳长鑫冷链物流有限公司', waybillGoodsName:'冷链食品', settlementWeight:27.5, startAddr:'沈阳市浑南区', endAddr:'长春市宽城区', loadTime:'2026-12-11 07:10:00', unloadTime:'—', payableAmt:3300.00},
+ {oilOrderId:'WYB20261210145347801010', driverName:'段成林', driverMobile:'15804117719', plateNo:'辽A·S52X3', oilQuantity:95, energyType:'柴油', goodsName:'0#柴油', gasNum:'0#柴油', orderAmount:708.70, subsPric:7.06, enterpriseUnitPrice:7.16, oilEngineUnitPrice:7.46, driverPaidAmt:670.70, plfSubsAmt:38.00, oilGunNo:'2', orderCreateTime:'2026-12-10 14:53:47', oilSiteName:'北京大兴物流园加油站', oilSiteAddress:'北京市大兴区物流大道9号', networkMainBodyName:'万联易达物流科技有限公司', settCompanyName:'北京大兴能源有限公司', paymentStatus:'支付成功', writeOffStatus:'核销成功', driverLocAddr:'北京市大兴区物流大道7号', waybillId:'W20261210000012', customerName:'北京顺达物流有限公司', waybillGoodsName:'建材', settlementWeight:33.0, startAddr:'北京市大兴区', endAddr:'沈阳市浑南区', loadTime:'2026-12-10 10:30:00', unloadTime:'—', payableAmt:3800.00},
+ {oilOrderId:'WYB20261210091736712011', driverName:'高志伟', driverMobile:'13504107781', plateNo:'辽B·W61C3', oilQuantity:60, energyType:'天然气', goodsName:'LNG', gasNum:'LNG', orderAmount:261.00, subsPric:4.15, enterpriseUnitPrice:4.25, oilEngineUnitPrice:4.35, driverPaidAmt:249.00, plfSubsAmt:12.00, oilGunNo:'1', orderCreateTime:'2026-12-10 09:17:36', oilSiteName:'天津武清京津加油站', oilSiteAddress:'天津市武清区京津公路128号', networkMainBodyName:'鲁通冷链物流有限公司', settCompanyName:'天津武清能源有限公司', paymentStatus:'支付成功', writeOffStatus:'核销成功', driverLocAddr:'天津市武清区京津公路126号', waybillId:'W20261210000008', customerName:'天津港通物流有限公司', waybillGoodsName:'化工品', settlementWeight:29.0, startAddr:'天津市滨海新区', endAddr:'沈阳市浑南区', loadTime:'2026-12-10 05:50:00', unloadTime:'—', payableAmt:3900.00},
+ {oilOrderId:'WYB20261209172958783012', driverName:'宋晓峰', driverMobile:'13604112245', plateNo:'辽C·Y98D5', oilQuantity:45, energyType:'天然气', goodsName:'LNG', gasNum:'LNG', orderAmount:195.75, subsPric:4.15, enterpriseUnitPrice:4.25, oilEngineUnitPrice:4.35, driverPaidAmt:186.75, plfSubsAmt:9.00, oilGunNo:'2', orderCreateTime:'2026-12-09 17:29:58', oilSiteName:'鞍山铁西加油站', oilSiteAddress:'辽宁省鞍山市铁西区兴盛路22号', networkMainBodyName:'鲁通冷链物流有限公司', settCompanyName:'鞍山铁西能源有限公司', paymentStatus:'支付成功', writeOffStatus:'核销成功', driverLocAddr:'鞍山市铁西区兴盛路20号', waybillId:'W20261209000003', customerName:'鞍山德胜物流有限公司', waybillGoodsName:'钢材', settlementWeight:31.5, startAddr:'鞍山市铁西区', endAddr:'长春市宽城区', loadTime:'2026-12-09 12:20:00', unloadTime:'—', payableAmt:3600.00}
+];
+let energyOrderCurrent = '';
+function openEnergyOrder(id){ energyOrderCurrent = id; go('energyOrderDetail'); }
+const eoPayBadge = s=>({'已取消':'<span class="tag">已取消</span>','退款待审核':'<span class="tag warn">退款待审核</span>','已退款':'<span class="tag info">已退款</span>','待支付':'<span class="tag warn">待支付</span>','支付成功':'<span class="tag ok">支付成功</span>'}[s]||'<span class="tag">'+(s||'—')+'</span>');
+const eoWriteBadge = s=>({'核销失败':'<span class="tag danger">核销失败</span>','待核销':'<span class="tag warn">待核销</span>','核销成功':'<span class="tag ok">核销成功</span>','无需核销':'<span class="tag">无需核销</span>'}[s]||'<span class="tag">'+(s||'—')+'</span>');
+
+VIEWS.energyOrders=()=>{
+  const list=liveRows('energyOrders');
+  const rows=list.map(o=>'<tr>'
+    +'<td><b class="mono">'+o.oilOrderId+'</b></td>'
+    +'<td>'+o.driverName+'</td>'
+    +'<td class="mono">'+o.plateNo+'</td>'
+    +'<td class="mono">'+o.orderCreateTime+'</td>'
+    +'<td>'+eoPayBadge(o.paymentStatus)+'</td>'
+    +'<td>'+eoWriteBadge(o.writeOffStatus)+'</td>'
+    +'<td>'+o.energyType+'</td>'
+    +'<td>'+o.goodsName+'</td>'
+    +'<td class="num">'+o.oilQuantity.toFixed(2)+'</td>'
+    +'<td class="num">'+cgMoney(o.orderAmount)+'</td>'
+    +'<td class="num">'+cgMoney(o.driverPaidAmt)+'</td>'
+    +'<td>'+o.networkMainBodyName+'</td>'
+    +'<td>'+o.settCompanyName+'</td>'
+    +'<td class="acts"><button type="button" onclick="openEnergyOrder(\''+o.oilOrderId+'\')">查看详情</button></td>'
+    +'</tr>');
+  return liveFilters('energyOrders')
+    +liveListCard('能源订单管理','',
+      ['能源订单号','司机姓名','车牌号','订单时间','支付状态','核销状态','能源类型','加注品类','加注量(L/kg)','订单金额(元)','司机实付金额(元)','网货主体','结算主体','操作'],
+      rows,'2400px');
+};
+
+/* 能源订单详情（现网 4PL 页面结构；本需求唯一新增：「加注信息 · 加注品类」后的「商品编号」＝gasNum 原值 + 字段级说明） */
+function eoHeadBar(o){
+  return '<div class="card"><div class="card-b" style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">'
+    +'<span class="t2">能源订单号：</span><b class="mono" style="font-size:15px">'+o.oilOrderId+'</b>'
+    +eoPayBadge(o.paymentStatus)+eoWriteBadge(o.writeOffStatus)
+    +'</div></div>';
+}
+function eoMapBlock(o){
+  return '<div class="cg-map" role="img" aria-label="加注位置地图（演示占位）" style="margin-top:12px">'
+    +'<div class="cg-road" style="left:18px;top:22px">加注站周边</div>'
+    +(o.driverLocAddr?'<div class="cg-pin car" style="left:38%;top:64%"><span class="lbl">司机</span><span class="dot"></span></div>':'')
+    +'<div class="cg-pin station" style="left:66%;top:50%"><span class="lbl">'+o.oilSiteName+'</span><span class="dot"></span></div>'
+    +'<span class="cg-tag">地图占位（演示）</span></div>';
+}
+VIEWS.energyOrderDetail=()=>{
+  const o=LIVE.energyOrders.find(x=>x.oilOrderId===energyOrderCurrent)||LIVE.energyOrders[0];
+  energyOrderCurrent=o.oilOrderId;
+  const f=(k,v)=>'<div class="oms-live-field"><dt>'+k+'</dt><dd>'+v+'</dd></div>';
+  const loc=o.driverLocAddr||'暂无位置信息';
+  const wbCols=['运单号','发货方','货品名称','承运重量(吨)','出发地','目的地','司机姓名','司机手机号','车牌号','装车时间','卸车时间','网货主体','运费总金额(元)'];
+  const wbRows=o.waybillId?['<tr>'
+    +'<td class="mono">'+o.waybillId+'</td>'
+    +'<td>'+o.customerName+'</td>'
+    +'<td>'+o.waybillGoodsName+'</td>'
+    +'<td class="num">'+o.settlementWeight.toFixed(2)+'</td>'
+    +'<td>'+o.startAddr+'</td>'
+    +'<td>'+o.endAddr+'</td>'
+    +'<td>'+o.driverName+'</td>'
+    +'<td class="mono">'+o.driverMobile+'</td>'
+    +'<td class="mono">'+o.plateNo+'</td>'
+    +'<td class="mono">'+o.loadTime+'</td>'
+    +'<td class="mono">'+o.unloadTime+'</td>'
+    +'<td>'+o.networkMainBodyName+'</td>'
+    +'<td class="num">'+cgMoney(o.payableAmt)+'</td>'
+    +'</tr>']:[];
+  return eoHeadBar(o)
+    +'<div class="card"><div class="card-b"><div class="sec-title">加注信息</div><div class="cg-grp"><dl>'
+      +f('加注司机',o.driverName)
+      +f('司机手机号','<span class="mono">'+o.driverMobile+'</span>')
+      +f('加注车牌号','<span class="mono">'+o.plateNo+'</span>')
+      +f('加注量(L/m³)','<b class="num">'+o.oilQuantity.toFixed(2)+' L/m³</b>')
+      +f('加注品类',o.goodsName)
+      +f('商品编号','<span class="num">'+o.gasNum+'</span>'+leqiFieldHelp('egGasNum'))
+      +f('订单金额(元)','<b class="num">'+cgMoney(o.orderAmount)+'</b>')
+      +f('万联价(元/(L/m³))','<span class="num">'+o.subsPric.toFixed(2)+' 元/(L/m³)</span>')
+      +f('企业价(元/(L/m³))','<span class="num">'+o.enterpriseUnitPrice.toFixed(2)+' 元/(L/m³)</span>')
+      +f('油站价(元/(L/m³))','<span class="num">'+o.oilEngineUnitPrice.toFixed(2)+' 元/(L/m³)</span>')
+      +f('司机实付金额(元)','<b class="num">'+cgMoney(o.driverPaidAmt)+'</b>')
+      +f('平台补贴(元)','<span class="num">'+cgMoney(o.plfSubsAmt)+'</span>')
+      +f('加注枪',o.oilGunNo+'号')
+      +f('加注时间','<span class="mono">'+o.orderCreateTime+'</span>')
+      +f('加油站名称',o.oilSiteName)
+      +f('网货主体',o.networkMainBodyName)
+      +f('结算主体',o.settCompanyName)
+    +'</dl></div></div></div>'
+    +'<div class="card"><div class="card-b"><div class="sec-title">加注位置信息</div>'
+      +'<div class="cg-grp"><dl>'
+        +f('司机',o.driverName+' · 定位信息：'+loc)
+        +f('车牌号',o.plateNo+' · 定位信息：暂无位置信息')
+        +f('加油站名称',o.oilSiteName+' · 位置：'+o.oilSiteAddress)
+        +'<div class="oms-live-field"><dt style="align-self:center">OCR图片</dt><dd><img src="'+cgOcrImg(o.oilOrderId,o.plateNo,o.orderCreateTime)+'" alt="加注车牌拍照核验照片（演示占位）" style="width:104px;height:70px;object-fit:cover;border:1px solid var(--line);border-radius:8px"></dd></div>'
+        +f('拍照位置',loc)
+        +f('拍照时间','<span class="mono">'+o.orderCreateTime+'</span>')
+      +'</dl></div>'
+      +eoMapBlock(o)
+    +'</div></div>'
+    +'<div class="card"><div class="card-b"><div class="sec-title">关联运单信息</div>'+liveTable(wbCols,wbRows,'1700px')+'</div></div>'
+    +'<div style="padding:6px 2px 18px"><button type="button" class="btn" onclick="go(\'energyOrders\')">返回</button></div>';
+};
 
 /* 用覆盖后的页面重新渲染当前页。旧版企业端日/月账单继续使用原有实现。 */
 go(current);
